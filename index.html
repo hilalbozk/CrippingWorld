@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <meta name="submission-endpoint" content="https://p01--cripping-space-upload--c7cr9yrr85qc.code.run/submissions">
-<title>Cripping Space : A Participatory Research Toolkit</title>
+<title data-i18n="pageTitle">Cripping Space : A Participatory Research Toolkit</title>
 <script>
 (() => {
   const root = document.documentElement;
   root.classList.add('scroll-nav');
 
   const themeKey = 'cripping-space-theme';
-  const themeNames = { system: 'System', dark: 'Dark', light: 'Light' };
   const themeIcons = { system: '\u25d0', dark: '\u263e', light: '\u2600\ufe0e' };
 
   try {
@@ -40,7 +39,9 @@
 
     function updateThemeButton() {
       const current = root.dataset.theme || 'system';
-      const label = `Theme: ${themeNames[current]}. Switch to ${themeNames[nextTheme()]}.`;
+      const themeNames = siteLanguage.themes;
+      const label = siteLanguage.text('themeLabel', 'Theme: {0}. Switch to {1}.',
+        themeNames[current], themeNames[nextTheme()]);
       themeButton.title = label;
       themeButton.setAttribute('aria-label', label);
       themeButton.firstElementChild.textContent = themeIcons[current];
@@ -61,6 +62,7 @@
     });
 
     systemTheme.addEventListener('change', updateThemeButton);
+    document.addEventListener('site-language-change', updateThemeButton);
     updateThemeButton();
     themeButton.hidden = false;
 
@@ -148,10 +150,17 @@
 .game,.detailtop {
   --game-bg:light-dark(var(--tone),color-mix(in srgb,var(--tone) 21%,#151b19));
 }
+.game,.detailtop{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:500px){
+  .games{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .footerinner{align-items:center}
 .footer :focus-visible{outline-color:#83e4e6}
+.footer-controls{display:flex;align-items:center;gap:12px;margin-inline-start:auto}
+.footer-controls[hidden]{display:none}
+.language-select{min-height:36px;padding:0 10px;border:1px solid #8fa9a0;border-radius:20px;background:var(--footer-bg);color:inherit;color-scheme:dark;cursor:pointer;font-size:13px}
+.language-select:hover{background:#ffffff1a}
 .theme-button {
-  margin-inline-start:auto;
   width:36px;
   height:36px;
   padding:0;
@@ -167,33 +176,33 @@
 </style>
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
-<header class="nav"><a href="#home" class="logo" aria-label="Cripping Space, home">CRIPPING<br>SPACE</a><nav class="navlinks" aria-label="Main navigation"><a href="#about">About</a><a href="#who">Who Am I?</a><a href="#explore">The games</a><a href="#share">Share</a></nav></header>
+<a href="#main" class="skip" data-i18n="skip">Skip to content</a>
+<header class="nav"><a href="#home" class="logo" aria-label="Cripping Space, home" data-i18n-aria-label="navHome">CRIPPING<br>SPACE</a><nav class="navlinks" aria-label="Main navigation" data-i18n-aria-label="navLabel"><a href="#about" data-i18n="navAbout">About</a><a href="#who" data-i18n="whoAmI">Who Am I?</a><a href="#explore" data-i18n="navGames">The games</a><a href="#share" data-i18n="share">Share</a></nav></header>
 <main id="main">
-<section class="hero" id="home"><div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div><div class="bubble b4"></div><span class="eyebrow">A participatory research toolkit</span><h1>CRIPPING<br>SPACE</h1><p>Exploring everyday spaces through changing bodies, diverse rhythms, and lived experiences.</p><a href="#explore" class="btn">Explore the games <span aria-hidden="true">↗</span></a></section>
-<section class="section intro" id="about"><div class="container introgrid"><div><div class="eyebrow">Welcome,</div><h2>The same space does not always feel the same.</h2><p>A familiar corner can bring comfort one day and feel overwhelming the next. Our changing bodies, minds, rhythms and relationships shape how we experience everyday spaces.</p><p>Through eight playful invitations, this MA research project explores the spatial knowledge within lived experience : beyond conventional maps, standards and checklists.</p><h3 class="about-subtitle">Why this research?</h3><p>Accessibility standards are essential, but they cannot fully capture the changing ways in which we experience space. This research pays attention to what spatial plans may overlook: fatigue and pauses, pleasure and comfort, waiting, care, and the small arrangements that shape everyday life.</p><p>Rather than asking you to evaluate spaces against a checklist, the toolkit invites you to show what a place feels like <em>from your own experience</em>. Your contributions may help develop alternative spatial maps, diagrams and speculative design experiments, according to the permissions you choose.</p><h3 class="about-subtitle">Who can participate?</h3><p>Everyone is welcome to participate. This research particularly centers disabled, chronically ill, neurodivergent experiences and experiences of fluctuating capacities, without requiring anyone to identify with a specific category or disclose a diagnosis. You do not need design knowledge or special materials. You are welcome to share experiences related to disability, health or your body if they feel relevant to you, but there is no expectation to disclose medical or personal information. Choose one or more games, adapt them, leave them unfinished or return later. Writing, drawing, photos, collage, voice notes and memories are equally welcome.</p></div>
+<section class="hero" id="home"><div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div><div class="bubble b4"></div><span class="eyebrow" data-i18n="heroEyebrow">A participatory research toolkit</span><h1>CRIPPING<br>SPACE</h1><p data-i18n="heroIntro">Exploring everyday spaces through changing bodies, diverse rhythms, and lived experiences.</p><a href="#explore" class="btn"><span data-i18n="heroAction">Explore the games</span> <span aria-hidden="true">↗</span></a></section>
+<section class="section intro" id="about"><div class="container introgrid"><div><div class="eyebrow" data-i18n="welcome">Welcome,</div><h2 data-i18n="aboutTitle">The same space does not always feel the same.</h2><p data-i18n="aboutFamiliar">A familiar corner can bring comfort one day and feel overwhelming the next. Our changing bodies, minds, rhythms and relationships shape how we experience everyday spaces.</p><p data-i18n="aboutToolkit">Through eight playful invitations, this MA research project explores the spatial knowledge within lived experience : beyond conventional maps, standards and checklists.</p><h3 class="about-subtitle" data-i18n="whyTitle">Why this research?</h3><p data-i18n="whyStandards">Accessibility standards are essential, but they cannot fully capture the changing ways in which we experience space. This research pays attention to what spatial plans may overlook: fatigue and pauses, pleasure and comfort, waiting, care, and the small arrangements that shape everyday life.</p><p data-i18n-html="whyExperience">Rather than asking you to evaluate spaces against a checklist, the toolkit invites you to show what a place feels like <em>from your own experience</em>. Your contributions may help develop alternative spatial maps, diagrams and speculative design experiments, according to the permissions you choose.</p><h3 class="about-subtitle" data-i18n="whoCan">Who can participate?</h3><p data-i18n="whoWelcome">Everyone is welcome to participate. This research particularly centers disabled, chronically ill, neurodivergent experiences and experiences of fluctuating capacities, without requiring anyone to identify with a specific category or disclose a diagnosis. You do not need design knowledge or special materials. You are welcome to share experiences related to disability, health or your body if they feel relevant to you, but there is no expectation to disclose medical or personal information. Choose one or more games, adapt them, leave them unfinished or return later. Writing, drawing, photos, collage, voice notes and memories are equally welcome.</p></div>
     <section class="engagement" aria-labelledby="engagement-heading">
-      <h3 id="engagement-heading">Ways to engage</h3>
+      <h3 id="engagement-heading" data-i18n="engageTitle">Ways to engage</h3>
       <ul class="engagement-list" role="list">
         <li>
-          <h4>Choose</h4>
-          <p>Explore any game that interests you.</p>
-          <p class="engagement-example">One game, several games, or simply browsing.</p>
+          <h4 data-i18n="choose">Choose</h4>
+          <p data-i18n="chooseText">Explore any game that interests you.</p>
+          <p class="engagement-example" data-i18n="chooseExample">One game, several games, or simply browsing.</p>
         </li>
         <li>
-          <h4>When &amp; where</h4>
-          <p>Engage wherever and whenever it feels possible.</p>
-          <p class="engagement-example">At home, outdoors, while waiting, from memory or across different days.</p>
+          <h4 data-i18n="whenWhere">When &amp; where</h4>
+          <p data-i18n="whenText">Engage wherever and whenever it feels possible.</p>
+          <p class="engagement-example" data-i18n="whenExample">At home, outdoors, while waiting, from memory or across different days.</p>
         </li>
         <li>
-          <h4>Express</h4>
-          <p>Use a medium that works for you.</p>
-          <p class="engagement-example">Drawing, writing, photography, collage, voice notes or your own way of expressing.</p>
+          <h4 data-i18n="express">Express</h4>
+          <p data-i18n="expressText">Use a medium that works for you.</p>
+          <p class="engagement-example" data-i18n="expressExample">Drawing, writing, photography, collage, voice notes or your own way of expressing.</p>
         </li>
         <li>
-          <h4>Share</h4>
-          <p>Share something, everything or nothing.</p>
-          <p class="engagement-example">A fragment, an unfinished exploration, a thought, or a whole experience.</p>
+          <h4 data-i18n="share">Share</h4>
+          <p data-i18n="engageShareText">Share something, everything or nothing.</p>
+          <p class="engagement-example" data-i18n="engageShareExample">A fragment, an unfinished exploration, a thought, or a whole experience.</p>
         </li>
       </ul>
     </section>
@@ -202,71 +211,80 @@
 <section class="section who" id="who" aria-labelledby="whoHeading">
   <div class="container">
     <div class="sectionhead who-heading">
-      <div><span class="eyebrow">Getting to know each other · Optional</span><h2 id="whoHeading">Situating ourselves</h2></div>
+      <div><span class="eyebrow" data-i18n="whoEyebrow">Getting to know each other · Optional</span><h2 id="whoHeading" data-i18n="whoTitle">Situating ourselves</h2></div>
     </div>
     <form class="whogrid" id="whoForm">
       <div class="whointro">
         <section>
-          <h3>A little about me</h3>
-          <p>I am a crip-cyborg design researcher exploring the relationships between bodies, time, space, and care. This research grows partly from my own lived experience of chronic illness and fluctuating bodily needs.</p>
-          <p>My relationship with everyday spaces is not always the same. It changes with time, emotions, energy, technologies, and relations of care.</p>
-          <p>My aim is to understand space as something that fluctuates, much like my own body. I embrace <em>cripping</em> as a word of possibility, a way to create, to resist, to hope, and to imagine spaces otherwise.</p>
-          <p>Rather than assuming that my experiences represent others, I invite your perspectives to expand, question, and reshape this research.</p>
+          <h3 data-i18n="aboutMe">A little about me</h3>
+          <p data-i18n="aboutMeResearch">I am a crip-cyborg design researcher exploring the relationships between bodies, time, space, and care. This research grows partly from my own lived experience of chronic illness and fluctuating bodily needs.</p>
+          <p data-i18n="aboutMeSpaces">My relationship with everyday spaces is not always the same. It changes with time, emotions, energy, technologies, and relations of care.</p>
+          <p data-i18n-html="aboutMeAim">My aim is to understand space as something that fluctuates, much like my own body. I embrace <em>cripping</em> as a word of possibility, a way to create, to resist, to hope, and to imagine spaces otherwise.</p>
+          <p data-i18n="aboutMeInvite">Rather than assuming that my experiences represent others, I invite your perspectives to expand, question, and reshape this research.</p>
         </section>
         <section>
-          <h3>A little about you</h3>
-          <p>Our identities, bodies, minds, experiences, and relationships shape how we inhabit spaces, just as spaces shape our everyday experiences. These relationships can change over time, and no single category or diagnosis can fully describe a person.</p>
-          <p>If you wish, introduce yourself through words, a drawing, a collage, a voice note, or any other form of expression that feels right for you.</p>
-          <p>Experiences related to disability, health, or your body are welcome if you choose to share them.</p>
-          <p class="notice"><strong>You do not need to introduce or define yourself to take part in the games.</strong></p>
+          <h3 data-i18n="aboutYou">A little about you</h3>
+          <p data-i18n="aboutYouSpaces">Our identities, bodies, minds, experiences, and relationships shape how we inhabit spaces, just as spaces shape our everyday experiences. These relationships can change over time, and no single category or diagnosis can fully describe a person.</p>
+          <p data-i18n="aboutYouIntro">If you wish, introduce yourself through words, a drawing, a collage, a voice note, or any other form of expression that feels right for you.</p>
+          <p data-i18n="aboutYouExperiences">Experiences related to disability, health, or your body are welcome if you choose to share them.</p>
+          <p class="notice"><strong data-i18n="aboutYouNotice">You do not need to introduce or define yourself to take part in the games.</strong></p>
         </section>
-        <a class="downloadlink" href="downloads/who-am-i-card.pdf" download="Cripping-Space-Who-Am-I-Card.pdf"><span aria-hidden="true">↓</span><span><strong>Download Who Am I? Card</strong><small>Two-page A5 card (PDF)</small></span></a>
+        <a class="downloadlink" id="whoDownload" href="downloads/english/who-am-i-card.pdf" hreflang="en" download="Cripping-Space-Who-Am-I-Card.pdf"><span aria-hidden="true">↓</span><span><strong data-i18n="whoDownload">Download Who Am I? Card</strong><small data-i18n="whoDownloadFormat">Two-page A5 card (PDF)</small></span></a>
         <div class="field">
-          <label for="whoCardFile">Attach your Who Am I? card, or any part of it (optional)</label>
+          <label for="whoCardFile" data-i18n="whoAttach">Attach your Who Am I? card, or any part of it (optional)</label>
           <input type="file" id="whoCardFile" accept="application/pdf,image/*,audio/*,.txt,.doc,.docx,.heic,.heif" aria-describedby="whoFileNote">
-          <span class="fine" id="whoFileNote">Attach one image, audio file, PDF, text file or Word document up to 10 MB.</span>
+          <span class="fine" id="whoFileNote" data-i18n="whoFileLimit">Attach one image, audio file, PDF, text file or Word document up to 10 MB.</span>
         </div>
       </div>
       <div class="panel">
-        <div class="eyebrow">Write here if you like</div>
-        <div class="field"><label for="whoName">Chosen name (optional)</label><input id="whoName" maxlength="200" autocomplete="off"></div>
-        <div class="field"><label for="whoDescribe">How would you describe yourself?</label><textarea id="whoDescribe" maxlength="10000" placeholder="In your own words..."></textarea></div>
-        <div class="field"><label for="whoWhere">Where are you participating from?</label><input id="whoWhere" maxlength="1000" placeholder="A city, country or another description"></div>
-        <div class="field"><label for="whoSpaces">What kinds of spaces are part of your everyday life?</label><textarea id="whoSpaces" maxlength="10000" placeholder="Places, environments, routines..."></textarea></div>
-        <div class="field"><label for="whoContext">Is there anything you'd like me to keep in mind while looking at your contributions?</label><textarea id="whoContext" maxlength="10000" placeholder="Anything you choose to share..."></textarea></div>
-        <p class="fine" id="whoAvailability">Online submissions are currently closed.</p>
-        <div class="check"><input type="checkbox" id="whoConsent" required><label for="whoConsent">I understand that participation is voluntary and that research use requires informed consent.</label></div>
-        <div class="check"><input type="checkbox" id="whoReproduce"><label for="whoReproduce">I would consider allowing my original contribution to appear in the thesis (optional; separate formal consent required).</label></div>
-        <button id="submitWho" type="submit" class="btn" disabled>Submit Who Am I?</button>
+        <div class="eyebrow" data-i18n="whoWrite">Write here if you like</div>
+        <div class="field"><label for="whoName" data-i18n="chosenName">Chosen name (optional)</label><input id="whoName" maxlength="200" autocomplete="off"></div>
+        <div class="field"><label for="whoDescribe" data-i18n="whoDescribe">How would you describe yourself?</label><textarea id="whoDescribe" maxlength="10000" placeholder="In your own words..." data-i18n-placeholder="whoDescribeHint"></textarea></div>
+        <div class="field"><label for="whoWhere" data-i18n="whoWhere">Where are you participating from?</label><input id="whoWhere" maxlength="1000" placeholder="A city, country or another description" data-i18n-placeholder="whoWhereHint"></div>
+        <div class="field"><label for="whoSpaces" data-i18n="whoSpaces">What kinds of spaces are part of your everyday life?</label><textarea id="whoSpaces" maxlength="10000" placeholder="Places, environments, routines..." data-i18n-placeholder="whoSpacesHint"></textarea></div>
+        <div class="field"><label for="whoContext" data-i18n="whoContext">Is there anything you'd like me to keep in mind while looking at your contributions?</label><textarea id="whoContext" maxlength="10000" placeholder="Anything you choose to share..." data-i18n-placeholder="whoContextHint"></textarea></div>
+        <p class="fine" id="whoAvailability" data-i18n="whoClosed">Online submissions are currently closed.</p>
+        <div class="check"><input type="checkbox" id="whoConsent" required><label for="whoConsent" data-i18n="consent">I understand that participation is voluntary and that research use requires informed consent.</label></div>
+        <div class="check"><input type="checkbox" id="whoReproduce"><label for="whoReproduce" data-i18n="reproduce">I would consider allowing my original contribution to appear in the thesis (optional; separate formal consent required).</label></div>
+        <button id="submitWho" type="submit" class="btn" disabled data-i18n="submitWho">Submit Who Am I?</button>
         <p id="whoFormStatus" class="status" role="status"></p>
       </div>
     </form>
   </div>
 </section>
-<section class="section" id="explore"><div class="container"><div class="sectionhead"><div><span class="eyebrow">Eight invitations</span><h2>Choose your game.</h2></div><p>There is no order to follow. You can play one game, several.</p></div><div id="gameGrid" class="games"></div><article id="gameDetail" class="detail" aria-live="polite"><div class="detailtop" id="detailTop"><button class="close" id="closeDetail" type="button">← All games</button><div class="eyebrow" id="detailNum"></div><h3 id="detailTitle"></h3><p id="detailQuestion"></p></div><div class="detailbody"><div><h4>What is this about?</h4><p id="detailAbout"></p><h4 class="detail-subtitle">What might you notice?</h4><p id="detailMore"></p><p class="fine" id="detailNote"></p></div><div><h4>How to play</h4><ol id="detailSteps"></ol><div class="prompt"><strong>You might ask yourself</strong><p id="detailPrompt"></p></div><div class="downloads" aria-label="Download material for this game">
-  <h4>Take this game with you</h4>
-  <p class="fine">Download only what you need. Both documents are printable PDFs, and you can also respond in your own format.</p>
-  <div class="downloadlinks"><a class="downloadlink" id="instructionDownload" href="#" download><span aria-hidden="true">↓</span><span><strong>Download Game Instructions</strong><small>Read or print the game's explanation (PDF)</small></span></a><a class="downloadlink" id="sheetDownload" href="#" download><span aria-hidden="true">↓</span><span><strong>Download Response Sheet</strong><small>Print or use the activity surface (PDF)</small></span></a></div>
+<section class="section" id="explore"><div class="container"><div class="sectionhead"><div><span class="eyebrow" data-i18n="gamesEyebrow">Eight invitations</span><h2 data-i18n="gamesTitle">Choose your game.</h2></div><p data-i18n="gamesIntro">There is no order to follow. You can play one game, several.</p></div><div id="gameGrid" class="games"></div><article id="gameDetail" class="detail" aria-live="polite"><div class="detailtop" id="detailTop"><button class="close" id="closeDetail" type="button" data-i18n="allGames">← All games</button><div class="eyebrow" id="detailNum"></div><h3 id="detailTitle"></h3><p id="detailQuestion"></p></div><div class="detailbody"><div><h4 data-i18n="gameAbout">What is this about?</h4><p id="detailAbout"></p><h4 class="detail-subtitle" data-i18n="gameNotice">What might you notice?</h4><p id="detailMore"></p><p class="fine" id="detailNote"></p></div><div><h4 data-i18n="gameSteps">How to play</h4><ol id="detailSteps"></ol><div class="prompt"><strong data-i18n="gamePrompt">You might ask yourself</strong><p id="detailPrompt"></p></div><div class="downloads" aria-label="Download material for this game" data-i18n-aria-label="downloadsLabel">
+  <h4 data-i18n="downloadsTitle">Take this game with you</h4>
+  <p class="fine" data-i18n="downloadsIntro">Download only what you need. Both documents are printable PDFs, and you can also respond in your own format.</p>
+  <div class="downloadlinks"><a class="downloadlink" id="instructionDownload" href="#" hreflang="en" download><span aria-hidden="true">↓</span><span><strong data-i18n="instructionDownload">Download Game Instructions</strong><small data-i18n="instructionFormat">Read or print the game's explanation (PDF)</small></span></a><a class="downloadlink" id="sheetDownload" href="#" hreflang="en" download><span aria-hidden="true">↓</span><span><strong data-i18n="responseDownload">Download Response Sheet</strong><small data-i18n="responseFormat">Print or use the activity surface (PDF)</small></span></a></div>
 </div>
-<button class="btn" type="button" id="shareGame">Share something from this game ↗</button></div></div></article></div></section>
+<button class="btn" type="button" id="shareGame" data-i18n="shareGame">Share something from this game ↗</button></div></div></article></div></section>
 <section class="section share" id="share">
   <div class="container sharegrid">
     <div>
-      <h2>Share what you wish.</h2>
-      <p>A few words, an unfinished drawing, a map, a photograph, a voice note, or a fragment of an experience are all welcome.</p>
-      <p>You can share something you created independently or with support from someone else. Experiences related to disability, health, or your body are welcome if you choose to share them, but they are never expected.</p>
-      <p>You do not need to finish a game to share something. You can contribute at different times, return on different days, or keep your explorations entirely to yourself.</p>
+      <h2 data-i18n="shareTitle">Share what you wish.</h2>
+      <p data-i18n="shareWelcome">A few words, an unfinished drawing, a map, a photograph, a voice note, or a fragment of an experience are all welcome.</p>
+      <p data-i18n="shareSupport">You can share something you created independently or with support from someone else. Experiences related to disability, health, or your body are welcome if you choose to share them, but they are never expected.</p>
+      <p data-i18n="shareReturn">You do not need to finish a game to share something. You can contribute at different times, return on different days, or keep your explorations entirely to yourself.</p>
     </div>
-    <form id="contributionForm" class="panel"><h3 style="font-size:26px;line-height:1.2;margin:12px 0 20px">Your contribution</h3><div class="field"><label for="chosen">Chosen name (optional)</label><input id="chosen" maxlength="200" autocomplete="off"></div>
+    <form id="contributionForm" class="panel"><h3 style="font-size:26px;line-height:1.2;margin:12px 0 20px" data-i18n="contribution">Your contribution</h3><div class="field"><label for="chosen" data-i18n="chosenName">Chosen name (optional)</label><input id="chosen" maxlength="200" autocomplete="off"></div>
       <fieldset class="game-options">
-        <legend>Games</legend>
+        <legend data-i18n="games">Games</legend>
         <div id="gameOptions"></div>
       </fieldset>
-      <div class="field"><label for="reflection">Your words (optional)</label><textarea id="reflection" maxlength="10000" placeholder="Share a thought, memory or experience in your own words..."></textarea></div><div class="field"><label for="uploads">Photographs, drawings, audio, Who Am I? card or PDF (optional)</label><input type="file" id="uploads" accept="image/*,audio/*,application/pdf,.txt,.doc,.docx,.heic,.heif" aria-describedby="fileNote" multiple><span class="fine" id="fileNote">Attach up to five files, with 10 MB per file and 20 MB combined.</span></div><div class="check"><input type="checkbox" id="consent" required><label for="consent">I understand that participation is voluntary and that research use requires informed consent.</label></div><div class="check"><input type="checkbox" id="reproduce"><label for="reproduce">I would consider allowing my original contribution to appear in the thesis (optional; separate formal consent required).</label></div><button type="submit" id="submit" class="btn" disabled>Submissions closed</button><p id="formStatus" class="status" role="status"></p></form></div></section>
+      <div class="field"><label for="reflection" data-i18n="reflection">Your words (optional)</label><textarea id="reflection" maxlength="10000" placeholder="Share a thought, memory or experience in your own words..." data-i18n-placeholder="reflectionHint"></textarea></div><div class="field"><label for="uploads" data-i18n="uploads">Photographs, drawings, audio, Who Am I? card or PDF (optional)</label><input type="file" id="uploads" accept="image/*,audio/*,application/pdf,.txt,.doc,.docx,.heic,.heif" aria-describedby="fileNote" multiple><span class="fine" id="fileNote" data-i18n="uploadLimit">Attach up to five files, with 10 MB per file and 20 MB combined.</span></div><div class="check"><input type="checkbox" id="consent" required><label for="consent" data-i18n="consent">I understand that participation is voluntary and that research use requires informed consent.</label></div><div class="check"><input type="checkbox" id="reproduce"><label for="reproduce" data-i18n="reproduce">I would consider allowing my original contribution to appear in the thesis (optional; separate formal consent required).</label></div><button type="submit" id="submit" class="btn" disabled data-i18n="submissionsClosed">Submissions closed</button><p id="formStatus" class="status" role="status"></p></form></div></section>
 </main>
 <footer class="footer"><div class="footerinner"><div><span class="small">MA Integrated Design Research · TH Köln</span><div><a href="mailto:me@hilalbozk.com">me@hilalbozk.com</a></div></div>
-<button class="theme-button" id="themeButton" type="button" hidden><span aria-hidden="true"></span></button>
+<div class="footer-controls" id="footerControls" hidden>
+  <select class="language-select" id="languageSelect" aria-label="Language" data-i18n-aria-label="language">
+    <option value="en" lang="en">English</option>
+    <option value="de" lang="de">Deutsch</option>
+    <option value="tr" lang="tr">Türkçe</option>
+  </select>
+  <button class="theme-button" id="themeButton" type="button" hidden><span aria-hidden="true"></span></button>
+</div>
 </div></footer>
+<script src="translations.js"></script>
+<script src="language.js"></script>
 <script>
 const GAMES=[
 {id:'01',title:'The Invisible Architecture Collection',q:'What quietly shapes the spaces you inhabit?',about:'Collect overlooked spatial details that become meaningful to you : comforting, frustrating, curious, joyful or seemingly insignificant.',steps:['Notice a small detail in a space you inhabit.','Record it through a photo, drawing, a few words or a voice note.','Collect as many or as few details as you like, including memories.'],ask:'Where did you notice it? What was happening between you and the space? Why did it stand out?',more:'This might be a quiet corner that helps you rest, an unexpected moment of care, an object you lean on, or a detail that makes a place confusing. The collection can hold joy and frustration at the same time. A single observation is enough.',note:'Your collection does not have to focus on barriers or problems.',tone:'#c7e5e9'},
@@ -278,9 +296,24 @@ const GAMES=[
 {id:'07',title:'Spatial Smuggling',q:'If you could steal one thing from a space you love, what would it be?',about:'Imagine moving a beloved spatial quality : light, quiet, freedom to lie down, warmth or atmosphere : into another place.',steps:['Choose a place that makes you feel good or at ease.','Choose one physical or intangible quality to “steal”.','Imagine where you would bring it and what would change.'],ask:'Why does this quality matter? What happens if it appears somewhere else?',more:'You could borrow the atmosphere of a quiet room, the warmth of a sunny spot or the feeling of being welcome somewhere. Imagine bringing that quality into a very different environment. What changes when the quality moves?',note:'Do not take a real object; this is an imaginative activity.',tone:'#f6d8a9'},
 {id:'08',title:'The Same Place, Different Body',q:'Can the same space become completely different without physically changing?',about:'Compare two moments in the same place and notice how bodily rhythms, mood, sensory experience or surrounding conditions change the space.',steps:['Choose a familiar place.','Remember a first moment in that place.','Remember a second, different moment there.','Place them side by side using text, drawing, photography or audio.'],ask:'What changed? What stayed the same? Did the space offer the same possibilities in both moments?',more:'The same room can feel spacious one day and overwhelming the next. Energy, mood, sensory conditions, relationships and time can transform how a place is lived without changing its walls. Compare the two experiences without needing to explain why your body or mind changed.',note:'You can use memories and choose what you want to share.',tone:'#e2d4ee'}
 ];
-const grid=document.getElementById('gameGrid'),detail=document.getElementById('gameDetail'),gameOptions=document.getElementById('gameOptions');let active='01';
-GAMES.forEach(g=>{const b=document.createElement('button');b.className='game';b.style.setProperty('--tone',g.tone);b.type='button';b.setAttribute('aria-label',`Open game ${g.id}: ${g.title}`);b.innerHTML=`<span class="num">${g.id}</span><span class="gtitle">${g.title}</span><span class="q">${g.q}</span><span class="arrow" aria-hidden="true">↗</span>`;b.addEventListener('click',()=>openGame(g.id));grid.appendChild(b)});
-GAMES.forEach(game => {
+const grid = document.getElementById('gameGrid');
+const detail = document.getElementById('gameDetail');
+const gameOptions = document.getElementById('gameOptions');
+const whoDownload = document.getElementById('whoDownload');
+const instructions = document.getElementById('instructionDownload');
+const sheet = document.getElementById('sheetDownload');
+const detailSteps = document.getElementById('detailSteps');
+let active;
+
+const gameLabels = GAMES.map(game => {
+  const button = document.createElement('button');
+  button.className = 'game';
+  button.style.setProperty('--tone', game.tone);
+  button.type = 'button';
+  button.innerHTML = `<span class="num">${game.id}</span><span class="gtitle"></span><span class="q"></span><span class="arrow" aria-hidden="true">↗</span>`;
+  button.addEventListener('click', () => openGame(game));
+  grid.appendChild(button);
+
   const option = document.createElement('label');
   option.className = 'check';
   const checkbox = document.createElement('input');
@@ -288,11 +321,75 @@ GAMES.forEach(game => {
   checkbox.name = 'game';
   checkbox.id = `share-game-${game.id}`;
   checkbox.value = game.id;
-  option.append(checkbox, `${game.id} · ${game.title}`);
+  const optionText = document.createTextNode('');
+  option.append(checkbox, optionText);
   gameOptions.appendChild(option);
+
+  return { game, button, optionText };
 });
-function openGame(id){const g=GAMES.find(x=>x.id===id);if(!g)return;active=id;detail.classList.add('show');detail.style.setProperty('--tone',g.tone);document.getElementById('detailNum').textContent=`GAME ${g.id}`;document.getElementById('detailTitle').textContent=g.title;document.getElementById('detailQuestion').textContent=g.q;document.getElementById('detailAbout').textContent=g.about;document.getElementById('detailMore').textContent=g.more;document.getElementById('detailNote').textContent=g.note;document.getElementById('detailPrompt').textContent=g.ask;const instructions=document.getElementById('instructionDownload'),sheet=document.getElementById('sheetDownload');instructions.href=`downloads/game-${id}-instructions.pdf`;instructions.download=`Cripping-Space-Game-${id}-Instructions.pdf`;sheet.href=`downloads/game-${id}-response-sheet.pdf`;sheet.download=`Cripping-Space-Game-${id}-Response-Sheet.pdf`;const ol=document.getElementById('detailSteps');ol.replaceChildren();g.steps.forEach(s=>{let li=document.createElement('li');li.textContent=s;ol.appendChild(li)});detail.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}
-document.getElementById('closeDetail').addEventListener('click',()=>{detail.classList.remove('show');document.getElementById('explore').scrollIntoView()});document.getElementById('shareGame').addEventListener('click',()=>{document.getElementById(`share-game-${active}`).checked=true;document.getElementById('share').scrollIntoView({behavior:'smooth'})});
+
+function updateGameLabels() {
+  updatePdfDownload(whoDownload, 'who-am-i-card', 'Who-Am-I-Card');
+  gameLabels.forEach(({ game, button, optionText }) => {
+    const { id, title, q } = siteLanguage.game(game);
+    button.setAttribute('aria-label', siteLanguage.text('gameOpen', 'Open game {0}: {1}', id, title));
+    button.querySelector('.gtitle').textContent = title;
+    button.querySelector('.q').textContent = q;
+    optionText.textContent = `${id} · ${title}`;
+  });
+  if (detail.classList.contains('show')) updateGameDetail(active);
+}
+
+function updatePdfDownload(link, file, name) {
+  const language = document.documentElement.lang;
+  const { folder, suffix } = {
+    de: { folder: 'german', suffix: '-DE' },
+    tr: { folder: 'turkish', suffix: '-TR' }
+  }[language] ?? { folder: 'english', suffix: '' };
+  link.href = `downloads/${folder}/${file}.pdf`;
+  link.hreflang = suffix ? language : 'en';
+  link.download = `Cripping-Space-${name}${suffix}.pdf`;
+}
+
+function updateGameDetail(game) {
+  const { id, title, q, about, more, note, ask, steps } = siteLanguage.game(game);
+  updatePdfDownload(instructions, `game-${id}-instructions`, `Game-${id}-Instructions`);
+  updatePdfDownload(sheet, `game-${id}-response-sheet`, `Game-${id}-Response-Sheet`);
+  document.getElementById('detailNum').textContent = siteLanguage.text('gameNumber', 'GAME {0}', id);
+  document.getElementById('detailTitle').textContent = title;
+  document.getElementById('detailQuestion').textContent = q;
+  document.getElementById('detailAbout').textContent = about;
+  document.getElementById('detailMore').textContent = more;
+  document.getElementById('detailNote').textContent = note;
+  document.getElementById('detailPrompt').textContent = ask;
+  detailSteps.replaceChildren(...steps.map(step => {
+    const item = document.createElement('li');
+    item.textContent = step;
+    return item;
+  }));
+}
+
+function openGame(game) {
+  active = game;
+  detail.classList.add('show');
+  detail.style.setProperty('--tone', game.tone);
+  updateGameDetail(game);
+  detail.scrollIntoView({
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    block: 'start'
+  });
+}
+
+updateGameLabels();
+document.addEventListener('site-language-change', updateGameLabels);
+document.getElementById('closeDetail').addEventListener('click', () => {
+  detail.classList.remove('show');
+  document.getElementById('explore').scrollIntoView();
+});
+document.getElementById('shareGame').addEventListener('click', () => {
+  document.getElementById(`share-game-${active.id}`).checked = true;
+  document.getElementById('share').scrollIntoView({ behavior: 'smooth' });
+});
 </script>
 <script src="submission.js"></script>
 </body></html>

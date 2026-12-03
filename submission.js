@@ -5,7 +5,6 @@ const submitButton = document.getElementById('submit');
 const uploads = document.getElementById('uploads');
 const formStatus = document.getElementById('formStatus');
 const fileNote = document.getElementById('fileNote');
-const uploadLimits = fileNote.textContent;
 const whoForm = document.getElementById('whoForm');
 const whoUpload = document.getElementById('whoCardFile');
 const whoSubmit = document.getElementById('submitWho');
@@ -19,18 +18,39 @@ const whoFields = {
 };
 const megabyte = 1024 ** 2;
 const supportedFile = /\.(pdf|jpg|jpeg|png|gif|webp|heic|heif|mp3|m4a|aac|wav|ogg|opus|webm|flac|txt|doc|docx)$/i;
+const statusMessages = new Map();
 
-if (submissionEndpoint) {
-  submitButton.disabled = false;
-  submitButton.textContent = 'Submit contribution';
-  document.getElementById('whoAvailability').textContent =
-    'Your answers and any attached file will go to the study team’s sciebo storage when you submit.';
+function setStatus(status, key, english, ...args) {
+  const render = () => {
+    const values = args.map(arg => typeof arg === 'function' ? arg() : arg);
+    status.textContent = siteLanguage.text(key, english, ...values);
+  };
+  statusMessages.set(status, render);
+  render();
 }
 
-uploads.addEventListener('change', () => {
+function updateFileNote() {
   const count = uploads.files.length;
-  fileNote.textContent = count ? `${count} selected. ${uploadLimits}` : uploadLimits;
-});
+  const limits = siteLanguage.text('uploadLimit');
+  fileNote.textContent = count
+    ? siteLanguage.text('filesSelected', '{0} selected. {1}', count, limits)
+    : limits;
+}
+
+function updateSubmissionLanguage() {
+  if (submissionEndpoint) {
+    submitButton.textContent = siteLanguage.text('submitContribution', 'Submit contribution');
+    document.getElementById('whoAvailability').textContent = siteLanguage.text('whoOpen',
+      'Your answers and any attached file will go to the study team’s sciebo storage when you submit.');
+  }
+  updateFileNote();
+  statusMessages.forEach(render => render());
+}
+
+if (submissionEndpoint) submitButton.disabled = false;
+updateSubmissionLanguage();
+document.addEventListener('site-language-change', updateSubmissionLanguage);
+uploads.addEventListener('change', updateFileNote);
 
 function encodeFile(file) {
   return new Promise((resolve, reject) => {
@@ -44,21 +64,21 @@ function encodeFile(file) {
   });
 }
 
-async function sendSubmission({ form, status, endpoint, submission, files, maxFiles, limits }) {
+async function sendSubmission({ form, status, endpoint, submission, files, maxFiles, limitKey }) {
   if (files.length > maxFiles || files.some(file => !file.size || file.size > 10 * megabyte) ||
       files.reduce((total, file) => total + file.size, 0) > 20 * megabyte) {
-    status.textContent = `Choose nonempty files. ${limits}`;
+    setStatus(status, 'fileEmpty', 'Choose nonempty files. {0}', () => siteLanguage.text(limitKey));
     return;
   }
   if (files.some(file => !supportedFile.test(file.name))) {
-    status.textContent = 'Choose a supported image, audio file, PDF, text file or Word document.';
+    setStatus(status, 'fileUnsupported', 'Choose a supported image, audio file, PDF, text file or Word document.');
     return;
   }
 
   form.setAttribute('aria-busy', 'true');
   const controls = Array.from(form.elements);
   controls.forEach(control => { control.disabled = true; });
-  status.textContent = 'Sending your contribution…';
+  setStatus(status, 'sending', 'Sending your contribution…');
 
   try {
     submission.files = await Promise.all(files.map(encodeFile));
@@ -74,9 +94,10 @@ async function sendSubmission({ form, status, endpoint, submission, files, maxFi
       throw new Error('The upload was not confirmed.');
     }
     form.reset();
-    status.textContent = `Contribution received. Your receipt ID is ${result.id}.`;
+    setStatus(status, 'received', 'Contribution received. Your receipt ID is {0}.', result.id);
   } catch {
-    status.textContent = 'We could not confirm your submission. Your entries are still here. If the problem continues, contact the researcher.';
+    setStatus(status, 'unconfirmed',
+      'We could not confirm your submission. Your entries are still here. If the problem continues, contact the researcher.');
   } finally {
     controls.forEach(control => { control.disabled = false; });
     form.removeAttribute('aria-busy');
@@ -89,7 +110,7 @@ contributionForm.addEventListener('submit', async event => {
 
   const games = gameInputs.filter(input => input.checked).map(input => input.value);
   if (!games.length) {
-    formStatus.textContent = 'Select at least one game before submitting.';
+    setStatus(formStatus, 'selectGame', 'Select at least one game before submitting.');
     gameInputs[0].focus();
     return;
   }
@@ -97,7 +118,7 @@ contributionForm.addEventListener('submit', async event => {
   const files = Array.from(uploads.files);
   const reflection = document.getElementById('reflection').value.trim();
   if (!reflection && !files.length) {
-    formStatus.textContent = 'Add a reflection or a file before submitting.';
+    setStatus(formStatus, 'addContribution', 'Add a reflection or a file before submitting.');
     return;
   }
 
@@ -114,7 +135,7 @@ contributionForm.addEventListener('submit', async event => {
     },
     files,
     maxFiles: 5,
-    limits: uploadLimits
+    limitKey: 'uploadLimit'
   });
   uploads.dispatchEvent(new Event('change'));
 });
@@ -147,7 +168,7 @@ whoForm.addEventListener('submit', async event => {
     },
     files: Array.from(whoUpload.files),
     maxFiles: 1,
-    limits: document.getElementById('whoFileNote').textContent
+    limitKey: 'whoFileLimit'
   });
   updateWhoSubmit();
 });
