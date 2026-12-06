@@ -132,9 +132,8 @@
 
 .who{background:var(--who-bg)}
 .who-heading{border-bottom:1px solid var(--line);padding-bottom:18px}
-.who-heading h2{margin-bottom:0}
+.who-heading h2.eyebrow{font-size:12px;line-height:1.55;letter-spacing:.18em;font-weight:800;text-transform:uppercase;margin:0}
 .whogrid{max-width:65ch}
-.whointro h3{margin:0 0 10px;font-size:19px}
 .whointro p{margin:0 0 13px;font-size:16px;line-height:1.65;max-width:65ch}
 .whointro p:last-child{margin-bottom:0}
 /* Slightly larger game descriptions for comfortable reading. */
@@ -218,10 +217,9 @@
 <section class="section who" id="who" aria-labelledby="whoHeading">
   <div class="container">
     <div class="sectionhead who-heading">
-      <div><span class="eyebrow" data-i18n="whoEyebrow">About me</span><h2 id="whoHeading" data-i18n="whoTitle">Situating ourselves</h2></div>
+      <h2 class="eyebrow" id="whoHeading" data-i18n="whoEyebrow">About me</h2>
     </div>
     <div class="whogrid whointro">
-      <h3 data-i18n="aboutMe">A little about me</h3>
       <p data-i18n="aboutMeResearch">I am a crip-cyborg design researcher exploring the relationships between bodies, time, space, and care. This research grows partly from my own lived experience of chronic illness and fluctuating bodily needs.</p>
       <p data-i18n="aboutMeSpaces">My relationship with everyday spaces is not always the same. It changes with time, emotions, energy, technologies, and relations of care.</p>
       <p data-i18n-html="aboutMeAim">My aim is to understand space as something that fluctuates, much like my own body. I embrace <em>cripping</em> as a word of possibility, a way to create, to resist, to hope, and to imagine spaces otherwise.</p>
