@@ -19,11 +19,3 @@
 .directive-rule textarea::placeholder{color:#758b86}
 .directive-rules .collection-button:hover{background:#e2f0ed}
 @media(max-width:700px){.directive-rules{padding:15px}.directive-rule{padding:12px}}
-
-.directive-examples>div{background:#eef8f6;color:#182a28;border-radius:10px;padding:20px;margin-top:18px}
-.directive-examples small{color:#576c68}
-.directive-examples p{border-bottom:1px solid #c8ddd8;padding:12px 0;margin:0;font-size:16px}
-.directive-examples p:last-of-type{border-bottom:0}
-.directive-starters{background:white;border:1px solid #d3e3df;border-radius:8px;margin:12px 0;padding:4px 12px}
-.directive-starters div{padding:9px 0;border-bottom:1px solid #d3e3df}
-.directive-starters div:last-child{border:0}

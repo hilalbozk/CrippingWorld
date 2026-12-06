@@ -28,7 +28,7 @@
         <p class="collection-number">OYUN 01 / 08</p>
         <h2 id="collectionTitle" tabindex="-1">${escape(c.title)}</h2>
         <p class="collection-question">${escape(c.q)}</p>
-      </div><img src="assets/collection-cabinet.svg" alt="" width="400" height="380"></div>
+      </div></div>
     </header>
     <div class="collection-body">
       <div class="collection-intro">
@@ -104,7 +104,7 @@
           <p><strong>Ne kadarını paylaşmak istediğinize siz karar verirsiniz.</strong></p>
           <div class="collection-divider"><h4>Katkılarınız ve araştırma</h4><p class="collection-hint">Yanıtlarınızı gönderdiğinizde, yanıtlarınız ve varsa eklediğiniz dosyalar araştırma ekibinin sciebo depolama alanına aktarılır.</p>
             <label class="collection-check"><input type="checkbox" id="collectionConsent" required><span>Katılımın gönüllü olduğunu ve katkılarımın araştırmada kullanılabilmesi için bilgilendirilmiş onamımın gerektiğini anlıyorum.</span></label>
-            <label class="collection-check"><input type="checkbox" id="collectionReproduce"><span>Özgün katkılarımın tezde yayımlanmasına izin vermeyi değerlendirebilirim.</span></label>
+            <label class="collection-check"><input type="checkbox" id="collectionReproduce"><span>Özgün katkılarımın tezde yayımlanmasına onay veriyorum.</span></label>
           </div>
           <p class="collection-count" id="collectionCount"></p>
           <div class="collection-actions"><button type="button" class="collection-button" id="collectionSave">${icon('save')} Taslak olarak kaydet</button><button type="submit" class="collection-button collection-primary" id="collectionSubmit">Katkımı gönder</button></div>
@@ -262,7 +262,7 @@
     data.pieces.slice(0,20).forEach(piece => addPiece(Array.isArray(piece) ? piece : []));
     if (!$('collectionPieces').children.length) addPiece();
     files = data.files.filter(file => file instanceof Blob && typeof file.name === 'string');
-    renderFiles(); updateCount(); status('Kaydettiğiniz taslak yüklendi. Göndermeden önce katılım izinlerinizi yeniden seçin.');
+    renderFiles(); updateCount(); window.CompactAnswers?.sync('01'); status('Kaydettiğiniz taslak yüklendi. Göndermeden önce katılım izinlerinizi yeniden seçin.');
   }).catch(() => { /* An unavailable draft store never blocks participation. */ });
   $('collectionCopy').addEventListener('click', async () => {
     const response = textResponse();
@@ -284,7 +284,7 @@
     submissionBusy = true;
     status('Katkınız gönderiliyor…');
     const success = await sendSubmission({ form, status: $('collectionStatus'), endpoint: submissionEndpoint,
-      submission: { chosen: data.chosen.trim(), game: ['01'], reflection, consentAcknowledged: true, considerThesisReproduction: $('collectionReproduce').checked },
+      submission: { chosen: data.chosen.trim(), contactEmail: window.CompactAnswers.email('01'), game: ['01'], reflection, consentAcknowledged: true, considerThesisReproduction: $('collectionReproduce').checked },
       files: [...files], maxFiles: CollectionCore.maxFiles, limitKey: 'uploadLimit' });
     submissionBusy = false;
     if (success) {

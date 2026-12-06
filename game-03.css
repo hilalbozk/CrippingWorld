@@ -11,13 +11,10 @@
 .map-symbols h5{font-size:17px;margin:20px 0 12px}
 .map-symbols p{font-size:16px}
 .map-symbols small{color:#665f70}
-.map-examples{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 20px}
-.map-examples li{border:1px solid #ded7ea;border-radius:9px;padding:10px;display:flex;gap:10px;align-items:center;font-size:15px}
-.map-examples span{font-size:22px;color:#625b88;min-width:24px;text-align:center}
 .map-symbol{border:1px solid #d5cfe3;border-radius:10px;padding:16px;margin:14px 0}
 .map-symbol legend{font-size:17px;font-weight:700}
 .map-symbol .collection-field{margin:12px 0}
 .map-symbols input,.map-symbols textarea{background:transparent;border-color:#ccc4da}
 .map-symbols input::placeholder,.map-symbols textarea::placeholder{color:#77717f}
 .map-symbols .collection-button:hover{background:#eeebf7}
-@media(max-width:700px){.map-symbols{padding:15px}.map-examples{grid-template-columns:1fr}}
+@media(max-width:700px){.map-symbols{padding:15px}}

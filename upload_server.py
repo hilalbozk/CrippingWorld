@@ -129,7 +129,7 @@ def archive_submission(payload, receipt, *, who_am_i=False):
             "game": games[0] if len(games) == 1 else "",
             "reflection": reflection,
             "participation_statement_acknowledged": True,
-            "would_consider_thesis_reproduction": reproduce,
+            "thesis_reproduction_consent": reproduce,
             "attachments": files,
         }
         if who_answers is not None:
@@ -198,9 +198,7 @@ def application(environ, start_response):
     method = environ.get("REQUEST_METHOD")
     if path == "/healthz" and method == "GET":
         return reply(200, status="ok")
-    # Keep older deployments from accepting a Who Am I card without its answers.
-    who_am_i = path == "/submissions/who-am-i"
-    if path != "/submissions" and not who_am_i:
+    if path != "/submissions":
         return reply(404, error="Endpoint not found.")
     if not allowed or origin != allowed:
         return reply(403, error="This website is not configured for uploads.")
@@ -229,7 +227,7 @@ def application(environ, start_response):
     receipt = uuid.uuid4().hex
     try:
         payload = json.loads(environ["wsgi.input"].read(length))
-        archive = archive_submission(payload, receipt, who_am_i=who_am_i)
+        archive = archive_submission(payload, receipt)
     except InvalidSubmission as error:
         return reply(400, error=str(error))
     except (ValueError, RecursionError):

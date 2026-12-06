@@ -51,7 +51,7 @@ GameI18n.addUi("Bedeninizin fotoğrafını, tıbbi belgelerinizi veya kişisel s
 GameI18n.addUi("Katkılarınız ve araştırma", "Your contribution and the research", "Ihr Beitrag und die Forschung");
 GameI18n.addUi("Yanıtlarınızı gönderdiğinizde, yanıtlarınız ve varsa eklediğiniz dosyalar araştırma ekibinin sciebo depolama alanına aktarılır.", "When you submit, your answers and any attached files are transferred to the research team's sciebo storage.", "Wenn Sie Ihren Beitrag abschicken, werden Ihre Antworten und alle angehängten Dateien in den sciebo-Speicher des Forschungsteams übertragen.");
 GameI18n.addUi("Katılımın gönüllü olduğunu ve katkılarımın araştırmada kullanılabilmesi için bilgilendirilmiş onamımın gerektiğini anlıyorum.", "I understand that participation is voluntary and that research use of my contribution requires informed consent.", "Ich verstehe, dass die Teilnahme freiwillig ist und die Nutzung meines Beitrags für Forschungszwecke eine informierte Einwilligung erfordert.");
-GameI18n.addUi("Özgün katkılarımın tezde yayımlanmasına izin vermeyi değerlendirebilirim.", "I would consider allowing my original contribution to appear in the thesis.", "Ich würde in Betracht ziehen, die Veröffentlichung meines Originalbeitrags in der Masterarbeit zu erlauben.");
+GameI18n.addUi("Özgün katkılarımın tezde yayımlanmasına onay veriyorum.", "I consent to my original contribution being published in the thesis.", "Ich stimme der Veröffentlichung meines Originalbeitrags in der Masterarbeit zu.");
 GameI18n.addUi("Taslak olarak kaydet", "Save draft", "Entwurf speichern");
 GameI18n.addUi("Taslak, dosyalarınızla birlikte yalnızca bu tarayıcıda saklanır. Kaydetmek araştırma ekibine göndermez.", "The draft, including your files, is saved only in this browser. Saving does not send it to the research team.", "Der Entwurf einschließlich Ihrer Dateien wird nur in diesem Browser gespeichert. Beim Speichern wird er nicht an das Forschungsteam gesendet.");
 GameI18n.addUi("Katkımı gönder", "Submit my contribution", "Meinen Beitrag abschicken");
@@ -69,17 +69,7 @@ GameI18n.addUi("Yönergeleri veya yanıt sayfasını indirin. Kâğıt üzerinde
 GameI18n.addUi("Dosyalarınızın hangi mekâna, ana veya deneyime ait olduğunu dilerseniz açıklayabilirsiniz.", "If you wish, describe which place, moment, or experience your files relate to.", "Wenn Sie möchten, beschreiben Sie, zu welchem Ort, Moment oder Erlebnis Ihre Dateien gehören.");
 GameI18n.addUi("Yazılı yanıtları ve kaşık fişini kopyala", "Copy written responses and spoon receipt", "Geschriebene Antworten und Löffelbon kopieren");
 GameI18n.addUi("Kaşıklar neyi temsil ediyor?", "What do the spoons represent?", "Wofür stehen die Löffel?");
-GameI18n.addUi("Örnek kaşık fişi", "Example spoon receipt", "Beispiel für einen Löffelbon");
-GameI18n.addUi("Bir market yolculuğu", "A trip to the supermarket", "Ein Weg zum Supermarkt");
-GameI18n.addUi("Başlangıç enerjisi", "Starting energy", "Energie zu Beginn");
-GameI18n.addUi("Dışarı çıkmak için hazırlanmak", "Getting ready to go out", "Sich aufs Rausgehen vorbereiten");
-GameI18n.addUi("Otobüs beklemek", "Waiting for the bus", "Auf den Bus warten");
-GameI18n.addUi("Kalabalık market", "Crowded supermarket", "Voller Supermarkt");
-GameI18n.addUi("Bir bankta dinlenmek", "Resting on a bench", "Auf einer Bank ausruhen");
-GameI18n.addUi("Eve dönmek", "Returning home", "Nach Hause zurückkehren");
-GameI18n.addUi("Kalan enerji", "Remaining energy", "Verbleibende Energie");
 GameI18n.addUi("2 kaşık", "2 spoons", "2 Löffel");
-GameI18n.addUi("Bu yalnızca hayalî bir örnektir. Herkesin enerji deneyimi farklıdır.", "This is only an imaginary example. Everyone experiences energy differently.", "Dies ist nur ein erfundenes Beispiel. Jeder Mensch erlebt Energie anders.");
 GameI18n.addUi("Kendi enerji fişinizi oluşturun.", "Make your own energy receipt.", "Erstellen Sie Ihren eigenen Energiebon.");
 GameI18n.addUi("Aşağıdaki sorular kendi enerji deneyiminizi keşfetmenize yardımcı olabilir. Sorular isteğe bağlıdır.", "The questions below may help you explore your experience of energy. All questions are optional.", "Die folgenden Fragen können Ihnen helfen, Ihre Energieerfahrung zu erkunden. Alle Fragen sind freiwillig.");
 GameI18n.addUi("Enerjinizi etkileyen anları fişinize ekleyin. Dilerseniz kaşık sayısı belirleyebilir veya yalnızca deneyiminizi tarif edebilirsiniz.", "Add moments that affected your energy to your receipt. You can assign spoons or simply describe your experience.", "Fügen Sie Ihrem Bon Momente hinzu, die Ihre Energie beeinflusst haben. Sie können Löffel vergeben oder Ihre Erfahrung einfach beschreiben.");
@@ -145,9 +135,6 @@ GameI18n.addUi("Aşağıdaki sorular kendi mekânsal yönergelerinizi oluşturma
 GameI18n.addUi("Şimdi kuralları siz belirleyin. Mekânın sizin ihtiyaçlarınıza, ritimlerinize veya hayallerinize göre davranabileceğini düşünün.", "Now you set the rules. Imagine the place responding to your needs, rhythms, or dreams.", "Nun bestimmen Sie die Regeln. Stellen Sie sich vor, der Ort richtet sich nach Ihren Bedürfnissen, Rhythmen oder Wünschen.");
 GameI18n.addUi("Kendi mekân kurallarınızı oluşturun.", "Create your own rules for a place.", "Entwickeln Sie Ihre eigenen Regeln für einen Ort.");
 GameI18n.addUi("Mekânlar başka türlü davransaydı...", "If places behaved differently...", "Wenn Orte sich anders verhalten würden ...");
-GameI18n.addUi("Hayalî yönerge örnekleri", "Imaginary examples of directives", "Erfundene Beispiele für Anweisungen");
-GameI18n.addUi("Bunlar yalnızca hayalî örneklerdir. Yönergeniz bambaşka bir düşünceden doğabilir.", "These are only imaginary examples. Your directive may come from a completely different idea.", "Dies sind nur erfundene Beispiele. Ihre Anweisung kann aus einem ganz anderen Gedanken entstehen.");
-GameI18n.addUi("İlham alabileceğiniz birkaç örnek", "Some examples for inspiration", "Einige Beispiele zur Anregung");
 GameI18n.addUi("Yönergenizi aşağıdaki ifadelerden biriyle başlatabilir veya tamamen kendi cümlenizi kurabilirsiniz.", "You can begin your directive with one of these phrases or make up your own sentence.", "Sie können Ihre Anweisung mit einem dieser Satzanfänge beginnen oder einen eigenen Satz formulieren.");
 GameI18n.addUi("+ Başka bir yönerge ekleyin", "+ Add another directive", "+ Weitere Anweisung hinzufügen");
 GameI18n.addUi("Hayal ettiğiniz mekân üzerine düşünün.", "Reflect on the place you imagined.", "Denken Sie über den vorgestellten Ort nach.");
@@ -162,8 +149,6 @@ GameI18n.addUi("Aşağıdaki sorular bir mekândan başka bir mekâna taşımak 
 GameI18n.addUi("Şimdi seçtiğiniz mekândan bir parçayı başka bir yere taşıdığınızı hayal edin.", "Now imagine bringing a piece of your chosen place somewhere else.", "Stellen Sie sich nun vor, ein Stück des gewählten Ortes an einen anderen zu bringen.");
 GameI18n.addUi("Kendi mekânsal aktarımınızı oluşturun.", "Create your own spatial transfer.", "Gestalten Sie Ihre eigene räumliche Übertragung.");
 GameI18n.addUi("Bir mekândan diğerine...", "From one place to another...", "Von einem Ort zum anderen ...");
-GameI18n.addUi("Hayalî bir örnek", "An imaginary example", "Ein erfundenes Beispiel");
-GameI18n.addUi("Bu yalnızca hayalî bir örnektir. Sizin taşımak istediğiniz şey bambaşka olabilir.", "This is only an imaginary example. What you want to bring may be entirely different.", "Dies ist nur ein erfundenes Beispiel. Vielleicht möchten Sie etwas ganz anderes übertragen.");
 GameI18n.addUi("+ Başka bir mekânsal aktarım ekleyin", "+ Add another transfer", "+ Weitere Übertragung hinzufügen");
 GameI18n.addUi("Bir mekândan birden fazla özellik taşıyabilir veya aynı özelliği farklı mekânlarda hayal edebilirsiniz.", "You can bring several qualities from one place or imagine the same quality in different places.", "Sie können mehrere Eigenschaften eines Ortes übertragen oder sich dieselbe Eigenschaft an verschiedenen Orten vorstellen.");
 GameI18n.addUi("Yeni mekânınız üzerine düşünün.", "Reflect on your new place.", "Denken Sie über Ihren neuen Ort nach.");
@@ -177,7 +162,6 @@ GameI18n.addUi("Aşağıdaki sorular aynı mekândaki farklı anları düşünme
 GameI18n.addUi("Aynı mekânın farklı zamanlardaki deneyimlerini de karşılaştırabilirsiniz. Tek bir an paylaşmanız yeterlidir.", "You can compare experiences of the same place at different times. Sharing one moment is also enough.", "Sie können Erfahrungen am selben Ort zu verschiedenen Zeiten vergleichen. Auch ein einzelner Moment genügt.");
 GameI18n.addUi("Değişen mekânsal deneyimlerinizi anlatın.", "Describe your changing experiences of the place.", "Beschreiben Sie Ihre sich verändernden Raumerfahrungen.");
 GameI18n.addUi("Aynı mekân, iki farklı an...", "The same place, two different moments...", "Derselbe Ort, zwei verschiedene Momente ...");
-GameI18n.addUi("Bu yalnızca hayalî bir örnektir. Deneyimleriniz daha olumlu, daha zorlayıcı, karmaşık veya belirsiz olabilir.", "This is only an imaginary example. Your experiences may be more positive, more difficult, complex, or uncertain.", "Dies ist nur ein erfundenes Beispiel. Ihre Erfahrungen können angenehmer, schwieriger, komplex oder ungewiss sein.");
 GameI18n.addUi("Aynı mekânda farklı zamanlarda yaşadığınız anları bir araya getirin.", "Bring together moments you experienced in the same place at different times.", "Bringen Sie Momente zusammen, die Sie zu verschiedenen Zeiten am selben Ort erlebt haben.");
 GameI18n.addUi("Her an, bedeniniz, zihniniz ve mekânla kurduğunuz ilişkinin başka bir hâlini gösterebilir. Deneyimlerinizin birbirinden çok farklı olması gerekmiyor.", "Each moment may show another aspect of your relationship with your body, mind, and the place. The moments need not be very different.", "Jeder Moment kann eine andere Seite Ihrer Beziehung zu Körper, Denken und Ort zeigen. Die Momente müssen nicht sehr verschieden sein.");
 GameI18n.addUi("+ Başka bir mekân kesiti ekleyin", "+ Add another moment in this place", "+ Weiteren Moment an diesem Ort hinzufügen");

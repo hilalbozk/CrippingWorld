@@ -12,13 +12,6 @@ const DIRECTIVE_CONTENT={
     'Bu yeni kuralla birlikte mekânda nelerin değişebileceğini düşünün.'
   ],
   pace:"Tek bir cümle yeterlidir. Tasarım bilgisine ihtiyacınız yok.",
-  examples:[
-    '“Bir bank, yorulduğum anda beni bulmak zorundadır.”',
-    '“Hiçbir bina, içindeki insanların bedenlerinden daha hızlı hareket etmelerini isteyemez.”',
-    '“Bir meydan, dinlenmek isteyen herkes için şeklini değiştirebilmelidir.”',
-    '“Her bekleme salonu, zamanın nasıl geçeceğine karar verme hakkını bekleyenlere bırakmalıdır.”'
-  ],
-  starters:['Bütün mekânlar ... yapabilmelidir.','Hiçbir mekân ... beklememelidir.','Ne zaman ..., mekân ... yapmalıdır.','Keşke bu mekân ... yapabilseydi.'],
   firstQuestions:[
     ['Hangi mekânı seçtiniz?','Bir oda, sokak, bina, park, ulaşım aracı veya hatırladığınız başka bir mekân olabilir.'],
     ['Bu mekân sizden nasıl davranmanızı bekliyor?','Hızınız, hareketleriniz, duruşunuz, sesiniz, görünüşünüz veya orada geçirdiğiniz zamanla ilgili beklentileri düşünebilirsiniz.'],

@@ -11,11 +11,10 @@ body.collection-mode #explore{padding:24px 0 56px}
 .collection-game button,.collection-game .collection-link{min-height:44px}
 .collection-hero{background:var(--collection);color:#142a2c;padding:28px 32px 38px}
 .collection-back{border:0;background:transparent;color:inherit;padding:5px 0;text-decoration:none;font-size:16px;cursor:pointer;display:inline-flex;align-items:center}
-.collection-hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;margin-top:18px}
+.collection-hero-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;margin-top:18px}
 .collection-number{font-size:14px;letter-spacing:.08em;color:#3e6265}
 .collection-hero h2{font-size:clamp(32px,4.7vw,54px);font-weight:750;margin:14px 0 20px;letter-spacing:-.04em}
 .collection-hero .collection-question{font-size:clamp(18px,2.1vw,22px);max-width:36ch;line-height:1.6}
-.collection-hero img{width:100%;max-height:350px}
 .collection-body{padding:32px}
 .collection-intro{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 .collection-divider{border-top:1px solid var(--collection-line);padding-top:28px;margin-top:28px}
@@ -79,4 +78,6 @@ body.collection-mode #explore{padding:24px 0 56px}
 .collection-count{text-align:right;font-size:14px;color:var(--muted)}
 .collection-recording{padding:16px;border:1px solid var(--collection-line);border-radius:12px;margin-bottom:18px}
 .collection-recording[hidden]{display:none}
-@media(max-width:700px){.collection-hero{padding:22px}.collection-hero-grid{grid-template-columns:1fr}.collection-hero img{max-height:230px}.collection-intro{grid-template-columns:1fr;gap:28px}.collection-body{padding:22px}.collection-methods{grid-template-columns:1fr}.collection-method{grid-template-columns:32px 1fr}.collection-method span,.collection-method strong{grid-column:2}.collection-method .collection-icon{grid-row:1/4;grid-column:1}.collection-file-types{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-pad{padding:18px}.collection-actions{grid-template-columns:1fr}.collection-game h3{font-size:22px}.collection-game{border-radius:16px}.collection-game summary{padding:16px}.collection-end nav{font-size:14px}body.collection-mode #explore>.container{padding:0 12px}}
+@media(max-width:700px){.collection-hero{padding:22px}.collection-hero-grid{grid-template-columns:1fr}.collection-intro{grid-template-columns:1fr;gap:28px}.collection-body{padding:22px}.collection-methods{grid-template-columns:1fr}.collection-method{grid-template-columns:32px 1fr}.collection-method span,.collection-method strong{grid-column:2}.collection-method .collection-icon{grid-row:1/4;grid-column:1}.collection-file-types{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-pad{padding:18px}.collection-actions{grid-template-columns:1fr}.collection-game h3{font-size:22px}.collection-game{border-radius:16px}.collection-game summary{padding:16px}.collection-end nav{font-size:14px}body.collection-mode #explore>.container{padding:0 12px}}
+
+.collection-game .collection-pad[hidden]{display:none!important}

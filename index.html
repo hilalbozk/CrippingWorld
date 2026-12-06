@@ -133,14 +133,10 @@
 .who{background:var(--who-bg)}
 .who-heading{border-bottom:1px solid var(--line);padding-bottom:18px}
 .who-heading h2{margin-bottom:0}
-.whogrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.whogrid{max-width:65ch}
 .whointro h3{margin:0 0 10px;font-size:19px}
 .whointro p{margin:0 0 13px;font-size:16px;line-height:1.65;max-width:65ch}
 .whointro p:last-child{margin-bottom:0}
-.whointro section+section{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
-.whointro .notice{border-color:var(--download-line);margin-top:16px}
-.whointro .downloadlink{margin:16px 0 15px}
-@media(max-width:850px){.whogrid{grid-template-columns:minmax(0,1fr);gap:24px}}
 /* Slightly larger game descriptions for comfortable reading. */
 .game .q{font-size:14px;line-height:1.5}
 .detailtop p{font-size:18px;line-height:1.6}
@@ -177,18 +173,18 @@
 .theme-button span{display:block}
 </style>
 <link rel="stylesheet" href="game-01.css">
-<link rel="stylesheet" href="game-02.css">
-<link rel="stylesheet" href="game-03.css">
+<link rel="stylesheet" href="game-02.css?v=20261206-examples">
+<link rel="stylesheet" href="game-03.css?v=20261206-examples">
 <link rel="stylesheet" href="game-04.css">
 <link rel="stylesheet" href="game-05.css">
-<link rel="stylesheet" href="game-06.css">
-<link rel="stylesheet" href="game-07.css">
-<link rel="stylesheet" href="game-08.css">
-<link rel="stylesheet" href="share.css?v=20261205-share">
+<link rel="stylesheet" href="game-06.css?v=20261206-examples">
+<link rel="stylesheet" href="game-07.css?v=20261206-examples">
+<link rel="stylesheet" href="game-08.css?v=20261206-examples">
+<link rel="stylesheet" href="share.css?v=20261206-contact">
 </head>
 <body>
 <a href="#main" class="skip" data-i18n="skip">Skip to content</a>
-<header class="nav"><a href="#home" class="logo" aria-label="Cripping Space, home" data-i18n-aria-label="navHome">CRIPPING<br>SPACE</a><nav class="navlinks" aria-label="Main navigation" data-i18n-aria-label="navLabel"><a href="#about" data-i18n="navAbout">About</a><a href="#who" data-i18n="whoAmI">Who Am I?</a><a href="#explore" data-i18n="navGames">The games</a><a href="#share" data-i18n="share">Share</a></nav></header>
+<header class="nav"><a href="#home" class="logo" aria-label="Cripping Space, home" data-i18n-aria-label="navHome">CRIPPING<br>SPACE</a><nav class="navlinks" aria-label="Main navigation" data-i18n-aria-label="navLabel"><a href="#about" data-i18n="navAbout">About</a><a href="#who" data-i18n="whoAmI">Who Am I?</a><a href="#explore" data-i18n="navGames">The games</a><a href="#share" data-i18n="share">Contact</a></nav></header>
 <main id="main">
 <section class="hero" id="home"><div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div><div class="bubble b4"></div><span class="eyebrow" data-i18n="heroEyebrow">A participatory research toolkit</span><h1>CRIPPING<br>SPACE</h1><p data-i18n="heroIntro">Exploring everyday spaces through changing bodies, diverse rhythms, and lived experiences.</p><a href="#explore" class="btn"><span data-i18n="heroAction">Explore the games</span> <span aria-hidden="true">↗</span></a></section>
 <section class="section intro" id="about"><div class="container introgrid"><div><div class="eyebrow" data-i18n="welcome">Welcome,</div><h2 data-i18n="aboutTitle">The same space does not always feel the same.</h2><p data-i18n="aboutFamiliar">A familiar corner can bring comfort one day and feel overwhelming the next. Our changing bodies, minds, rhythms and relationships shape how we experience everyday spaces.</p><p data-i18n="aboutToolkit">Through eight playful invitations, this MA research project explores the spatial knowledge within lived experience : beyond conventional maps, standards and checklists.</p><h3 class="about-subtitle" data-i18n="whyTitle">Why this research?</h3><div data-i18n-html="whyStandards"><p>Accessibility standards are essential, but they cannot fully capture the changing ways in which we experience space. This research pays attention to what spatial plans may overlook: fatigue and pauses, pleasure and comfort, waiting, care, and the small arrangements that shape everyday life.</p></div><div data-i18n-html="whyExperience"><p>Rather than asking you to evaluate spaces against a checklist, the toolkit invites you to show what a place feels like <em>from your own experience</em>. Your contributions may help develop alternative spatial maps, diagrams and speculative design experiments, according to the permissions you choose.</p></div><h3 class="about-subtitle" data-i18n="whoCan">Who can participate?</h3><div class="about-participation" data-i18n-html="whoWelcome"><p>Everyone is welcome to participate. This research particularly centers disabled, chronically ill, neurodivergent experiences and experiences of fluctuating capacities, without requiring anyone to identify with a specific category or disclose a diagnosis. You do not need design knowledge or special materials. You are welcome to share experiences related to disability, health or your body if they feel relevant to you, but there is no expectation to disclose medical or personal information. Choose one or more games, adapt them, leave them unfinished or return later. Writing, drawing, photos, collage, voice notes and memories are equally welcome.</p></div></div>
@@ -222,46 +218,15 @@
 <section class="section who" id="who" aria-labelledby="whoHeading">
   <div class="container">
     <div class="sectionhead who-heading">
-      <div><span class="eyebrow" data-i18n="whoEyebrow">Getting to know each other · Optional</span><h2 id="whoHeading" data-i18n="whoTitle">Situating ourselves</h2></div>
+      <div><span class="eyebrow" data-i18n="whoEyebrow">About me</span><h2 id="whoHeading" data-i18n="whoTitle">Situating ourselves</h2></div>
     </div>
-    <form class="whogrid" id="whoForm">
-      <div class="whointro">
-        <section>
-          <h3 data-i18n="aboutMe">A little about me</h3>
-          <p data-i18n="aboutMeResearch">I am a crip-cyborg design researcher exploring the relationships between bodies, time, space, and care. This research grows partly from my own lived experience of chronic illness and fluctuating bodily needs.</p>
-          <p data-i18n="aboutMeSpaces">My relationship with everyday spaces is not always the same. It changes with time, emotions, energy, technologies, and relations of care.</p>
-          <p data-i18n-html="aboutMeAim">My aim is to understand space as something that fluctuates, much like my own body. I embrace <em>cripping</em> as a word of possibility, a way to create, to resist, to hope, and to imagine spaces otherwise.</p>
-          <p data-i18n="aboutMeInvite">Rather than assuming that my experiences represent others, I invite your perspectives to expand, question, and reshape this research.</p>
-        </section>
-        <section>
-          <h3 data-i18n="aboutYou">A little about you</h3>
-          <p data-i18n="aboutYouSpaces">Our identities, bodies, minds, experiences, and relationships shape how we inhabit spaces, just as spaces shape our everyday experiences. These relationships can change over time, and no single category or diagnosis can fully describe a person.</p>
-          <p data-i18n="aboutYouIntro">If you wish, introduce yourself through words, a drawing, a collage, a voice note, or any other form of expression that feels right for you.</p>
-          <p data-i18n="aboutYouExperiences">Experiences related to disability, health, or your body are welcome if you choose to share them.</p>
-          <p class="notice"><strong data-i18n="aboutYouNotice">You do not need to introduce or define yourself to take part in the games.</strong></p>
-        </section>
-        <a class="downloadlink" id="whoDownload" href="downloads/english/who-am-i-card.pdf" hreflang="en" download="Cripping-Space-Who-Am-I-Card.pdf"><span aria-hidden="true">↓</span><span><strong data-i18n="whoDownload">Download Who Am I? Card</strong><small data-i18n="whoDownloadFormat">Two-page A5 card (PDF)</small></span></a>
-        <div class="field">
-          <label for="whoCardFile" data-i18n="whoAttach">Attach your Who Am I? card, or any part of it (optional)</label>
-          <input type="file" id="whoCardFile" accept="application/pdf,image/*,audio/*,.txt,.doc,.docx,.heic,.heif" aria-describedby="whoFileNote">
-          <span class="fine" id="whoFileNote" data-i18n="whoFileLimit">Attach one image, audio file, PDF, text file or Word document up to 10 MB.</span>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="eyebrow" data-i18n="whoWrite">Write here if you like</div>
-        <div class="field"><label for="whoName" data-i18n="whoNameLabel">Chosen name (optional)</label><input id="whoName" maxlength="200" autocomplete="off"></div>
-        <div class="field"><label for="whoDescribe" data-i18n="whoDescribe">How would you describe yourself?</label><textarea id="whoDescribe" maxlength="10000" placeholder="In your own words..." data-i18n-placeholder="whoDescribeHint"></textarea></div>
-        <div class="field"><label for="whoWhere" data-i18n="whoWhere">Where are you participating from?</label><input id="whoWhere" maxlength="1000" placeholder="A city, country or another description" data-i18n-placeholder="whoWhereHint"></div>
-        <div class="field"><label for="whoSpaces" data-i18n="whoSpaces">What kinds of spaces are part of your everyday life?</label><textarea id="whoSpaces" maxlength="10000" placeholder="Places, environments, routines..." data-i18n-placeholder="whoSpacesHint"></textarea></div>
-        <div class="field"><label for="whoContext" data-i18n="whoContext">Is there anything you'd like me to keep in mind while looking at your contributions?</label><textarea id="whoContext" maxlength="10000" placeholder="Anything you choose to share..." data-i18n-placeholder="whoContextHint"></textarea></div>
-        <p class="fine" id="whoOptional" data-i18n="whoOptional"></p>
-        <p class="fine" id="whoAvailability" data-i18n="whoClosed">Online submissions are currently closed.</p>
-        <div class="check"><input type="checkbox" id="whoConsent" required><label for="whoConsent" data-i18n="whoConsentLabel">I understand that participation is voluntary and that research use requires informed consent.</label></div>
-        <div class="check"><input type="checkbox" id="whoReproduce"><label for="whoReproduce" data-i18n="whoReproduceLabel">I would consider allowing my original contribution to appear in the thesis (optional; separate formal consent required).</label></div>
-        <button id="submitWho" type="submit" class="btn" disabled data-i18n="submitWho">Submit Who Am I?</button>
-        <p id="whoFormStatus" class="status" role="status"></p>
-      </div>
-    </form>
+    <div class="whogrid whointro">
+      <h3 data-i18n="aboutMe">A little about me</h3>
+      <p data-i18n="aboutMeResearch">I am a crip-cyborg design researcher exploring the relationships between bodies, time, space, and care. This research grows partly from my own lived experience of chronic illness and fluctuating bodily needs.</p>
+      <p data-i18n="aboutMeSpaces">My relationship with everyday spaces is not always the same. It changes with time, emotions, energy, technologies, and relations of care.</p>
+      <p data-i18n-html="aboutMeAim">My aim is to understand space as something that fluctuates, much like my own body. I embrace <em>cripping</em> as a word of possibility, a way to create, to resist, to hope, and to imagine spaces otherwise.</p>
+      <p data-i18n="aboutMeInvite">Rather than assuming that my experiences represent others, I invite your perspectives to expand, question, and reshape this research.</p>
+    </div>
   </div>
 </section>
 <section class="section" id="explore"><div class="container"><div class="sectionhead"><div><span class="eyebrow" data-i18n="gamesEyebrow">Eight invitations</span><h2 data-i18n="gamesTitle">Choose your game.</h2></div><p data-i18n="gamesIntro">There is no order to follow. You can play one game, several.</p></div><div id="gameGrid" class="games"></div><article id="gameDetail" class="detail" aria-live="polite"><div class="detailtop" id="detailTop"><button class="close" id="closeDetail" type="button" data-i18n="allGames">← All games</button><div class="eyebrow" id="detailNum"></div><h3 id="detailTitle"></h3><p id="detailQuestion"></p></div><div class="detailbody"><div><h4 data-i18n="gameAbout">What is this about?</h4><p id="detailAbout"></p><h4 class="detail-subtitle" data-i18n="gameNotice">What might you notice?</h4><p id="detailMore"></p><p class="fine" id="detailNote"></p></div><div><h4 data-i18n="gameSteps">How to play</h4><ol id="detailSteps"></ol><div class="prompt"><strong data-i18n="gamePrompt">You might ask yourself</strong><p id="detailPrompt"></p></div><div class="downloads" aria-label="Download material for this game" data-i18n-aria-label="downloadsLabel">
@@ -269,48 +234,23 @@
   <p class="fine" data-i18n="downloadsIntro">Download only what you need. Both documents are printable PDFs, and you can also respond in your own format.</p>
   <div class="downloadlinks"><a class="downloadlink" id="instructionDownload" href="#" hreflang="en" download><span aria-hidden="true">↓</span><span><strong data-i18n="instructionDownload">Download Game Instructions</strong><small data-i18n="instructionFormat">Read or print the game's explanation (PDF)</small></span></a><a class="downloadlink" id="sheetDownload" href="#" hreflang="en" download><span aria-hidden="true">↓</span><span><strong data-i18n="responseDownload">Download Response Sheet</strong><small data-i18n="responseFormat">Print or use the activity surface (PDF)</small></span></a></div>
 </div>
-<button class="btn" type="button" id="shareGame" data-i18n="shareGame">Share something from this game ↗</button></div></div></article></div></section>
-<section class="section share" id="share">
-  <div class="container sharegrid" id="shareContent">
+<button class="btn" type="button" id="shareGame" data-i18n="shareGame">Contact me ↗</button></div></div></article></div></section>
+<section class="section share" id="share" aria-labelledby="shareHeading">
+  <div class="container sharegrid">
     <div class="shareintro">
-      <h2 data-i18n="shareTitle">Share what you wish.</h2>
-      <p data-i18n="shareWelcome">A few words, an unfinished drawing, a map, a photograph, a voice note, or a fragment of an experience are all welcome.</p>
-      <p class="share-tr-only" data-i18n="shareAlone">You can contribute on your own or with support from someone else.</p>
-      <p data-i18n="shareSupport">You can share something you created independently or with support from someone else. Experiences related to disability, health, or your body are welcome if you choose to share them, but they are never expected.</p>
-      <p data-i18n="shareReturn">You do not need to finish a game to share something. You can contribute at different times, return on different days, or keep your explorations entirely to yourself.</p>
-      <p class="share-closing share-tr-only" data-i18n="shareClosing">You decide how much, when and how to share.</p>
+      <h2 id="shareHeading" data-i18n="shareTitle">Thank you for being here.</h2>
+      <p data-i18n="shareThanks">Thank you for exploring Cripping Space and making time for these games. Your experience can remain yours.</p>
+      <p data-i18n="shareContactIntro">If you would like to get in touch, you can write to me.</p>
+      <a class="textlink" href="mailto:me@hilalbozk.com">me@hilalbozk.com</a>
     </div>
-    <form id="contributionForm" class="panel"><h3 data-i18n="contribution">Your contribution</h3>
-      <div class="field"><label for="chosen" data-i18n="chosenName">Chosen name (optional)</label><small class="share-tr-only" data-i18n="optional">İsteğe bağlı</small><input id="chosen" maxlength="200" autocomplete="off" placeholder="Chosen name or pseudonym..." data-i18n-placeholder="shareNamePlaceholder"><small class="share-tr-only" data-i18n="namePrivacy">Gerçek adınızı paylaşmanız gerekmez; bir rumuz kullanabilirsiniz.</small></div>
-      <div class="field"><label for="contactEmail" data-i18n="contactEmailLabel">Email address for follow-up (optional)</label><input id="contactEmail" name="contactEmail" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" aria-describedby="contactEmailHint"><small id="contactEmailHint" data-i18n="contactEmailHint">Share your email only if you would like the researcher to be able to contact you about your contribution.</small></div>
-      <fieldset class="game-options"><legend data-i18n="games">Games</legend><small class="share-tr-only" data-i18n="gamesOptional">İsteğe bağlı · Birden fazla oyun seçebilirsiniz.</small><div id="gameOptions"></div><label class="check share-tr-only share-unlinked"><input type="checkbox" id="noGame"><span data-i18n="noGameLabel">Belirli bir oyunla ilişkili değil.</span></label></fieldset>
-      <div class="field"><label for="reflection" data-i18n="reflection">Your words (optional)</label><small class="share-tr-only" data-i18n="optional">İsteğe bağlı</small><textarea id="reflection" maxlength="10000" placeholder="Share a thought, memory or experience in your own words..." data-i18n-placeholder="reflectionHint"></textarea></div>
-      <div class="field share-upload-field"><label for="uploads" data-i18n="uploads">Photographs, drawings, audio, Who Am I? card or PDF (optional)</label><small class="share-tr-only" data-i18n="optional">İsteğe bağlı</small><p class="share-tr-only" data-i18n="filesOnly">Yazılı yanıt vermeden yalnızca dosya yükleyerek de katkıda bulunabilirsiniz.</p>
-        <div class="share-upload-tools share-tr-only" role="group" aria-label="Dosya ekleme seçenekleri" data-i18n-aria-label="fileOptions">
-          <button type="button" data-share-file="image/*,.heic,.heif">▧<span data-i18n="filePhoto">Fotoğraf</span></button>
-          <button type="button" data-share-file="image/*,.pdf">◉<span data-i18n="fileDrawing">Çizim / Kolaj</span></button>
-          <button type="button" id="shareRecord">♩<span data-i18n="fileRecord">Ses kaydı oluşturun</span></button>
-          <button type="button" data-share-file="audio/*,.webm,.opus,.flac">♫<span data-i18n="fileAudio">Ses dosyası</span></button>
-          <button type="button" data-share-file=".pdf,image/*">▣<span data-i18n="fileWho">Ben Kimim? kartı</span></button>
-          <button type="button" data-share-file=".pdf,image/*,.doc,.docx,.txt">⇧<span data-i18n="fileSheet">Yanıt sayfası / PDF</span></button>
-        </div>
-        <div class="share-recording share-tr-only" id="shareRecording" hidden><span id="shareRecordingInfo" role="status" data-i18n="recordingInitial">Ses kaydı sürüyor · 0:00</span><button type="button" id="shareRecordStop" data-i18n="recordStop">Kaydı bitir ve ekle</button></div>
-        <div class="share-drop share-tr-only" id="shareDrop"><span aria-hidden="true">☁</span><strong data-i18n="dropFiles">Dosyalarınızı buraya sürükleyin</strong><small data-i18n="orBrowse">veya cihazınızdan seçin</small><button type="button" id="shareBrowse" data-i18n="browseFiles">Dosya seçin</button></div>
-        <input type="file" id="uploads" accept="image/*,audio/*,application/pdf,.txt,.doc,.docx,.heic,.heif" aria-describedby="fileNote" multiple>
-        <ul class="share-file-list share-tr-only" id="shareFileList" aria-label="Eklenen dosyalar" data-i18n-aria-label="attachedFiles"></ul>
-        <span class="fine" id="fileNote" data-i18n="uploadLimit">Attach up to five files, with 10 MB per file and 20 MB combined.</span>
-        <small class="share-tr-only" data-i18n="otherPeoplePrivacy">Başkalarına ait kişisel bilgileri, görüntüleri veya ses kayıtlarını izinleri olmadan paylaşmayın.</small>
-        <p id="shareFileStatus" class="status share-tr-only" role="status"></p>
-      </div>
-      <div class="field share-tr-only"><label for="shareFileContext" data-i18n="fileContextQuestion">Eklemek istediğiniz bir not var mı?</label><small data-i18n="optional">İsteğe bağlı</small><textarea id="shareFileContext" maxlength="4000" placeholder="Katkınızı değerlendirirken göz önünde bulundurmamı istediğiniz bir şey varsa burada paylaşabilirsiniz..." data-i18n-placeholder="fileContextPlaceholder"></textarea></div>
-      <div class="share-consent"><h4 class="share-tr-only" data-i18n="researchHeading">Katkılarınız ve araştırma</h4><p class="share-tr-only" data-i18n="scieboNotice">Katkınızı gönderdiğinizde, yanıtlarınız ve varsa eklediğiniz dosyalar araştırma ekibinin sciebo depolama alanına aktarılır.</p>
-        <div class="check"><input type="checkbox" id="consent" required><label for="consent" data-i18n="consent">I understand that participation is voluntary and that research use requires informed consent.</label></div>
-        <div class="check"><input type="checkbox" id="reproduce"><label for="reproduce" data-i18n="reproduce">I would consider allowing my original contribution to appear in the thesis (optional; separate formal consent required).</label></div>
-      </div>
-      <button type="submit" id="submit" class="btn" disabled data-i18n="submissionsClosed">Submissions closed</button><p id="formStatus" class="status" role="status"></p>
+    <form id="contactForm" class="panel" aria-labelledby="contactHeading">
+      <h3 id="contactHeading" data-i18n="contactHeading">Send a short message</h3>
+      <div class="field"><label for="contactReply" data-i18n="contactReplyLabel">Your email address</label><input id="contactReply" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com"></div>
+      <div class="field"><label for="contactMessage" data-i18n="contactMessageLabel">Your message</label><textarea id="contactMessage" maxlength="2000" required data-i18n-placeholder="contactMessagePlaceholder" placeholder="Write your message here..."></textarea></div>
+      <p class="fine" data-i18n="contactMailNote">The button opens a draft in your email app. You can review it before sending.</p>
+      <button type="submit" class="btn" data-i18n="contactOpenMail">Open email draft</button>
     </form>
   </div>
-  <div class="container share-thanks-wrap" id="shareThanks" hidden><div class="share-thanks" tabindex="-1"><small id="shareThanksEyebrow">Yazma</small><h2 id="shareThanksTitle">Paylaştığınız için teşekkür ederim.</h2><p id="shareThanksLead">Katkınız araştırmaya ulaştı.</p><p id="shareThanksBody">Deneyimleriniz, düşünceleriniz ve hayalleriniz, gündelik mekânları başka türlü anlamaya ve hayal etmeye katkıda bulunuyor.</p><p id="shareThanksReturn">Dilerseniz başka bir oyunu keşfedebilir, farklı bir zamanda yeni bir katkı paylaşabilir veya burada durabilirsiniz.</p><p id="shareThanksPace">Kendi ritminizde, kendi yöntemlerinizle.</p><a href="#explore" id="shareThanksGames">Tüm oyunlara dön</a></div></div>
 </section>
 </main>
 <footer class="footer"><div class="footerinner"><div><span class="small">MA Integrated Design Research · TH Köln</span><div><a href="mailto:me@hilalbozk.com">me@hilalbozk.com</a></div></div>
@@ -323,7 +263,7 @@
   <button class="theme-button" id="themeButton" type="button" hidden><span aria-hidden="true"></span></button>
 </div>
 </div></footer>
-<script src="translations.js?v=20261206-copy"></script>
+<script src="translations.js?v=20261206-contact"></script>
 <script src="language.js?v=20261206-i18n"></script>
 <script>
 const GAMES=[
@@ -338,8 +278,6 @@ const GAMES=[
 ];
 const grid = document.getElementById('gameGrid');
 const detail = document.getElementById('gameDetail');
-const gameOptions = document.getElementById('gameOptions');
-const whoDownload = document.getElementById('whoDownload');
 const instructions = document.getElementById('instructionDownload');
 const sheet = document.getElementById('sheetDownload');
 const detailSteps = document.getElementById('detailSteps');
@@ -354,34 +292,15 @@ const gameLabels = GAMES.map(game => {
   button.addEventListener('click', () => openGame(game));
   grid.appendChild(button);
 
-  const option = document.createElement('label');
-  option.className = 'check';
-  const checkbox = document.createElement('input');
-  checkbox.type = 'checkbox';
-  checkbox.name = 'game';
-  checkbox.id = `share-game-${game.id}`;
-  checkbox.value = game.id;
-  const optionText = document.createElement('span');
-  const number = document.createElement('span');
-  number.className = 'share-game-number';
-  number.textContent = game.id;
-  const title = document.createElement('span');
-  optionText.append(number, title);
-  option.style.setProperty('--tone', game.tone);
-  option.append(checkbox, optionText);
-  gameOptions.appendChild(option);
-
-  return { game, button, optionText };
+  return { game, button };
 });
 
 function updateGameLabels() {
-  updatePdfDownload(whoDownload, 'who-am-i-card', 'Who-Am-I-Card');
-  gameLabels.forEach(({ game, button, optionText }) => {
+  gameLabels.forEach(({ game, button }) => {
     const { id, title, q } = siteLanguage.game(game);
     button.setAttribute('aria-label', siteLanguage.text('gameOpen', 'Open game {0}: {1}', id, title));
     button.querySelector('.gtitle').textContent = title;
     button.querySelector('.q').textContent = q;
-    optionText.lastElementChild.textContent = title;
   });
   if (detail.classList.contains('show')) updateGameDetail(active);
 }
@@ -454,40 +373,39 @@ document.getElementById('closeDetail').addEventListener('click', () => {
   document.getElementById('explore').scrollIntoView();
 });
 document.getElementById('shareGame').addEventListener('click', () => {
-  document.getElementById('noGame').checked = false;
-  document.getElementById(`share-game-${active.id}`).checked = true;
   document.getElementById('share').scrollIntoView({ behavior: 'smooth' });
 });
 </script>
-<script src="submission.js?v=20261205-contact"></script>
-<script src="share.js?v=20261205-share"></script>
-<script src="game-translations.js?v=20261206-i18n"></script>
+<script src="submission.js?v=20261206-share"></script>
+<script src="contact.js?v=20261206"></script>
+<script src="game-translations.js?v=20261206-examples"></script>
 <script src="game-i18n.js?v=20261206-i18n"></script>
-<script src="game-ui-translations.js?v=20261206-i18n"></script>
+<script src="game-ui-translations.js?v=20261206-examples"></script>
 <script src="game-01-content.js?v=20261206-copy"></script>
 <script src="collection-core.js?v=20261206-copy"></script>
 <script src="question-migration.js?v=20261206-copy"></script>
-<script src="game-01.js?v=20261206-i18n"></script>
-<script src="game-02-content.js?v=20261206-copy"></script>
+<script src="game-01.js?v=20261206-consent"></script>
+<script src="game-02-content.js?v=20261206-examples"></script>
 <script src="spoon-core.js?v=20261206-copy"></script>
-<script src="game-02.js?v=20261206-i18n"></script>
-<script src="game-03-content.js?v=20261206-copy"></script>
+<script src="game-02.js?v=20261206-examples"></script>
+<script src="game-03-content.js?v=20261206-examples"></script>
 <script src="map-core.js?v=20261206-copy"></script>
-<script src="game-03.js?v=20261206-i18n"></script>
+<script src="game-03.js?v=20261206-examples"></script>
 <script src="game-04-content.js?v=20261206-copy"></script>
 <script src="wait-core.js?v=20261206-copy"></script>
-<script src="game-04.js?v=20261206-i18n"></script>
+<script src="game-04.js?v=20261206-consent"></script>
 <script src="game-05-content.js?v=20261206-copy"></script>
 <script src="companion-core.js?v=20261206-copy"></script>
-<script src="game-05.js?v=20261206-i18n"></script>
-<script src="game-06-content.js?v=20261206-copy"></script>
+<script src="game-05.js?v=20261206-consent"></script>
+<script src="game-06-content.js?v=20261206-examples"></script>
 <script src="directive-core.js?v=20261206-copy"></script>
-<script src="game-06.js?v=20261206-i18n"></script>
-<script src="game-07-content.js?v=20261206-copy"></script>
+<script src="game-06.js?v=20261206-examples"></script>
+<script src="game-07-content.js?v=20261206-examples"></script>
 <script src="transfer-core.js?v=20261206-copy"></script>
-<script src="game-07.js?v=20261206-i18n"></script>
-<script src="game-08-content.js?v=20261206-copy"></script>
+<script src="game-07.js?v=20261206-examples"></script>
+<script src="game-08-content.js?v=20261206-examples"></script>
 <script src="changing-core.js?v=20261206-copy"></script>
-<script src="game-08.js?v=20261206-i18n"></script>
+<script src="game-08.js?v=20261206-examples"></script>
+<script src="compact-answers.js?v=20261206"></script>
 <script src="game-routing.js"></script>
 </body></html>

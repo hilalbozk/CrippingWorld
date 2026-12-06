@@ -36,9 +36,6 @@
           <div class="collection-pace">${icon('clock')}<h4>Kendi ritminizde</h4><p>${escape(c.pace)}</p></div>
         </div>
       </div>
-      <section class="directive-examples collection-divider" aria-labelledby="directiveExamplesTitle"><h3 id="directiveExamplesTitle">Mekânlar başka türlü davransaydı...</h3>
-        <div><small>Hayalî yönerge örnekleri</small>${c.examples.map(example=>`<p><em>${escape(example)}</em></p>`).join('')}<small>Bunlar yalnızca hayalî örneklerdir. Yönergeniz bambaşka bir düşünceden doğabilir.</small></div>
-      </section>
       <section class="collection-divider" aria-labelledby="directiveMethodsTitle"><h3 id="directiveMethodsTitle">Kendi yönteminizle katılın.</h3>
         <p>Katılmanın tek bir yolu yok. Aşağıdaki yöntemlerden birini veya birkaçını kullanabilirsiniz.</p>
         <div class="collection-methods">
@@ -59,8 +56,6 @@
               <div class="directive-rules" aria-labelledby="directiveRulesTitle">
                 <h4 id="directiveRulesTitle">${icon('pen')} Başka Türlü Mekân Kuralları</h4>
                 <p>Şimdi kuralları siz belirleyin. Mekânın sizin ihtiyaçlarınıza, ritimlerinize veya hayallerinize göre davranabileceğini düşünün.</p>
-                <p>Yönergenizi aşağıdaki ifadelerden biriyle başlatabilir veya tamamen kendi cümlenizi kurabilirsiniz.</p>
-                <div class="directive-starters">${c.starters.map(start=>`<div><em>${escape(start)}</em></div>`).join('')}</div>
                 <div id="directiveRules"></div>
                 <button type="button" class="collection-button collection-wide" id="directiveAdd">+ Başka bir yönerge ekleyin</button>
                 <small>Yönergeleriniz birbiriyle çelişebilir, zamanla değişebilir veya tamamlanmamış kalabilir. Tek bir yönerge yeterlidir.</small>
@@ -108,7 +103,7 @@
           <p><strong>Ne kadarını paylaşmak istediğinize siz karar verirsiniz.</strong></p>
           <div class="collection-divider"><h4>Katkılarınız ve araştırma</h4><p class="collection-hint">Yanıtlarınızı gönderdiğinizde, yanıtlarınız ve varsa eklediğiniz dosyalar araştırma ekibinin sciebo depolama alanına aktarılır.</p>
             <label class="collection-check"><input type="checkbox" id="directiveConsent" required><span>Katılımın gönüllü olduğunu ve katkılarımın araştırmada kullanılabilmesi için bilgilendirilmiş onamımın gerektiğini anlıyorum.</span></label>
-            <label class="collection-check"><input type="checkbox" id="directiveReproduce"><span>Özgün katkılarımın tezde yayımlanmasına izin vermeyi değerlendirebilirim.</span></label>
+            <label class="collection-check"><input type="checkbox" id="directiveReproduce"><span>Özgün katkılarımın tezde yayımlanmasına onay veriyorum.</span></label>
           </div>
           <p class="collection-count" id="directiveCount"></p>
           <div class="collection-actions"><button type="button" class="collection-button" id="directiveSave">${icon('save')} Taslak olarak kaydet</button><button type="submit" class="collection-button collection-primary" id="directiveSubmit">Katkımı gönder</button></div>
@@ -214,7 +209,7 @@
     $('directiveRules').replaceChildren();data.directives.slice(0,12).forEach(rule=>addRule(Array.isArray(rule)?rule:[]));
     if(!$('directiveRules').children.length)addRule();
     files=data.files.filter(file=>file instanceof Blob&&typeof file.name==='string');renderFiles();updateCount();
-    status('Kaydettiğiniz taslak yüklendi. Göndermeden önce katılım izinlerinizi yeniden seçin.');
+    window.CompactAnswers?.sync('06'); status('Kaydettiğiniz taslak yüklendi. Göndermeden önce katılım izinlerinizi yeniden seçin.');
   }).catch(()=>{});
   $('directiveCopy').addEventListener('click',async()=>{const value=response();if(!value){status('Kopyalanacak yazılı bir yanıt veya yönerge henüz yok.');return;}
     try{await navigator.clipboard.writeText(`${c.title}\n${$('directiveName').value.trim()}\n\n${value}`);status('Yazılı yanıtlarınız ve yönergeleriniz kopyalandı.');}
@@ -229,7 +224,7 @@
     if(!$('directiveConsent').checked){$('directiveConsent').reportValidity();return;}
     submissionBusy=true;status('Katkınız gönderiliyor…');
     const success=await sendSubmission({form,status:$('directiveStatus'),endpoint:submissionEndpoint,
-      submission:{chosen:data.chosen.trim(),game:['06'],reflection,consentAcknowledged:true,considerThesisReproduction:$('directiveReproduce').checked},
+      submission:{chosen:data.chosen.trim(),contactEmail:window.CompactAnswers.email('06'),game:['06'],reflection,consentAcknowledged:true,considerThesisReproduction:$('directiveReproduce').checked},
       files:[...files],maxFiles:CollectionCore.maxFiles,limitKey:'uploadLimit'});
     submissionBusy=false;
     if(success){files=[];renderFiles();$('directiveRules').replaceChildren();addRule();updateCount();$('directiveFileStatus').textContent='';

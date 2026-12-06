@@ -27,12 +27,13 @@ class GameUploadTests(unittest.TestCase):
   for changes in [dict(consentAcknowledged=False,reflection='Anı'),dict(),dict(reflection='x'*10001)]:
    d=self.data();d.update(changes)
    with self.assertRaises(InvalidSubmission):self.manifest(d)
- def test_other_games_and_who_am_i_still_supported(self):
+ def test_other_games_still_supported(self):
   d=self.data();d.update(game=['02','08'],reflection='Another game')
   m,_=self.manifest(d);self.assertEqual(m['games'],['02','08'])
-  d=self.data();d['game']='';d['whoAmI']={'description':'Biraz benden'}
-  with zipfile.ZipFile(io.BytesIO(archive_submission(d,'test',who_am_i=True))) as z:
-   self.assertEqual(json.loads(z.read('submission.json'))['who_am_i']['description'],'Biraz benden')
+ def test_thesis_reproduction_choice_is_recorded_as_consent(self):
+  d=self.data();d.update(reflection='Bir gözlem',considerThesisReproduction=True)
+  m,_=self.manifest(d)
+  self.assertIs(m['thesis_reproduction_consent'],True)
  def test_contribution_without_game(self):
   d=self.data();d.update(game=[],unlinked=True,reflection='Kısa bir anı')
   m,_=self.manifest(d)

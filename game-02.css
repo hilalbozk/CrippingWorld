@@ -3,15 +3,7 @@
 .spoon-game details[open]>summary{background:#f9dfac}
 .spoon-game .collection-steps li:before{background:#f9dfac}
 .spoon-game .collection-end{background:#f9dfac}
-.spoon-example,.spoon-receipt{background:#fff9ed;color:#211e18;border:1px solid #e2d7bf;border-radius:11px;padding:20px;margin-top:24px}
-.spoon-example{text-align:center}
-.spoon-example h4{font-size:20px;margin:0 0 3px}
-.spoon-example p{color:#635e51;font-size:15px}
-.spoon-example table{border-collapse:collapse;width:100%;font-size:15px;text-align:left;margin:18px 0}
-.spoon-example td{padding:8px 0}
-.spoon-example td:last-child{text-align:right;white-space:nowrap}
-.spoon-example tfoot td{border-top:1px solid #cbbfa8;font-weight:700;padding-top:16px}
-.spoon-example .example-note{text-align:left;font-size:13px;margin:0}
+.spoon-receipt{background:#fff9ed;color:#211e18;border:1px solid #e2d7bf;border-radius:11px;padding:20px;margin-top:24px}
 .spoon-theory{border-block:1px solid var(--collection-line);padding-block:26px;margin-block:26px}
 .spoon-receipt h4{margin:0 0 8px}
 .spoon-receipt p{font-size:15px}
@@ -28,7 +20,7 @@
 .spoon-game .collection-hero h2{margin-bottom:10px}
 .spoon-game .collection-hero .collection-question{margin-bottom:0}
 .spoon-game .collection-primary{background:#244c4f;color:white}
-@media(max-width:700px){.spoon-example{padding:14px}.spoon-receipt{padding:16px}.spoon-moment{padding:12px}}
+@media(max-width:700px){.spoon-receipt{padding:16px}.spoon-moment{padding:12px}}
 
 .spoon-receipt small,.spoon-receipt .collection-hint{color:#665e50}
 .spoon-receipt input::placeholder,.spoon-receipt textarea::placeholder{color:#6b665d}

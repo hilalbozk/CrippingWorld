@@ -12,12 +12,6 @@ const TRANSFER_CONTENT={
     'Hayalinizi yazın, çizin, seslendirin veya kendi yönteminizle ifade edin.'
   ],
   pace:"Her iki mekânı da ziyaret etmeniz gerekmiyor. Tek bir fikir yeterlidir.",
-  example:[
-    'Evinizde, yorulduğunuzda uzanabildiğiniz ve kimseye açıklama yapmak zorunda kalmadığınız bir köşe olduğunu düşünün.',
-    'Bu köşenin fiziksel biçimini değil, size sunduğu özgürlüğü bir tren istasyonuna taşıdığınızı hayal edin.',
-    'İnsanların oturabildiği, uzanabildiği, kendi ihtiyaçlarına göre dinlenebildiği ve bunu yapmak için herhangi bir gerekçe sunmak zorunda olmadığı bir istasyon...',
-    'Burada taşınan şey bir mobilya değil, açıklama yapmak zorunda kalmadan dinlenebilme özgürlüğü.'
-  ],
   firstQuestions:[
     ['Bu mekân sizin için neden anlamlı?','Orada nasıl hissettiğinizi, neler yapabildiğinizi veya nasıl ilişkiler kurduğunuzu anlatabilirsiniz.'],
     ['Bu özellik sizin için neyi mümkün kılıyor?','Dinlenmek, hareket etmek, yalnız kalmak, birlikte olmak, güvende hissetmek veya keyif almak gibi deneyimleri düşünebilirsiniz.']

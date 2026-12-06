@@ -20,13 +20,6 @@
 .transfer-cards .collection-button:hover{background:#f9e9cf}
 @media(max-width:700px){.transfer-cards{padding:15px}.transfer-card{padding:12px}}
 
-.transfer-examples>div{background:#fff6e8;color:#3a2c20;border-radius:10px;padding:20px;margin-top:18px}
-.transfer-examples small{color:#715d48}
-.transfer-examples p{border-bottom:1px solid #e8d5bd;padding:12px 0;margin:0;font-size:16px}
-.transfer-examples p:last-of-type{border-bottom:0}
-._unused_starters{background:white;border:1px solid #ead9c5;border-radius:8px;margin:12px 0;padding:4px 12px}
-._unused_starters div{padding:9px 0;border-bottom:1px solid #ead9c5}
-._unused_starters div:last-child{border:0}
 
 .transfer-card .transfer-step{border:1px solid #e6ddd2;border-radius:8px;padding:12px;margin:10px 0}
 .transfer-card .transfer-step.piece{background:#f8dbaf;border-color:#f8dbaf}
@@ -36,4 +29,3 @@
 .transfer-card .transfer-step textarea{background:transparent;min-height:80px}
 .transfer-arrow{text-align:center;color:#b78a4d;font-size:22px;line-height:1}
 .transfer-card-reflection{border-top:1px solid #e6ddd2;margin-top:14px;padding-top:5px}
-.transfer-example-result{border-top:1px solid #e3cda9!important;margin-top:10px!important;font-weight:600}

@@ -13,12 +13,6 @@ const CHANGING_CONTENT={
     'Nelerin değiştiğine, nelerin aynı kaldığına ve mekânın farklı ihtiyaçlarınıza nasıl karşılık verdiğine bakın.'
   ],
   pace:"Mekânı yeniden ziyaret etmeniz gerekmiyor. Anılarınızdan başlayabilirsiniz. Küçük değişimler de anlamlıdır.",
-  example:[
-    ['','Her gün kullandığınız bir kütüphaneyi düşünün.'],
-    ['Birinci an','Pencerenin önündeki masada oturuyor, gün ışığından keyif alıyor ve uzun süre çalışabiliyorsunuz. Çevrenizdeki küçük hareketler ve sesler sizi rahatsız etmiyor.'],
-    ['İkinci an','Başka bir gün aynı masada oturuyorsunuz. Bu kez ışık fazla yoğun, sandalyede uzun süre oturmak zor ve çevrenizdeki sesler dikkatinizi dağıtıyor. Uzanabileceğiniz veya yalnız kalabileceğiniz bir yer arıyorsunuz.'],
-    ['','Kütüphanenin fiziksel düzeni değişmedi. Ancak ihtiyaçlarınız ve mekânla kurduğunuz ilişki değişti.']
-  ],
   firstQuestions:[
     ['Hangi mekânı seçtiniz?','Bir oda, ev, sokak, bina, kütüphane, ulaşım aracı veya hatırladığınız başka bir mekân olabilir.'],
     ['Bu mekânda hangi iki anı karşılaştırmak istiyorsunuz?','Farklı günler, saatler, ruh hâlleri veya bedensel ihtiyaçlar içeren anlar olabilir.'],

@@ -1,49 +1,9 @@
-.share .share-tr-only{display:block}
-.share [hidden]{display:none!important}
 .share{padding-bottom:54px}
 .sharegrid{align-items:start}
 .shareintro h2{margin-top:0}
-.shareintro p{font-size:16px;line-height:1.55}
-.shareintro .share-closing{border-top:1px solid var(--line);padding-top:18px;margin-top:22px;font-style:italic}
-.share #contributionForm{max-width:620px;width:100%;margin-left:auto}
-.share #contributionForm h3{font-size:26px;line-height:1.2;margin:0 0 20px}
-.share #contributionForm .field>small{font-size:12px;color:var(--muted)}
-.share #contributionForm .field>p{margin:0 0 4px;font-size:13px}
-.share #contributionForm .field textarea{min-height:135px}
-.share #contributionForm .game-options{padding:10px 12px;border:1px solid var(--field-line)}
-.share #contributionForm .game-options>small{font-size:12px;color:var(--muted);margin:0 0 8px}
-.share #contributionForm .game-options .check{display:flex;align-items:center;gap:8px;line-height:1.3}
-.share #contributionForm .game-options .check input{margin:0;accent-color:#263e3b}
-.share #contributionForm .game-options .check span{display:inline-flex;align-items:center;gap:8px}
-.share #contributionForm .game-options .share-game-number{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;border-radius:6px;background:var(--tone);font-weight:700;font-size:11px}
-.share #contributionForm .game-options .share-unlinked{border-top:1px solid var(--line);margin-top:9px;padding-top:10px}
-.share-upload-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.share-upload-tools button{border:1px solid var(--field-line);border-radius:8px;background:transparent;color:var(--ink);padding:10px 5px;min-height:58px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:20px;line-height:1.1}
-.share-upload-tools button span{font-size:12px;margin-top:5px}
-.share-upload-tools button:hover,.share-drop button:hover{background:var(--download-hover)}
-.share-drop{border:1.5px dashed var(--field-line);border-radius:10px;padding:20px 10px;display:flex;align-items:center;flex-direction:column;text-align:center;gap:5px}
-.share-drop.is-dragging{background:var(--download-hover);border-color:var(--focus)}
-.share-drop>span{font-size:32px;line-height:1}
-.share-drop strong{font-size:13px}
-.share-drop small{font-size:12px;color:var(--muted)}
-.share-drop button,.share-recording button,.share-file-list button{border:1px solid var(--field-line);border-radius:8px;background:transparent;color:var(--ink);padding:5px 12px;font-size:12px}
-.share-upload-field #uploads{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.share-file-list{padding:0;margin:0;list-style:none}
-.share-file-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}
-.share-recording{padding:10px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
-.share-consent{border-top:1px solid var(--line);padding-top:15px;margin-top:12px}
-.share-consent h4{margin:0 0 9px}
-.share-consent>p{font-size:13px;line-height:1.45;margin:0 0 16px}
-.share #submit{width:100%}
-.share-thanks-wrap{max-width:800px}
-.share-thanks{background:light-dark(#242424,#242424);color:#f7f7f7;border:1px solid #494949;border-radius:15px;padding:24px}
-.share-thanks h2{font-size:clamp(23px,3vw,34px);letter-spacing:-.03em;margin:8px 0 16px}
-.share-thanks p{font-size:15px;line-height:1.5;margin:13px 0}
-.share-thanks small{color:#c6c6c6}
-.share-thanks a{display:inline-block;margin-top:8px;text-decoration:none;border-bottom:1px solid #ddd}
-.share-thanks a:hover{text-decoration:underline}
-@media(max-width:850px){.share #contributionForm{max-width:none;margin-left:0}}
-
-.share .share-upload-tools{display:grid}
-.share .share-drop{display:flex}
-.share .share-recording{display:flex}
+.shareintro p{font-size:17px;line-height:1.6;max-width:48ch}
+.share #contactForm{max-width:460px;width:100%;margin-left:auto}
+.share #contactForm h3{font-size:24px;line-height:1.2;margin:0 0 20px}
+.share #contactForm textarea{min-height:110px}
+.share #contactForm .fine{margin:0 0 18px}
+@media(max-width:850px){.share #contactForm{max-width:none;margin-left:0}}

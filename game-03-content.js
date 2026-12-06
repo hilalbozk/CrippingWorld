@@ -24,6 +24,5 @@ const MAP_CONTENT = {
   closingQuestions: [
     ['Haritanız geleneksel bir haritanın göstermediği neleri gösteriyor?', 'Kendi deneyiminizden doğan mekânsal bilgiyi düşünün.'],
     ['Eklemek istediğiniz başka bir şey var mı?', 'Haritanıza veya deneyiminize ilişkin kendi düşüncelerinize burada yer açabilirsiniz.']
-  ],
-  examples: [['◉','Dinlenebildiğim yer'],['≈','Duyusal yoğunluk'],['···','Kesintiye uğrayan hareket'],['✳','Beklenmedik destek'],['↱','Yön değiştirdiğim yer'],['○','Zamanın genişlediği an']]
+  ]
 };

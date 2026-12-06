@@ -35,14 +35,6 @@
         </div>
         <div><h3>Nasıl oynanır?</h3><ol class="collection-steps">${c.steps.map(step => `<li>${escape(step)}</li>`).join('')}</ol>
           <div class="collection-pace">${icon('clock')}<h4>Kendi ritminizde</h4><p>${escape(c.pace)}</p></div>
-          <div class="spoon-example"><h4>Örnek kaşık fişi</h4><p>Bir market yolculuğu</p>
-            <table aria-label="Örnek kaşık fişi"><tbody>
-              <tr><td>Başlangıç enerjisi</td><td>8</td></tr><tr><td>Dışarı çıkmak için hazırlanmak</td><td>−2</td></tr>
-              <tr><td>Otobüs beklemek</td><td>−1</td></tr><tr><td>Kalabalık market</td><td>−3</td></tr>
-              <tr><td>Bir bankta dinlenmek</td><td>+2</td></tr><tr><td>Eve dönmek</td><td>−2</td></tr>
-              </tbody><tfoot><tr><td>Kalan enerji</td><td>2 kaşık</td></tr></tfoot></table>
-            <p class="example-note">Bu yalnızca hayalî bir örnektir. Herkesin enerji deneyimi farklıdır.</p>
-          </div>
         </div>
       </div>
       <section class="collection-divider" aria-labelledby="spoonMethodsTitle"><h3 id="spoonMethodsTitle">Kendi yönteminizle katılın.</h3>
@@ -114,7 +106,7 @@
           <p><strong>Ne kadarını paylaşmak istediğinize siz karar verirsiniz.</strong></p>
           <div class="collection-divider"><h4>Katkılarınız ve araştırma</h4><p class="collection-hint">Yanıtlarınızı gönderdiğinizde, yanıtlarınız ve varsa eklediğiniz dosyalar araştırma ekibinin sciebo depolama alanına aktarılır.</p>
             <label class="collection-check"><input type="checkbox" id="spoonConsent" required><span>Katılımın gönüllü olduğunu ve katkılarımın araştırmada kullanılabilmesi için bilgilendirilmiş onamımın gerektiğini anlıyorum.</span></label>
-            <label class="collection-check"><input type="checkbox" id="spoonReproduce"><span>Özgün katkılarımın tezde yayımlanmasına izin vermeyi değerlendirebilirim.</span></label>
+            <label class="collection-check"><input type="checkbox" id="spoonReproduce"><span>Özgün katkılarımın tezde yayımlanmasına onay veriyorum.</span></label>
           </div>
           <p class="collection-count" id="spoonCount"></p>
           <div class="collection-actions"><button type="button" class="collection-button" id="spoonSave">${icon('save')} Taslak olarak kaydet</button><button type="submit" class="collection-button collection-primary" id="spoonSubmit">Katkımı gönder</button></div>
@@ -226,7 +218,7 @@
     $('spoonMoments').replaceChildren();data.moments.slice(0,20).forEach(moment=>addMoment(moment&&typeof moment==='object'?moment:{}));
     if(!$('spoonMoments').children.length)addMoment();
     files=data.files.filter(file=>file instanceof Blob&&typeof file.name==='string');renderFiles();updateCount();
-    status('Kaydettiğiniz taslak yüklendi. Göndermeden önce katılım izinlerinizi yeniden seçin.');
+    window.CompactAnswers?.sync('02'); status('Kaydettiğiniz taslak yüklendi. Göndermeden önce katılım izinlerinizi yeniden seçin.');
   }).catch(()=>{});
   $('spoonCopy').addEventListener('click',async()=>{const value=response();if(!value){status('Kopyalanacak yazılı bir yanıt veya kaşık fişi henüz yok.');return;}
     try{await navigator.clipboard.writeText(`${c.title}\n${$('spoonName').value.trim()}\n\n${value}`);status('Yazılı yanıtlarınız ve kaşık fişiniz kopyalandı.');}
@@ -241,7 +233,7 @@
     if(!$('spoonConsent').checked){$('spoonConsent').reportValidity();return;}
     submissionBusy=true;status('Katkınız gönderiliyor…');
     const success=await sendSubmission({form,status:$('spoonStatus'),endpoint:submissionEndpoint,
-      submission:{chosen:data.chosen.trim(),game:['02'],reflection,consentAcknowledged:true,considerThesisReproduction:$('spoonReproduce').checked},
+      submission:{chosen:data.chosen.trim(),contactEmail:window.CompactAnswers.email('02'),game:['02'],reflection,consentAcknowledged:true,considerThesisReproduction:$('spoonReproduce').checked},
       files:[...files],maxFiles:CollectionCore.maxFiles,limitKey:'uploadLimit'});
     submissionBusy=false;
     if(success){files=[];renderFiles();$('spoonMoments').replaceChildren();addMoment();updateCount();$('spoonFileStatus').textContent='';

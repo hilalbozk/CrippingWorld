@@ -106,7 +106,7 @@
           <p><strong>Ne kadarını paylaşmak istediğinize siz karar verirsiniz.</strong></p>
           <div class="collection-divider"><h4>Katkılarınız ve araştırma</h4><p class="collection-hint">Yanıtlarınızı gönderdiğinizde, yanıtlarınız ve varsa eklediğiniz dosyalar araştırma ekibinin sciebo depolama alanına aktarılır.</p>
             <label class="collection-check"><input type="checkbox" id="waitConsent" required><span>Katılımın gönüllü olduğunu ve katkılarımın araştırmada kullanılabilmesi için bilgilendirilmiş onamımın gerektiğini anlıyorum.</span></label>
-            <label class="collection-check"><input type="checkbox" id="waitReproduce"><span>Özgün katkılarımın tezde yayımlanmasına izin vermeyi değerlendirebilirim.</span></label>
+            <label class="collection-check"><input type="checkbox" id="waitReproduce"><span>Özgün katkılarımın tezde yayımlanmasına onay veriyorum.</span></label>
           </div>
           <p class="collection-count" id="waitCount"></p>
           <div class="collection-actions"><button type="button" class="collection-button" id="waitSave">${icon('save')} Taslak olarak kaydet</button><button type="submit" class="collection-button collection-primary" id="waitSubmit">Katkımı gönder</button></div>
@@ -211,7 +211,7 @@
     $('waitTraces').replaceChildren();data.traces.slice(0,20).forEach(trace=>addTrace(trace&&typeof trace==='object'?trace:{}));
     if(!$('waitTraces').children.length)addTrace();
     files=data.files.filter(file=>file instanceof Blob&&typeof file.name==='string');renderFiles();updateCount();
-    status('Kaydettiğiniz taslak yüklendi. Göndermeden önce katılım izinlerinizi yeniden seçin.');
+    window.CompactAnswers?.sync('04'); status('Kaydettiğiniz taslak yüklendi. Göndermeden önce katılım izinlerinizi yeniden seçin.');
   }).catch(()=>{});
   $('waitCopy').addEventListener('click',async()=>{const value=response();if(!value){status('Kopyalanacak yazılı bir yanıt veya bekleyiş izi henüz yok.');return;}
     try{await navigator.clipboard.writeText(`${c.title}\n${$('waitName').value.trim()}\n\n${value}`);status('Yazılı yanıtlarınız ve bekleyiş izleriniz kopyalandı.');}
@@ -226,7 +226,7 @@
     if(!$('waitConsent').checked){$('waitConsent').reportValidity();return;}
     submissionBusy=true;status('Katkınız gönderiliyor…');
     const success=await sendSubmission({form,status:$('waitStatus'),endpoint:submissionEndpoint,
-      submission:{chosen:data.chosen.trim(),game:['04'],reflection,consentAcknowledged:true,considerThesisReproduction:$('waitReproduce').checked},
+      submission:{chosen:data.chosen.trim(),contactEmail:window.CompactAnswers.email('04'),game:['04'],reflection,consentAcknowledged:true,considerThesisReproduction:$('waitReproduce').checked},
       files:[...files],maxFiles:CollectionCore.maxFiles,limitKey:'uploadLimit'});
     submissionBusy=false;
     if(success){files=[];renderFiles();$('waitTraces').replaceChildren();addTrace();updateCount();$('waitFileStatus').textContent='';

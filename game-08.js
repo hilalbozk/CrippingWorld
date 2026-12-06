@@ -36,9 +36,6 @@
           <div class="collection-pace">${icon('clock')}<h4>Kendi ritminizde</h4>${paragraphs(c.pace)}</div>
         </div>
       </div>
-      <section class="changing-examples collection-divider" aria-labelledby="changingExamplesTitle"><h3 id="changingExamplesTitle">Aynı mekân, iki farklı an...</h3>
-        <div><small>Hayalî bir örnek</small>${c.example.map(([label,body],i)=>`<p${i===c.example.length-1?' class="changing-example-result"':''}>${label?`<strong>${escape(label)}</strong><br>`:''}${escape(body)}</p>`).join('')}<small>Bu yalnızca hayalî bir örnektir. Deneyimleriniz daha olumlu, daha zorlayıcı, karmaşık veya belirsiz olabilir.</small></div>
-      </section>
       <section class="collection-divider" aria-labelledby="changingMethodsTitle"><h3 id="changingMethodsTitle">Kendi yönteminizle katılın.</h3>
         <p>Katılmanın tek bir yolu yok. Aşağıdaki yöntemlerden birini veya birkaçını kullanabilirsiniz.</p>
         <div class="collection-methods">
@@ -107,7 +104,7 @@
           <p><strong>Ne kadarını paylaşmak istediğinize siz karar verirsiniz.</strong></p>
           <div class="collection-divider"><h4>Katkılarınız ve araştırma</h4><p class="collection-hint">Yanıtlarınızı gönderdiğinizde, yanıtlarınız ve varsa eklediğiniz dosyalar araştırma ekibinin sciebo depolama alanına aktarılır.</p>
             <label class="collection-check"><input type="checkbox" id="changingConsent" required><span>Katılımın gönüllü olduğunu ve katkılarımın araştırmada kullanılabilmesi için bilgilendirilmiş onamımın gerektiğini anlıyorum.</span></label>
-            <label class="collection-check"><input type="checkbox" id="changingReproduce"><span>Özgün katkılarımın tezde yayımlanmasına izin vermeyi değerlendirebilirim.</span></label>
+            <label class="collection-check"><input type="checkbox" id="changingReproduce"><span>Özgün katkılarımın tezde yayımlanmasına onay veriyorum.</span></label>
           </div>
           <p class="collection-count" id="changingCount"></p>
           <div class="collection-actions"><button type="button" class="collection-button" id="changingSave">${icon('save')} Taslak olarak kaydet</button><button type="submit" class="collection-button collection-primary" id="changingSubmit">Katkımı gönder</button></div>
@@ -213,7 +210,7 @@
     $('changingMoments').replaceChildren();data.moments.slice(0,12).forEach(moment=>addMoment(Array.isArray(moment)?moment:[]));
     if(!$('changingMoments').children.length)addMoment();
     files=data.files.filter(file=>file instanceof Blob&&typeof file.name==='string');renderFiles();updateCount();
-    status('Kaydettiğiniz taslak yüklendi. Göndermeden önce katılım izinlerinizi yeniden seçin.');
+    window.CompactAnswers?.sync('08'); status('Kaydettiğiniz taslak yüklendi. Göndermeden önce katılım izinlerinizi yeniden seçin.');
   }).catch(()=>{});
   $('changingCopy').addEventListener('click',async()=>{const value=response();if(!value){status('Kopyalanacak yazılı bir yanıt veya mekân kesiti henüz yok.');return;}
     try{await navigator.clipboard.writeText(`${c.title}\n${$('changingName').value.trim()}\n\n${value}`);status('Yazılı yanıtlarınız ve mekân kesitleriniz kopyalandı.');}
@@ -228,7 +225,7 @@
     if(!$('changingConsent').checked){$('changingConsent').reportValidity();return;}
     submissionBusy=true;status('Katkınız gönderiliyor…');
     const success=await sendSubmission({form,status:$('changingStatus'),endpoint:submissionEndpoint,
-      submission:{chosen:data.chosen.trim(),game:['08'],reflection,consentAcknowledged:true,considerThesisReproduction:$('changingReproduce').checked},
+      submission:{chosen:data.chosen.trim(),contactEmail:window.CompactAnswers.email('08'),game:['08'],reflection,consentAcknowledged:true,considerThesisReproduction:$('changingReproduce').checked},
       files:[...files],maxFiles:CollectionCore.maxFiles,limitKey:'uploadLimit'});
     submissionBusy=false;
     if(success){files=[];renderFiles();$('changingMoments').replaceChildren();addMoment();addMoment();updateCount();$('changingFileStatus').textContent='';

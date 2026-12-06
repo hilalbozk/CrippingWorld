@@ -57,8 +57,6 @@
                 <h4 id="mapSymbolsTitle">${icon('shapes')} Kendi harita dilinizi oluşturun.</h4>
                 <p>Geleneksel haritaların kendilerine ait sembolleri vardır. Sizin haritanızın sembolleri nasıl olurdu?</p>
                 <p>Bir renk, çizgi, sözcük, doku veya şekil seçerek ona kendi deneyiminizden gelen bir anlam verebilirsiniz.</p>
-                <small>İlham alabileceğiniz birkaç örnek</small>
-                <ul class="map-examples">${c.examples.map(([symbol,label])=>`<li><span aria-hidden="true">${escape(symbol)}</span>${escape(label)}</li>`).join('')}</ul>
                 <h5>Sizin sembolleriniz ve anlamları</h5><div id="mapSymbols"></div>
                 <button type="button" class="collection-button collection-wide" id="mapAdd">+ Başka bir sembol ekleyin</button>
                 <small>Hazır sembolleri kullanmak zorunda değilsiniz. Haritanızın dilini siz belirleyebilirsiniz.</small>
@@ -106,7 +104,7 @@
           <p><strong>Ne kadarını paylaşmak istediğinize siz karar verirsiniz.</strong></p>
           <div class="collection-divider"><h4>Katkılarınız ve araştırma</h4><p class="collection-hint">Yanıtlarınızı gönderdiğinizde, yanıtlarınız ve varsa eklediğiniz dosyalar araştırma ekibinin sciebo depolama alanına aktarılır.</p>
             <label class="collection-check"><input type="checkbox" id="mapConsent" required><span>Katılımın gönüllü olduğunu ve katkılarımın araştırmada kullanılabilmesi için bilgilendirilmiş onamımın gerektiğini anlıyorum.</span></label>
-            <label class="collection-check"><input type="checkbox" id="mapReproduce"><span>Özgün katkılarımın tezde yayımlanmasına izin vermeyi değerlendirebilirim.</span></label>
+            <label class="collection-check"><input type="checkbox" id="mapReproduce"><span>Özgün katkılarımın tezde yayımlanmasına onay veriyorum.</span></label>
           </div>
           <p class="collection-count" id="mapCount"></p>
           <div class="collection-actions"><button type="button" class="collection-button" id="mapSave">${icon('save')} Taslak olarak kaydet</button><button type="submit" class="collection-button collection-primary" id="mapSubmit">Katkımı gönder</button></div>
@@ -209,7 +207,7 @@
     $('mapSymbols').replaceChildren();data.symbols.slice(0,20).forEach(symbol=>addSymbol(symbol&&typeof symbol==='object'?symbol:{}));
     if(!$('mapSymbols').children.length)addSymbol();
     files=data.files.filter(file=>file instanceof Blob&&typeof file.name==='string');renderFiles();updateCount();
-    status('Kaydettiğiniz taslak yüklendi. Göndermeden önce katılım izinlerinizi yeniden seçin.');
+    window.CompactAnswers?.sync('03'); status('Kaydettiğiniz taslak yüklendi. Göndermeden önce katılım izinlerinizi yeniden seçin.');
   }).catch(()=>{});
   $('mapCopy').addEventListener('click',async()=>{const value=response();if(!value){status('Kopyalanacak yazılı bir yanıt veya harita sembolü henüz yok.');return;}
     try{await navigator.clipboard.writeText(`${c.title}\n${$('mapName').value.trim()}\n\n${value}`);status('Yazılı yanıtlarınız ve harita sembolleriniz kopyalandı.');}
@@ -224,7 +222,7 @@
     if(!$('mapConsent').checked){$('mapConsent').reportValidity();return;}
     submissionBusy=true;status('Katkınız gönderiliyor…');
     const success=await sendSubmission({form,status:$('mapStatus'),endpoint:submissionEndpoint,
-      submission:{chosen:data.chosen.trim(),game:['03'],reflection,consentAcknowledged:true,considerThesisReproduction:$('mapReproduce').checked},
+      submission:{chosen:data.chosen.trim(),contactEmail:window.CompactAnswers.email('03'),game:['03'],reflection,consentAcknowledged:true,considerThesisReproduction:$('mapReproduce').checked},
       files:[...files],maxFiles:CollectionCore.maxFiles,limitKey:'uploadLimit'});
     submissionBusy=false;
     if(success){files=[];renderFiles();$('mapSymbols').replaceChildren();addSymbol();updateCount();$('mapFileStatus').textContent='';
