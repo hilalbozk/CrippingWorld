@@ -16,6 +16,13 @@ class GameUploadTests(unittest.TestCase):
  def test_multiple_piece_text_is_retained(self):
   d=self.data();d['reflection']='Koleksiyon parçası 01\nSessiz bir köşe\nKoleksiyon parçası 02\nGüneş ışığı'
   m,_=self.manifest(d);self.assertEqual(m['reflection'],d['reflection'])
+ def test_manifest_uses_readable_utf8(self):
+  d=self.data();d['chosen']='Hiloş';d['reflection']='Parçası — köşe\nGüneş ışığı'
+  with zipfile.ZipFile(io.BytesIO(archive_submission(d,'test'))) as z:
+   raw=z.read('submission.json')
+  self.assertIn('"chosen_name": "Hiloş"'.encode('utf-8'),raw)
+  self.assertIn('"reflection": "Parçası — köşe'.encode('utf-8'),raw)
+  self.assertEqual(json.loads(raw)['reflection'],d['reflection'])
  def test_missing_consent_empty_content_and_oversized_text(self):
   for changes in [dict(consentAcknowledged=False,reflection='Anı'),dict(),dict(reflection='x'*10001)]:
    d=self.data();d.update(changes)

@@ -139,7 +139,7 @@ def archive_submission(payload, receipt, *, who_am_i=False):
             manifest["unlinked"] = unlinked
             if contact_email:
                 manifest["contact_email"] = contact_email
-        bundle.writestr("submission.json", json.dumps(manifest, ensure_ascii=True, indent=2))
+        bundle.writestr("submission.json", json.dumps(manifest, ensure_ascii=False, indent=2))
     return archive.getvalue()
 
 
