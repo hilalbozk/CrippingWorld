@@ -1,9 +1,3 @@
 .share{padding-bottom:54px}
-.sharegrid{align-items:start}
 .shareintro h2{margin-top:0}
 .shareintro p{font-size:17px;line-height:1.6;max-width:48ch}
-.share #contactForm{max-width:460px;width:100%;margin-left:auto}
-.share #contactForm h3{font-size:24px;line-height:1.2;margin:0 0 20px}
-.share #contactForm textarea{min-height:110px}
-.share #contactForm .fine{margin:0 0 18px}
-@media(max-width:850px){.share #contactForm{max-width:none;margin-left:0}}

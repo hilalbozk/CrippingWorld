@@ -180,7 +180,7 @@
 <link rel="stylesheet" href="game-06.css?v=20261206-examples">
 <link rel="stylesheet" href="game-07.css?v=20261206-examples">
 <link rel="stylesheet" href="game-08.css?v=20261206-examples">
-<link rel="stylesheet" href="share.css?v=20261206-contact">
+<link rel="stylesheet" href="share.css?v=20261206-no-form">
 </head>
 <body>
 <a href="#main" class="skip" data-i18n="skip">Skip to content</a>
@@ -236,20 +236,13 @@
 </div>
 <button class="btn" type="button" id="shareGame" data-i18n="shareGame">Contact me ↗</button></div></div></article></div></section>
 <section class="section share" id="share" aria-labelledby="shareHeading">
-  <div class="container sharegrid">
+  <div class="container">
     <div class="shareintro">
       <h2 id="shareHeading" data-i18n="shareTitle">Thank you for being here.</h2>
       <p data-i18n="shareThanks">Thank you for exploring Cripping Space and making time for these games. Your experience can remain yours.</p>
       <p data-i18n="shareContactIntro">If you would like to get in touch, you can write to me.</p>
       <a class="textlink" href="mailto:me@hilalbozk.com">me@hilalbozk.com</a>
     </div>
-    <form id="contactForm" class="panel" aria-labelledby="contactHeading">
-      <h3 id="contactHeading" data-i18n="contactHeading">Send a short message</h3>
-      <div class="field"><label for="contactReply" data-i18n="contactReplyLabel">Your email address</label><input id="contactReply" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.com"></div>
-      <div class="field"><label for="contactMessage" data-i18n="contactMessageLabel">Your message</label><textarea id="contactMessage" maxlength="2000" required data-i18n-placeholder="contactMessagePlaceholder" placeholder="Write your message here..."></textarea></div>
-      <p class="fine" data-i18n="contactMailNote">The button opens a draft in your email app. You can review it before sending.</p>
-      <button type="submit" class="btn" data-i18n="contactOpenMail">Open email draft</button>
-    </form>
   </div>
 </section>
 </main>
@@ -377,7 +370,6 @@ document.getElementById('shareGame').addEventListener('click', () => {
 });
 </script>
 <script src="submission.js?v=20261206-methods-toast"></script>
-<script src="contact.js?v=20261206"></script>
 <script src="game-translations.js?v=20261206-methods-toast"></script>
 <script src="game-i18n.js?v=20261206-i18n"></script>
 <script src="game-ui-translations.js?v=20261206-methods-toast"></script>
