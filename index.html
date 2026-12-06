@@ -281,29 +281,29 @@
       <p class="share-closing share-tr-only" data-i18n="shareClosing">You decide how much, when and how to share.</p>
     </div>
     <form id="contributionForm" class="panel"><h3 data-i18n="contribution">Your contribution</h3>
-      <div class="field"><label for="chosen" data-i18n="chosenName">Chosen name (optional)</label><small class="share-tr-only">İsteğe bağlı</small><input id="chosen" maxlength="200" autocomplete="off" placeholder="Chosen name or pseudonym..." data-i18n-placeholder="shareNamePlaceholder"><small class="share-tr-only">Gerçek adınızı paylaşmanız gerekmez; bir rumuz kullanabilirsiniz.</small></div>
+      <div class="field"><label for="chosen" data-i18n="chosenName">Chosen name (optional)</label><small class="share-tr-only" data-i18n="optional">İsteğe bağlı</small><input id="chosen" maxlength="200" autocomplete="off" placeholder="Chosen name or pseudonym..." data-i18n-placeholder="shareNamePlaceholder"><small class="share-tr-only" data-i18n="namePrivacy">Gerçek adınızı paylaşmanız gerekmez; bir rumuz kullanabilirsiniz.</small></div>
       <div class="field"><label for="contactEmail" data-i18n="contactEmailLabel">Email address for follow-up (optional)</label><input id="contactEmail" name="contactEmail" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" aria-describedby="contactEmailHint"><small id="contactEmailHint" data-i18n="contactEmailHint">Share your email only if you would like the researcher to be able to contact you about your contribution.</small></div>
-      <fieldset class="game-options"><legend data-i18n="games">Games</legend><small class="share-tr-only">İsteğe bağlı · Birden fazla oyun seçebilirsiniz.</small><div id="gameOptions"></div><label class="check share-tr-only share-unlinked"><input type="checkbox" id="noGame"><span>Belirli bir oyunla ilişkili değil.</span></label></fieldset>
-      <div class="field"><label for="reflection" data-i18n="reflection">Your words (optional)</label><small class="share-tr-only">İsteğe bağlı</small><textarea id="reflection" maxlength="10000" placeholder="Share a thought, memory or experience in your own words..." data-i18n-placeholder="reflectionHint"></textarea></div>
-      <div class="field share-upload-field"><label for="uploads" data-i18n="uploads">Photographs, drawings, audio, Who Am I? card or PDF (optional)</label><small class="share-tr-only">İsteğe bağlı</small><p class="share-tr-only">Yazılı yanıt vermeden yalnızca dosya yükleyerek de katkıda bulunabilirsiniz.</p>
-        <div class="share-upload-tools share-tr-only" role="group" aria-label="Dosya ekleme seçenekleri">
-          <button type="button" data-share-file="image/*,.heic,.heif">▧<span>Fotoğraf</span></button>
-          <button type="button" data-share-file="image/*,.pdf">◉<span>Çizim / Kolaj</span></button>
-          <button type="button" id="shareRecord">♩<span>Ses kaydı oluşturun</span></button>
-          <button type="button" data-share-file="audio/*,.webm,.opus,.flac">♫<span>Ses dosyası</span></button>
-          <button type="button" data-share-file=".pdf,image/*">▣<span>Ben Kimim? kartı</span></button>
-          <button type="button" data-share-file=".pdf,image/*,.doc,.docx,.txt">⇧<span>Yanıt sayfası / PDF</span></button>
+      <fieldset class="game-options"><legend data-i18n="games">Games</legend><small class="share-tr-only" data-i18n="gamesOptional">İsteğe bağlı · Birden fazla oyun seçebilirsiniz.</small><div id="gameOptions"></div><label class="check share-tr-only share-unlinked"><input type="checkbox" id="noGame"><span data-i18n="noGameLabel">Belirli bir oyunla ilişkili değil.</span></label></fieldset>
+      <div class="field"><label for="reflection" data-i18n="reflection">Your words (optional)</label><small class="share-tr-only" data-i18n="optional">İsteğe bağlı</small><textarea id="reflection" maxlength="10000" placeholder="Share a thought, memory or experience in your own words..." data-i18n-placeholder="reflectionHint"></textarea></div>
+      <div class="field share-upload-field"><label for="uploads" data-i18n="uploads">Photographs, drawings, audio, Who Am I? card or PDF (optional)</label><small class="share-tr-only" data-i18n="optional">İsteğe bağlı</small><p class="share-tr-only" data-i18n="filesOnly">Yazılı yanıt vermeden yalnızca dosya yükleyerek de katkıda bulunabilirsiniz.</p>
+        <div class="share-upload-tools share-tr-only" role="group" aria-label="Dosya ekleme seçenekleri" data-i18n-aria-label="fileOptions">
+          <button type="button" data-share-file="image/*,.heic,.heif">▧<span data-i18n="filePhoto">Fotoğraf</span></button>
+          <button type="button" data-share-file="image/*,.pdf">◉<span data-i18n="fileDrawing">Çizim / Kolaj</span></button>
+          <button type="button" id="shareRecord">♩<span data-i18n="fileRecord">Ses kaydı oluşturun</span></button>
+          <button type="button" data-share-file="audio/*,.webm,.opus,.flac">♫<span data-i18n="fileAudio">Ses dosyası</span></button>
+          <button type="button" data-share-file=".pdf,image/*">▣<span data-i18n="fileWho">Ben Kimim? kartı</span></button>
+          <button type="button" data-share-file=".pdf,image/*,.doc,.docx,.txt">⇧<span data-i18n="fileSheet">Yanıt sayfası / PDF</span></button>
         </div>
-        <div class="share-recording share-tr-only" id="shareRecording" hidden><span id="shareRecordingInfo" role="status">Ses kaydı sürüyor · 0:00</span><button type="button" id="shareRecordStop">Kaydı bitir ve ekle</button></div>
-        <div class="share-drop share-tr-only" id="shareDrop"><span aria-hidden="true">☁</span><strong>Dosyalarınızı buraya sürükleyin</strong><small>veya cihazınızdan seçin</small><button type="button" id="shareBrowse">Dosya seçin</button></div>
+        <div class="share-recording share-tr-only" id="shareRecording" hidden><span id="shareRecordingInfo" role="status" data-i18n="recordingInitial">Ses kaydı sürüyor · 0:00</span><button type="button" id="shareRecordStop" data-i18n="recordStop">Kaydı bitir ve ekle</button></div>
+        <div class="share-drop share-tr-only" id="shareDrop"><span aria-hidden="true">☁</span><strong data-i18n="dropFiles">Dosyalarınızı buraya sürükleyin</strong><small data-i18n="orBrowse">veya cihazınızdan seçin</small><button type="button" id="shareBrowse" data-i18n="browseFiles">Dosya seçin</button></div>
         <input type="file" id="uploads" accept="image/*,audio/*,application/pdf,.txt,.doc,.docx,.heic,.heif" aria-describedby="fileNote" multiple>
-        <ul class="share-file-list share-tr-only" id="shareFileList" aria-label="Eklenen dosyalar"></ul>
+        <ul class="share-file-list share-tr-only" id="shareFileList" aria-label="Eklenen dosyalar" data-i18n-aria-label="attachedFiles"></ul>
         <span class="fine" id="fileNote" data-i18n="uploadLimit">Attach up to five files, with 10 MB per file and 20 MB combined.</span>
-        <small class="share-tr-only">Başkalarına ait kişisel bilgileri, görüntüleri veya ses kayıtlarını izinleri olmadan paylaşmayın.</small>
+        <small class="share-tr-only" data-i18n="otherPeoplePrivacy">Başkalarına ait kişisel bilgileri, görüntüleri veya ses kayıtlarını izinleri olmadan paylaşmayın.</small>
         <p id="shareFileStatus" class="status share-tr-only" role="status"></p>
       </div>
-      <div class="field share-tr-only"><label for="shareFileContext">Eklemek istediğiniz bir not var mı?</label><small>İsteğe bağlı</small><textarea id="shareFileContext" maxlength="4000" placeholder="Katkınızı değerlendirirken göz önünde bulundurmamı istediğiniz bir şey varsa burada paylaşabilirsiniz..."></textarea></div>
-      <div class="share-consent"><h4 class="share-tr-only">Katkılarınız ve araştırma</h4><p class="share-tr-only">Katkınızı gönderdiğinizde, yanıtlarınız ve varsa eklediğiniz dosyalar araştırma ekibinin sciebo depolama alanına aktarılır.</p>
+      <div class="field share-tr-only"><label for="shareFileContext" data-i18n="fileContextQuestion">Eklemek istediğiniz bir not var mı?</label><small data-i18n="optional">İsteğe bağlı</small><textarea id="shareFileContext" maxlength="4000" placeholder="Katkınızı değerlendirirken göz önünde bulundurmamı istediğiniz bir şey varsa burada paylaşabilirsiniz..." data-i18n-placeholder="fileContextPlaceholder"></textarea></div>
+      <div class="share-consent"><h4 class="share-tr-only" data-i18n="researchHeading">Katkılarınız ve araştırma</h4><p class="share-tr-only" data-i18n="scieboNotice">Katkınızı gönderdiğinizde, yanıtlarınız ve varsa eklediğiniz dosyalar araştırma ekibinin sciebo depolama alanına aktarılır.</p>
         <div class="check"><input type="checkbox" id="consent" required><label for="consent" data-i18n="consent">I understand that participation is voluntary and that research use requires informed consent.</label></div>
         <div class="check"><input type="checkbox" id="reproduce"><label for="reproduce" data-i18n="reproduce">I would consider allowing my original contribution to appear in the thesis (optional; separate formal consent required).</label></div>
       </div>

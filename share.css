@@ -1,5 +1,4 @@
-.share .share-tr-only{display:none}
-html:lang(tr) .share .share-tr-only{display:block}
+.share .share-tr-only{display:block}
 .share [hidden]{display:none!important}
 .share{padding-bottom:54px}
 .sharegrid{align-items:start}
@@ -28,7 +27,7 @@ html:lang(tr) .share .share-tr-only{display:block}
 .share-drop strong{font-size:13px}
 .share-drop small{font-size:12px;color:var(--muted)}
 .share-drop button,.share-recording button,.share-file-list button{border:1px solid var(--field-line);border-radius:8px;background:transparent;color:var(--ink);padding:5px 12px;font-size:12px}
-html:lang(tr) .share-upload-field #uploads{display:none}
+.share-upload-field #uploads{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .share-file-list{padding:0;margin:0;list-style:none}
 .share-file-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}
 .share-recording{padding:10px;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
@@ -45,6 +44,6 @@ html:lang(tr) .share-upload-field #uploads{display:none}
 .share-thanks a:hover{text-decoration:underline}
 @media(max-width:850px){.share #contributionForm{max-width:none;margin-left:0}}
 
-html:lang(tr) .share .share-upload-tools{display:grid}
-html:lang(tr) .share .share-drop{display:flex}
-html:lang(tr) .share .share-recording{display:flex}
+.share .share-upload-tools{display:grid}
+.share .share-drop{display:flex}
+.share .share-recording{display:flex}

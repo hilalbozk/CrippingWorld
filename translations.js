@@ -2,6 +2,45 @@ const SITE_TRANSLATIONS = {
   de: {
     themes: { system: 'Systemeinstellung', dark: 'Dunkel', light: 'Hell' },
     text: {
+      optional: 'Optional',
+      namePrivacy: 'Sie müssen Ihren echten Namen nicht angeben; Sie können ein Pseudonym verwenden.',
+      gamesOptional: 'Optional · Sie können mehrere Spiele auswählen.',
+      noGameLabel: 'Keinem bestimmten Spiel zugeordnet.',
+      filesOnly: 'Sie können auch nur Dateien hochladen, ohne etwas zu schreiben.',
+      fileOptions: 'Möglichkeiten, Dateien hinzuzufügen',
+      filePhoto: 'Foto',
+      fileDrawing: 'Zeichnung / Collage',
+      fileRecord: 'Audio aufnehmen',
+      fileAudio: 'Audiodatei',
+      fileWho: 'Wer bin ich? Karte',
+      fileSheet: 'Antwortbogen / PDF',
+      recordingInitial: 'Aufnahme läuft · 0:00',
+      recordStop: 'Aufnahme beenden und anhängen',
+      dropFiles: 'Dateien hierher ziehen',
+      orBrowse: 'oder vom Gerät auswählen',
+      browseFiles: 'Dateien auswählen',
+      attachedFiles: 'Angehängte Dateien',
+      otherPeoplePrivacy: 'Teilen Sie persönliche Informationen, Bilder oder Sprachaufnahmen anderer Personen nicht ohne deren Erlaubnis.',
+      fileContextQuestion: 'Möchten Sie eine Anmerkung hinzufügen?',
+      fileContextPlaceholder: 'Falls wir beim Ansehen Ihres Beitrags etwas berücksichtigen sollen, können Sie es hier mitteilen...',
+      researchHeading: 'Ihr Beitrag und die Forschung',
+      scieboNotice: 'Wenn Sie Ihren Beitrag abschicken, werden Ihre Antworten und alle angehängten Dateien in den sciebo-Speicher des Forschungsteams übertragen.',
+      removeButton: 'Entfernen',
+      fileAdded: '{0} Datei(en) hinzugefügt.',
+      fileRemoved: 'Datei entfernt.',
+      removeFile: '{0} entfernen',
+      recordUnavailable: 'Audioaufnahmen sind in diesem Browser nicht verfügbar. Sie können eine Audiodatei von Ihrem Gerät anhängen.',
+      recordFileLimit: 'Entfernen Sie eine Datei, bevor Sie eine neue Aufnahme hinzufügen.',
+      recordError: 'Die Aufnahme konnte nicht abgeschlossen werden. Sie können eine Audiodatei von Ihrem Gerät anhängen.',
+      micError: 'Auf das Mikrofon konnte nicht zugegriffen werden. Sie können eine Audiodatei anhängen.',
+      recordingTime: 'Aufnahme läuft · {0}',
+      recordFilename: 'audioaufnahme',
+      shareAlone: 'Sie können allein oder mit Unterstützung einer anderen Person etwas beitragen.',
+      shareClosing: 'Sie entscheiden, wie viel, wann und wie Sie teilen möchten.',
+      shareNamePlaceholder: 'Ihr Name oder Pseudonym...',
+      fileContextLabel: 'Über die angehängten Dateien',
+      tooMuchText: 'Ihre Texte umfassen insgesamt mehr als 10.000 Zeichen. Sie können einen Teil als Datei anhängen.',
+      finishRecording: 'Beenden Sie die Aufnahme vor dem Abschicken.',
       pageTitle: 'Cripping Space : Ein Toolkit für partizipative Forschung',
       skip: 'Zum Inhalt springen',
       navHome: 'Cripping Space, Startseite',
@@ -109,7 +148,7 @@ const SITE_TRANSLATIONS = {
       sending: 'Dein Beitrag wird gesendet…',
       received: 'Dein Beitrag ist eingegangen. Deine Empfangs-ID lautet {0}.',
       unconfirmed: 'Wir konnten deine Einreichung nicht bestätigen. Deine Eingaben sind noch da. Wenn das Problem weiterhin besteht, wende dich an die forschende Person.',
-      selectGame: 'Wähle mindestens ein Spiel aus, bevor du deinen Beitrag einreichst.',
+      selectGame: 'Wählen Sie ein oder mehrere Spiele oder markieren Sie, dass Ihr Beitrag keinem bestimmten Spiel zugeordnet ist.',
       addContribution: 'Füge einen Text oder eine Datei hinzu, bevor du deinen Beitrag einreichst.'
     },
     games: {
@@ -224,6 +263,16 @@ const SITE_TRANSLATIONS = {
   tr: {
     themes: { system: 'Sistem ayarı', dark: 'Koyu', light: 'Açık' },
     text: {
+      removeButton: 'Kaldır',
+      fileAdded: '{0} dosya eklendi.',
+      fileRemoved: 'Dosya kaldırıldı.',
+      removeFile: '{0} dosyasını kaldır',
+      recordUnavailable: 'Bu tarayıcıda ses kaydı kullanılamıyor. Cihazınızda kaydettiğiniz bir ses dosyasını ekleyebilirsiniz.',
+      recordFileLimit: 'Yeni bir kayıt eklemek için önce bir dosyayı kaldırın.',
+      recordError: 'Ses kaydı tamamlanamadı. Cihazınızdan bir ses dosyası ekleyebilirsiniz.',
+      micError: 'Mikrofona erişilemedi. Ses dosyası ekleyebilirsiniz.',
+      recordingTime: 'Ses kaydı sürüyor · {0}',
+      recordFilename: 'ses-kaydi',
       pageTitle: 'Cripping Space : Katılımcı Araştırma Araç Seti',
       skip: 'İçeriğe geç',
       navHome: 'Cripping Space, ana sayfa',
@@ -465,3 +514,6 @@ const SITE_TRANSLATIONS = {
     }
   }
 };
+
+const SHARE_ENGLISH = {'optional': 'Optional', 'namePrivacy': 'You do not need to share your real name; you can use a pseudonym.', 'gamesOptional': 'Optional · You can select more than one game.', 'noGameLabel': 'Not related to a particular game.', 'filesOnly': 'You can contribute by uploading files without writing a response.', 'fileOptions': 'Ways to add files', 'filePhoto': 'Photo', 'fileDrawing': 'Drawing / collage', 'fileRecord': 'Record audio', 'fileAudio': 'Audio file', 'fileWho': 'Who Am I? card', 'fileSheet': 'Response sheet / PDF', 'recordingInitial': 'Recording · 0:00', 'recordStop': 'Stop and attach recording', 'dropFiles': 'Drag your files here', 'orBrowse': 'or choose from your device', 'browseFiles': 'Choose files', 'attachedFiles': 'Attached files', 'otherPeoplePrivacy': 'Do not share other people’s personal information, images or voice recordings without their permission.', 'fileContextQuestion': 'Would you like to add a note?', 'fileContextPlaceholder': 'If there is anything you would like us to consider when reviewing your contribution, you can share it here...', 'researchHeading': 'Your contribution and the research', 'scieboNotice': 'When you submit, your answers and any attached files are transferred to the research team’s sciebo storage.', 'removeButton': 'Remove', 'fileAdded': '{0} file(s) added.', 'fileRemoved': 'File removed.', 'removeFile': 'Remove {0}', 'recordUnavailable': 'Audio recording is unavailable in this browser. You can attach an audio file saved on your device.', 'recordFileLimit': 'Remove a file before adding a new recording.', 'recordError': 'The recording could not be completed. You can attach an audio file from your device.', 'micError': 'The microphone could not be accessed. You can attach an audio file.', 'recordingTime': 'Recording · {0}', 'recordFilename': 'audio-recording', 'shareAlone': 'You can contribute on your own or with someone else’s support.', 'shareClosing': 'You decide how much, when and how to share.', 'shareNamePlaceholder': 'Your name or pseudonym...', 'fileContextLabel': 'About the attached files', 'tooMuchText': 'Your written responses exceed 10,000 characters in total. You can attach part as a file.', 'finishRecording': 'Finish your recording before submitting.'};
+SITE_TRANSLATIONS.en = { text: SHARE_ENGLISH, themes: { system: "System", dark: "Dark", light: "Light" } };
