@@ -26,6 +26,11 @@
         game.querySelectorAll('.collection-method').forEach(choice => {
           choice.setAttribute('aria-pressed', String(choice === button));
         });
+        const target = method === 'write' ? form.querySelector('input[id$="Name"]')
+          : method === 'download' ? form.querySelector('details[id$="Download"] a')
+          : form.querySelector('section[id$="Attachments"] h4');
+        target?.focus({ preventScroll: true });
+        target?.scrollIntoView({ block: 'start', behavior: 'smooth' });
       });
       button.setAttribute('aria-pressed', 'false');
     });

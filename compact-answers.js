@@ -30,7 +30,7 @@
     compact.className = 'collection-pad compact-answers';
     const intro = document.createElement('p');
     intro.className = 'collection-hint';
-    intro.textContent = 'Dilerseniz bu üç soruyu yanıtlayın. Hepsi isteğe bağlıdır.';
+    intro.textContent = 'Tek bir soruyu yanıtlamanız yeterli. Soruların hepsini doldurmanız veya dosya eklemeniz gerekmez.';
     compact.append(intro);
     source.forEach((field, index) => {
       const original = field.closest('.collection-field');
@@ -68,7 +68,7 @@
         wrapper.querySelector('label').textContent = original.querySelector('label').textContent;
         wrapper.querySelector('small').textContent = original.querySelector('small')?.textContent || '';
       });
-      intro.textContent = ({tr:'Dilerseniz bu üç soruyu yanıtlayın. Hepsi isteğe bağlıdır.',en:'If you wish, answer these three questions. All are optional.',de:'Wenn du möchtest, beantworte diese drei Fragen. Alle sind freiwillig.'})[document.documentElement.lang] || 'Dilerseniz bu üç soruyu yanıtlayın. Hepsi isteğe bağlıdır.';
+      intro.textContent = ({tr:'Tek bir soruyu yanıtlamanız yeterli. Soruların hepsini doldurmanız veya dosya eklemeniz gerekmez.',en:'Answering just one question is enough. You do not need to answer them all or attach a file.',de:'Es genügt, eine Frage zu beantworten. Sie müssen nicht alle Fragen beantworten oder eine Datei anhängen.'})[document.documentElement.lang] || 'Tek bir soruyu yanıtlamanız yeterli. Soruların hepsini doldurmanız veya dosya eklemeniz gerekmez.';
       compact.querySelectorAll('textarea').forEach(answer => answer.placeholder = ({tr:'Dilerseniz buraya yazabilirsiniz...',en:'You can write here if you wish...',de:'Wenn du möchtest, kannst du hier schreiben...'})[document.documentElement.lang] || 'Dilerseniz buraya yazabilirsiniz...');
     };
     localize();

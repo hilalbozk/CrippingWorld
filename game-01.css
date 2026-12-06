@@ -72,6 +72,7 @@ body.collection-mode #explore{padding:24px 0 56px}
 .collection-form[hidden],.submission-receipt-toast[hidden]{display:none}
 .collection-form[data-method="write"] details[id$="Download"],
 .collection-form[data-method="write"] details[id$="Creative"],
+.collection-form[data-method="write"] details[id$="Write"] > summary,
 .collection-form[data-method="download"] .collection-box:first-child > .collection-pad,
 .collection-form[data-method="download"] details[id$="Write"],
 .collection-form[data-method="download"] details[id$="Creative"],
@@ -88,6 +89,7 @@ body.collection-mode #explore{padding:24px 0 56px}
 .collection-form[data-method] section[aria-labelledby$="ShareTitle"] > .collection-count,
 .collection-form[data-method] section[aria-labelledby$="ShareTitle"] > [id$="Copy"],
 .collection-form[data-method] section[aria-labelledby$="ShareTitle"] [id$="Save"]{display:none}
+.collection-form[data-method="write"] details[id$="Write"]{border-top:0}
 .collection-form[data-method] section[aria-labelledby$="ShareTitle"] .collection-actions{grid-template-columns:1fr}
 .collection-download-note{margin:18px 0 0!important}
 .submission-receipt-toast{position:fixed;z-index:1000;inset:auto 16px 20px auto;max-width:min(440px,calc(100vw - 32px));display:flex;align-items:start;gap:16px;padding:18px 20px;background:light-dark(#244c4f,#c5e3e7);color:light-dark(#fff,#142a2c);border-radius:12px;box-shadow:0 8px 28px #0005;font-size:16px;line-height:1.5}
