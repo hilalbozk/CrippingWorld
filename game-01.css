@@ -1,0 +1,82 @@
+.collection-game[hidden]{display:none}
+body.collection-mode #main>section:not(#explore),body.collection-mode #explore>.container>.sectionhead,body.collection-mode #gameGrid,body.collection-mode #gameDetail{display:none}
+body.collection-mode #explore{padding:24px 0 56px}
+.collection-game{--collection:#c5e3e7;--collection-ink:#244c4f;--collection-bg:light-dark(#f8f7f2,#101110);--collection-line:light-dark(#899b9b,#3e4240);background:var(--collection-bg);color:var(--ink);border:1px solid var(--collection-line);border-radius:24px;overflow:hidden;font-size:17px;line-height:1.6;scroll-margin-top:calc(var(--nav-height,70px) + 18px)}
+.collection-game *{min-width:0}
+.collection-game h2,.collection-game h3,.collection-game h4{letter-spacing:normal;line-height:1.25}
+.collection-game h3{font-size:24px;margin:0 0 18px}
+.collection-game h4{font-size:19px;margin:0 0 12px}
+.collection-game p{margin:0 0 16px}
+.collection-game button,.collection-game input,.collection-game textarea,.collection-game summary,.collection-game a{scroll-margin-top:calc(var(--nav-height,70px) + 24px)}
+.collection-game button,.collection-game .collection-link{min-height:44px}
+.collection-hero{background:var(--collection);color:#142a2c;padding:28px 32px 38px}
+.collection-back{border:0;background:transparent;color:inherit;padding:5px 0;text-decoration:none;font-size:16px;cursor:pointer;display:inline-flex;align-items:center}
+.collection-hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;margin-top:18px}
+.collection-number{font-size:14px;letter-spacing:.08em;color:#3e6265}
+.collection-hero h2{font-size:clamp(32px,4.7vw,54px);font-weight:750;margin:14px 0 20px;letter-spacing:-.04em}
+.collection-hero .collection-question{font-size:clamp(18px,2.1vw,22px);max-width:36ch;line-height:1.6}
+.collection-hero img{width:100%;max-height:350px}
+.collection-body{padding:32px}
+.collection-intro{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.collection-divider{border-top:1px solid var(--collection-line);padding-top:28px;margin-top:28px}
+.collection-steps{list-style:none;padding:0;counter-reset:step}
+.collection-steps li{counter-increment:step;display:grid;grid-template-columns:36px 1fr;gap:14px;margin:0 0 18px}
+.collection-steps li:before{content:counter(step);display:grid;place-items:center;align-self:start;border-radius:50%;height:36px;background:var(--collection);color:#142a2c}
+.collection-pace{padding:16px 0 0 12px}
+.collection-icon{display:inline-block;width:25px;height:25px;flex-shrink:0;vertical-align:middle}
+.collection-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 32px}
+.collection-method{font:inherit;text-align:left;background:transparent;color:inherit;border:1px solid var(--collection-line);border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
+.collection-method:hover{background:light-dark(#e9f1f0,#1d2929)}
+.collection-method strong{font-size:18px}
+.collection-method span:not(.collection-icon){font-size:16px;color:var(--muted)}
+.collection-form{max-width:820px;margin:auto}
+.collection-box{border:1px solid var(--collection-line);border-radius:18px;margin:0 0 24px;overflow:hidden}
+.collection-pad{padding:22px}
+.collection-game label,.collection-game legend{font-weight:650;font-size:16px;display:block;margin-bottom:8px}
+.collection-game small,.collection-hint{display:block;color:var(--muted);font-size:14px;line-height:1.6}
+.collection-game input:not([type=checkbox]):not([type=file]),.collection-game textarea{display:block;width:100%;border:1px solid var(--collection-line);border-radius:9px;padding:12px;background:transparent;color:inherit;font:inherit}
+.collection-game input:not([type=checkbox]):not([type=file]){min-height:46px}
+.collection-game textarea{min-height:120px;resize:vertical;margin-top:8px}
+.collection-game input::placeholder,.collection-game textarea::placeholder{color:var(--muted);opacity:1}
+.collection-game .collection-field{margin:0 0 26px}
+.collection-game .collection-field:last-child{margin-bottom:0}
+.collection-game fieldset{border:0;padding:0;margin:0 0 28px}
+.collection-game legend{padding:0;margin:0 0 22px;font-size:18px}
+.collection-game details{border-top:1px solid var(--collection-line)}
+.collection-game summary{display:flex;align-items:center;gap:12px;padding:18px 22px;cursor:pointer;list-style:none;font-size:17px;font-weight:650}
+.collection-game summary::-webkit-details-marker{display:none}
+.collection-game summary:after{content:'⌄';margin-left:auto;font-size:22px}
+.collection-game details[open]>summary:after{content:'⌃'}
+.collection-game summary small{font-weight:400;font-size:13px}
+.collection-game details[open]>summary{background:var(--collection);color:#142a2c}
+.collection-game details[open]>summary small{color:#3e6265}
+.collection-button,.collection-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--collection-line);border-radius:10px;background:transparent;color:inherit;padding:10px 16px;text-decoration:none;line-height:1.4;font-size:16px}
+.collection-button:hover,.collection-link:hover{background:light-dark(#e7efee,#1f2c2b)}
+.collection-wide{width:100%}
+.collection-primary{background:#244c4f;color:white;border-color:#244c4f}
+.collection-primary:hover{background:#316469}
+.collection-downloads{display:grid;gap:12px}
+.collection-file-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.collection-file-types button{font-size:14px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px 8px}
+.collection-drop{border:1.5px dashed var(--collection-line);border-radius:12px;text-align:center;padding:26px 18px;margin:18px 0}
+.collection-drop.is-dragging{background:light-dark(#dceff0,#233839);border-color:var(--focus)}
+.collection-drop .collection-icon{width:32px;height:32px;margin-bottom:10px}
+.collection-files{list-style:none;padding:0;margin:16px 0}
+.collection-files li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--collection-line)}
+.collection-files .collection-file-name{flex:1;overflow-wrap:anywhere;font-size:14px}
+.collection-files audio{width:100%;max-width:100%}
+.collection-check{display:flex!important;align-items:start;gap:12px;font-weight:400!important;font-size:15px!important;margin:18px 0!important}
+.collection-check input{width:19px;height:19px;flex:0 0 19px;margin:3px 0 0;accent-color:#244c4f}
+.collection-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 12px}
+.collection-game .collection-status{font-size:15px;overflow-wrap:anywhere;margin-top:12px}
+.collection-game .collection-status:empty{display:none}
+.collection-game .collection-error{color:light-dark(#9e211c,#ffb4a8)}
+.collection-end{background:var(--collection);color:#142a2c;border-radius:16px;padding:22px;margin-top:32px;text-align:center}
+.collection-end nav{border-top:1px solid #899b9b;margin-top:20px;padding-top:12px;display:flex;justify-content:space-between;gap:16px}
+.collection-end button{background:transparent;color:inherit;border:0;text-align:start;padding:6px 0}
+.collection-end strong{font-style:italic}
+.collection-piece+ .collection-piece{border-top:1px solid var(--collection-line);padding-top:24px}
+.collection-count{text-align:right;font-size:14px;color:var(--muted)}
+.collection-recording{padding:16px;border:1px solid var(--collection-line);border-radius:12px;margin-bottom:18px}
+.collection-recording[hidden]{display:none}
+@media(max-width:700px){.collection-hero{padding:22px}.collection-hero-grid{grid-template-columns:1fr}.collection-hero img{max-height:230px}.collection-intro{grid-template-columns:1fr;gap:28px}.collection-body{padding:22px}.collection-methods{grid-template-columns:1fr}.collection-method{grid-template-columns:32px 1fr}.collection-method span,.collection-method strong{grid-column:2}.collection-method .collection-icon{grid-row:1/4;grid-column:1}.collection-file-types{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-pad{padding:18px}.collection-actions{grid-template-columns:1fr}.collection-game h3{font-size:22px}.collection-game{border-radius:16px}.collection-game summary{padding:16px}.collection-end nav{font-size:14px}body.collection-mode #explore>.container{padding:0 12px}}

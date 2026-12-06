@@ -24,7 +24,7 @@ GAME_IDS = frozenset(f"{number:02}" for number in range(1, 9))
 ALLOWED_EXTENSIONS = {
     ".pdf", ".jpg", ".jpeg", ".png", ".gif", ".webp", ".heic", ".heif",
     ".mp3", ".m4a", ".aac", ".wav", ".ogg", ".opus", ".webm", ".flac",
-    ".txt", ".doc", ".docx",
+    ".txt", ".doc", ".docx", ".mp4", ".mov", ".m4v",
 }
 
 
@@ -48,6 +48,9 @@ def archive_submission(payload, receipt, *, who_am_i=False):
     if not isinstance(payload, dict):
         raise InvalidSubmission("Invalid submission.")
     chosen = text_field(payload, "chosen", 200)
+    contact_email = text_field(payload, "contactEmail", 254)
+    if contact_email and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", contact_email):
+        raise InvalidSubmission("Enter a valid contact email address or leave it blank.")
     reflection = text_field(payload, "reflection", 10000)
     # Older forms send a single ID. An older server rejects the new array.
     games = payload.get("game", "")
@@ -61,6 +64,9 @@ def archive_submission(payload, receipt, *, who_am_i=False):
     ):
         raise InvalidSubmission("Choose games from the list.")
     games = list(dict.fromkeys(games))
+    unlinked = payload.get("unlinked", False)
+    if not isinstance(unlinked, bool) or (unlinked and games):
+        raise InvalidSubmission("Choose games or mark the contribution as unrelated to a game.")
     if payload.get("consentAcknowledged") is not True:
         raise InvalidSubmission("Please acknowledge the participation statement.")
     reproduce = payload.get("considerThesisReproduction")
@@ -85,8 +91,8 @@ def archive_submission(payload, receipt, *, who_am_i=False):
         if not (chosen or any(who_answers.values()) or uploads):
             raise InvalidSubmission("Add an answer or a file.")
     else:
-        if not games:
-            raise InvalidSubmission("Select at least one game before submitting.")
+        if not games and not unlinked:
+            raise InvalidSubmission("Select at least one game or mark the contribution as unrelated to a game.")
         if not (reflection or uploads):
             raise InvalidSubmission("Add a reflection or a file.")
 
@@ -130,6 +136,9 @@ def archive_submission(payload, receipt, *, who_am_i=False):
             manifest["who_am_i"] = who_answers
         else:
             manifest["games"] = games
+            manifest["unlinked"] = unlinked
+            if contact_email:
+                manifest["contact_email"] = contact_email
         bundle.writestr("submission.json", json.dumps(manifest, ensure_ascii=True, indent=2))
     return archive.getvalue()
 

@@ -1,0 +1,31 @@
+.changing-game{--collection:#e2d7ec;--collection-ink:#4c405a}
+.changing-game .collection-hero,.changing-game details[open]>summary,.changing-game .collection-steps li:before,.changing-game .collection-end{background:#e2d7ec}
+.changing-game .collection-primary{background:#244c4f;color:white}
+.changing-game .collection-hero-grid{grid-template-columns:1fr}
+.changing-game .collection-hero{padding-block:30px}
+.changing-game .collection-hero h2{margin-bottom:10px}
+.changing-game .collection-hero .collection-question{margin-bottom:0}
+.changing-note{border-top:1px solid var(--collection-line);padding-top:26px;margin-top:26px}
+.changing-moments{background:#f4eef9;color:#232920;border:1px solid #e4d8eb;border-radius:11px;padding:20px;margin-block:26px}
+.changing-moments h4{display:flex;align-items:center;gap:8px;margin:0 0 16px}
+.changing-moments p{font-size:16px}
+.changing-moments small{color:#606859}
+.changing-moment{background:white;border:1px solid #e4d8eb;border-radius:10px;padding:16px;margin:14px 0}
+.changing-moment legend{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:16px;font-weight:700;padding-top:8px}
+.changing-remove{border:0;background:transparent;color:#64536d;font:inherit;font-weight:400;font-size:13px;cursor:pointer}
+.changing-remove:hover{text-decoration:underline}
+.changing-moment .collection-field{margin:12px 0}
+.changing-moment textarea{border-color:#ded3e4}
+.changing-moment textarea::placeholder{color:#817589}
+.changing-moments .collection-button:hover{background:#eee5f2}
+@media(max-width:700px){.changing-moments{padding:15px}.changing-moment{padding:12px}}
+
+.changing-examples>div{background:#f4eef9;color:#26202b;border-radius:10px;padding:20px;margin-top:18px}
+.changing-examples small{color:#665b6b}
+.changing-examples p{padding:10px 0;margin:0;font-size:16px}
+.changing-examples p strong{display:inline-block;margin-bottom:5px}
+.changing-example-result{border-top:1px solid #d5c6e0;margin-top:10px!important}
+.changing-game .collection-end p{font-size:14px;text-align:left;border-top:1px solid #bfb0c9;padding-top:14px;margin-top:14px}
+.changing-game .collection-end nav{border-top:0;margin-top:0}
+.changing-game .collection-end nav a{color:inherit;text-decoration:none;padding:6px 0}
+.changing-game .collection-end nav a:hover{text-decoration:underline}

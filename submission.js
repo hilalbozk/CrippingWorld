@@ -17,7 +17,7 @@ const whoFields = {
   context: document.getElementById('whoContext')
 };
 const megabyte = 1024 ** 2;
-const supportedFile = /\.(pdf|jpg|jpeg|png|gif|webp|heic|heif|mp3|m4a|aac|wav|ogg|opus|webm|flac|txt|doc|docx)$/i;
+const supportedFile = /\.(pdf|jpg|jpeg|png|gif|webp|heic|heif|mp3|m4a|aac|wav|ogg|opus|webm|flac|mp4|mov|m4v|txt|doc|docx)$/i;
 const statusMessages = new Map();
 
 function setStatus(status, key, english, ...args) {
@@ -95,9 +95,11 @@ async function sendSubmission({ form, status, endpoint, submission, files, maxFi
     }
     form.reset();
     setStatus(status, 'received', 'Contribution received. Your receipt ID is {0}.', result.id);
+    return true;
   } catch {
     setStatus(status, 'unconfirmed',
       'We could not confirm your submission. Your entries are still here. If the problem continues, contact the researcher.');
+    return false;
   } finally {
     controls.forEach(control => { control.disabled = false; });
     form.removeAttribute('aria-busy');
@@ -109,26 +111,38 @@ contributionForm.addEventListener('submit', async event => {
   if (!submissionEndpoint || contributionForm.hasAttribute('aria-busy')) return;
 
   const games = gameInputs.filter(input => input.checked).map(input => input.value);
-  if (!games.length) {
+  const unlinked = window.shareEnhancement?.unlinked() ?? false;
+  if (!games.length && !unlinked) {
     setStatus(formStatus, 'selectGame', 'Select at least one game before submitting.');
     gameInputs[0].focus();
     return;
   }
-
+  if (window.shareEnhancement?.isRecording()) {
+    setStatus(formStatus, 'finishRecording', 'Finish your recording before submitting.');
+    return;
+  }
   const files = Array.from(uploads.files);
-  const reflection = document.getElementById('reflection').value.trim();
+  const written = document.getElementById('reflection').value.trim();
+  const context = window.shareEnhancement?.fileContext() ?? '';
+  const reflection = [written, context && `${siteLanguage.text('fileContextLabel', 'About the attached files')}\n${context}`].filter(Boolean).join('\n\n');
   if (!reflection && !files.length) {
     setStatus(formStatus, 'addContribution', 'Add a reflection or a file before submitting.');
     return;
   }
+  if ([...reflection].length > 10000) {
+    setStatus(formStatus, 'tooMuchText', 'The text exceeds 10,000 characters. Shorten it or attach part as a file.');
+    return;
+  }
 
-  await sendSubmission({
+  const success = await sendSubmission({
     form: contributionForm,
     status: formStatus,
     endpoint: submissionEndpoint,
     submission: {
       chosen: document.getElementById('chosen').value,
+      contactEmail: document.getElementById('contactEmail').value.trim(),
       game: games,
+      unlinked,
       reflection,
       consentAcknowledged: document.getElementById('consent').checked,
       considerThesisReproduction: document.getElementById('reproduce').checked
@@ -137,7 +151,8 @@ contributionForm.addEventListener('submit', async event => {
     maxFiles: 5,
     limitKey: 'uploadLimit'
   });
-  uploads.dispatchEvent(new Event('change'));
+  if (success) window.shareEnhancement?.showThanks();
+  else updateFileNote();
 });
 
 function updateWhoSubmit() {

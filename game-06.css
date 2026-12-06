@@ -1,0 +1,29 @@
+.directive-game{--collection:#c6e1dc;--collection-ink:#2d4d4a}
+.directive-game .collection-hero,.directive-game details[open]>summary,.directive-game .collection-steps li:before,.directive-game .collection-end{background:#c6e1dc}
+.directive-game .collection-primary{background:#244c4f;color:white}
+.directive-game .collection-hero-grid{grid-template-columns:1fr}
+.directive-game .collection-hero{padding-block:30px}
+.directive-game .collection-hero h2{margin-bottom:10px}
+.directive-game .collection-hero .collection-question{margin-bottom:0}
+.directive-note{border-top:1px solid var(--collection-line);padding-top:26px;margin-top:26px}
+.directive-rules{background:#eef8f6;color:#232920;border:1px solid #d7e8e4;border-radius:11px;padding:20px;margin-block:26px}
+.directive-rules h4{display:flex;align-items:center;gap:8px;margin:0 0 16px}
+.directive-rules p{font-size:16px}
+.directive-rules small{color:#606859}
+.directive-rule{background:white;border:1px solid #d3e3df;border-radius:10px;padding:16px;margin:14px 0}
+.directive-rule legend{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:16px;font-weight:700;padding-top:8px}
+.directive-remove{border:0;background:transparent;color:#4f6763;font:inherit;font-weight:400;font-size:13px;cursor:pointer}
+.directive-remove:hover{text-decoration:underline}
+.directive-rule .collection-field{margin:12px 0}
+.directive-rule textarea{border-color:#cfdfdb}
+.directive-rule textarea::placeholder{color:#758b86}
+.directive-rules .collection-button:hover{background:#e2f0ed}
+@media(max-width:700px){.directive-rules{padding:15px}.directive-rule{padding:12px}}
+
+.directive-examples>div{background:#eef8f6;color:#182a28;border-radius:10px;padding:20px;margin-top:18px}
+.directive-examples small{color:#576c68}
+.directive-examples p{border-bottom:1px solid #c8ddd8;padding:12px 0;margin:0;font-size:16px}
+.directive-examples p:last-of-type{border-bottom:0}
+.directive-starters{background:white;border:1px solid #d3e3df;border-radius:8px;margin:12px 0;padding:4px 12px}
+.directive-starters div{padding:9px 0;border-bottom:1px solid #d3e3df}
+.directive-starters div:last-child{border:0}

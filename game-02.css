@@ -1,0 +1,35 @@
+.spoon-game{--collection:#f9dfac;--collection-ink:#553c16}
+.spoon-game .collection-hero{background:#f9dfac}
+.spoon-game details[open]>summary{background:#f9dfac}
+.spoon-game .collection-steps li:before{background:#f9dfac}
+.spoon-game .collection-end{background:#f9dfac}
+.spoon-example,.spoon-receipt{background:#fff9ed;color:#211e18;border:1px solid #e2d7bf;border-radius:11px;padding:20px;margin-top:24px}
+.spoon-example{text-align:center}
+.spoon-example h4{font-size:20px;margin:0 0 3px}
+.spoon-example p{color:#635e51;font-size:15px}
+.spoon-example table{border-collapse:collapse;width:100%;font-size:15px;text-align:left;margin:18px 0}
+.spoon-example td{padding:8px 0}
+.spoon-example td:last-child{text-align:right;white-space:nowrap}
+.spoon-example tfoot td{border-top:1px solid #cbbfa8;font-weight:700;padding-top:16px}
+.spoon-example .example-note{text-align:left;font-size:13px;margin:0}
+.spoon-theory{border-block:1px solid var(--collection-line);padding-block:26px;margin-block:26px}
+.spoon-receipt h4{margin:0 0 8px}
+.spoon-receipt p{font-size:15px}
+.spoon-receipt .collection-field{margin-bottom:20px}
+.spoon-receipt input:not([type=checkbox]):not([type=file]){background:transparent}
+.spoon-moment{border:1px solid #d5c9b0;border-radius:10px;padding:17px;margin:18px 0}
+.spoon-moment legend{font-size:16px;margin:0 0 8px}
+.spoon-moment .spoon-effect{display:flex;align-items:start;gap:8px;font-size:15px;font-weight:400;margin:8px 0}
+.spoon-moment .spoon-effect input{flex:0 0 17px;width:17px;height:17px;margin:3px 0;accent-color:#695127}
+.spoon-receipt .spoon-caption{font-size:13px;line-height:1.55;color:#635e51}
+.spoon-receipt .collection-button:hover{background:#f5ebd7}
+.spoon-game .collection-hero-grid{grid-template-columns:1fr}
+.spoon-game .collection-hero{padding-block:30px}
+.spoon-game .collection-hero h2{margin-bottom:10px}
+.spoon-game .collection-hero .collection-question{margin-bottom:0}
+.spoon-game .collection-primary{background:#244c4f;color:white}
+@media(max-width:700px){.spoon-example{padding:14px}.spoon-receipt{padding:16px}.spoon-moment{padding:12px}}
+
+.spoon-receipt small,.spoon-receipt .collection-hint{color:#665e50}
+.spoon-receipt input::placeholder,.spoon-receipt textarea::placeholder{color:#6b665d}
+.spoon-receipt input:not([type=checkbox]):not([type=file]),.spoon-receipt textarea{border-color:#cbbfa8}

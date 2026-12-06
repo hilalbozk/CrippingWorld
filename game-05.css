@@ -1,0 +1,21 @@
+.companion-game{--collection:#dce9c7;--collection-ink:#35412b}
+.companion-game .collection-hero,.companion-game details[open]>summary,.companion-game .collection-steps li:before,.companion-game .collection-end{background:#dce9c7}
+.companion-game .collection-primary{background:#244c4f;color:white}
+.companion-game .collection-hero-grid{grid-template-columns:1fr}
+.companion-game .collection-hero{padding-block:30px}
+.companion-game .collection-hero h2{margin-bottom:10px}
+.companion-game .collection-hero .collection-question{margin-bottom:0}
+.companion-note{border-top:1px solid var(--collection-line);padding-top:26px;margin-top:26px}
+.companion-moments{background:#f4f8e9;color:#232920;border:1px solid #dfe8ce;border-radius:11px;padding:20px;margin-block:26px}
+.companion-moments h4{display:flex;align-items:center;gap:8px;margin:0 0 16px}
+.companion-moments p{font-size:16px}
+.companion-moments small{color:#606859}
+.companion-moment{background:white;border:1px solid #d9e1d0;border-radius:10px;padding:16px;margin:14px 0}
+.companion-moment legend{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:16px;font-weight:700;padding-top:8px}
+.companion-remove{border:0;background:transparent;color:#4f5c46;font:inherit;font-weight:400;font-size:13px;cursor:pointer}
+.companion-remove:hover{text-decoration:underline}
+.companion-moment .collection-field{margin:12px 0}
+.companion-moment textarea{border-color:#d6ded0}
+.companion-moment textarea::placeholder{color:#777e73}
+.companion-moments .collection-button:hover{background:#e8efd9}
+@media(max-width:700px){.companion-moments{padding:15px}.companion-moment{padding:12px}}
