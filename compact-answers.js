@@ -2,7 +2,7 @@
    remain in the DOM for existing draft and submission code. */
 (() => {
   const choices = {
-    '01': ['[id^="collection-"][id$="-0"]', '[id^="collection-"][id$="-2"]', '[id^="collection-"][id$="-4"]'],
+    '01': ['textarea[id^="collection-"][id$="-0"]', 'textarea[id^="collection-"][id$="-2"]', 'textarea[id^="collection-"][id$="-4"]'],
     '02': ['#spoon-answer-0', '#spoon-answer-2', '#spoon-answer-4'],
     '03': ['#map-answer-0', '#map-answer-2', '#map-answer-6'],
     '04': ['#wait-answer-0', '#wait-answer-4', '#wait-answer-7'],
