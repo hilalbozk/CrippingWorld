@@ -1,3 +1,6 @@
 *.md
+!AGENTS.md
+.DS_Store
+tmp/
 __pycache__/
 *.py[cod]
