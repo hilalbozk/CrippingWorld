@@ -1,6 +1,6 @@
 /* Turkish Game 04. Shares the existing upload endpoint and file rules. */
 (() => {
-  const c = WAIT_CONTENT;
+  const c = GameI18n.content(WAIT_CONTENT);
   const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const icon = key => {
     const paths = {
@@ -118,6 +118,7 @@
       <div class="collection-end"><strong>Kendi ritminizde, kendi yöntemlerinizle.</strong><nav aria-label="Oyunlar arasında gezinme"><button type="button" id="waitPrevious">← Önceki oyun</button><button type="button" id="waitNext">Sonraki oyun →</button></nav></div>
     </div>`;
   document.querySelector('#explore > .container').append(article);
+  GameI18n.register(c.id, article);
   const $ = id => document.getElementById(id);
   const form = $('waitForm');
   let files = [], traceId = 0, recorder = null, stream = null, timer = null, recordingPending = false, interacted = false, submissionBusy = false, savePending = false;
@@ -133,7 +134,7 @@
       <div class="collection-field"><label for="waitCategory-${unique}">Nasıl bir iz?</label><small>İsteğe bağlı</small><select id="waitCategory-${unique}" class="trace-category"><option value="">Dilerseniz bir iz türü seçin</option>${c.categories.map(([label])=>`<option value="${escape(label)}">${escape(label)}</option>`).join('')}</select></div>
       <div class="collection-field"><label for="waitMeaning-${unique}">Bu iz sizin için ne anlatıyor?</label><textarea id="waitMeaning-${unique}" class="trace-meaning" maxlength="1500" placeholder="Bu izin hikâyesini veya anlamını anlatabilirsiniz..."></textarea></div>`;
     fieldset.querySelector('.trace-name').value=typeof data.name==='string'?data.name:'';
-    fieldset.querySelector('.trace-category').value=typeof data.category==='string'?data.category:'';
+    fieldset.querySelector('.trace-category').value=typeof data.category==='string'?GameI18n.translate(data.category):'';
     fieldset.querySelector('.trace-meaning').value=typeof data.meaning==='string'?data.meaning:'';
     $('waitTraces').append(fieldset);$('waitAdd').disabled=index+1>=20;
     if(focus)fieldset.querySelector('.trace-name').focus();
@@ -231,7 +232,7 @@
     if(success){files=[];renderFiles();$('waitTraces').replaceChildren();addTrace();updateCount();$('waitFileStatus').textContent='';
       try{await draftStore('readwrite',store=>store.delete('game-04-tr'));}catch{status('Katkınız alındı. Bu tarayıcıdaki eski taslak silinemedi; tekrar açarsanız aynı katkıyı yeniden göndermeniz gerekmez.');}}
   });
-  function sync(game){const visible=game?.id==='04'&&document.documentElement.lang==='tr'&&detail.classList.contains('show');article.hidden=!visible;if(!visible)stopRecording();}
+  function sync(game){const visible=game?.id==='04'&&detail.classList.contains('show');article.hidden=!visible;if(!visible)stopRecording();}
   window.waitGame={sync,element:article};
   $('waitPrevious').addEventListener('click',()=>openGame(GAMES[2]));
   $('waitNext').addEventListener('click',()=>openGame(GAMES[4]));

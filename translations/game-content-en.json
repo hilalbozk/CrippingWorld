@@ -1,0 +1,538 @@
+{
+  "01": {
+    "title": "Collection of Invisible Spaces",
+    "q": "What quietly shapes your everyday experiences of space?",
+    "about": "Small spatial details can affect how we feel and move in a place. In this game, notice details that matter to you and make a collection of them.",
+    "more": "A quiet corner, a light, sound, smell, object, or unexpected moment of support... Your collection can also be made up of feelings and relationships.",
+    "note": "Your collection does not have to focus only on barriers or problems.",
+    "steps": [
+      "Think of a place you are in or remember.",
+      "Notice a small detail that matters to you.",
+      "Record this detail in a way that suits you.",
+      "If you wish, collect details from different places and times to make your own collection."
+    ],
+    "pace": "One observation is enough. You can return to your collection whenever you wish.",
+    "questions": [
+      [
+        "What did you notice?",
+        "It could be an object, surface, sound, light, feeling, movement, or small encounter."
+      ],
+      [
+        "Where and when did you notice this detail?",
+        "You could describe the place, a moment in the day, or an experience you remember."
+      ],
+      [
+        "Why did it catch your attention?",
+        "What made this detail meaningful, interesting, comforting, or uncomfortable for you?"
+      ],
+      [
+        "How did you feel at that moment?",
+        "Share as much as you wish about your energy, emotions, bodily needs, or sensory experiences."
+      ],
+      [
+        "How did this detail affect your relationship with the place?",
+        "How did it affect your ability to move, rest, wait, feel at ease, or stay there?"
+      ],
+      [
+        "Is there anything else you would like to add?",
+        "You can make space for your own account here."
+      ]
+    ]
+  },
+  "02": {
+    "title": "The City's Spoon Tally",
+    "q": "How many spoons does a place cost you?",
+    "about": "Some places use up our energy; others help us conserve or renew it. In this game, use an imaginary spoon receipt to describe how a place or journey affects your energy.",
+    "theory": "Spoon Theory is a metaphor for the limited and changing energy available for everyday activities, particularly in experiences of chronic illness and disability.\n\nIn this game, each spoon represents a unit of energy that you can define through your own experience.",
+    "note": "Spoons are not a scientific unit of measurement. You do not have to express your energy in numbers.",
+    "more": "Stairs, crowds, or rushing may take energy. A bench, quiet, or an unexpected break may help you conserve it.",
+    "steps": [
+      "Choose a place or journey you have experienced or remember.",
+      "Think about how you felt and how much energy you had at the start.",
+      "Notice moments when you spent, conserved, or regained energy.",
+      "Record these moments using words, drawings, spoons, or symbols you invent.",
+      "Look at what your receipt makes visible about the place."
+    ],
+    "pace": "You do not need to make a new journey. You can start with a past experience or a daily routine.",
+    "introQuestions": [
+      [
+        "Which place or journey did you choose?",
+        "It could be a street, home, public transport journey, workplace, school, or another everyday place."
+      ],
+      [
+        "How did you feel at the start?",
+        "You could describe your energy, mood, bodily needs, or sensory experiences."
+      ]
+    ],
+    "closingQuestions": [
+      [
+        "Which moments took the most energy?",
+        "You could consider moments that required physical, mental, emotional, sensory, or social energy."
+      ],
+      [
+        "What helped you conserve or regain energy?",
+        "It could be an object, place to rest, person, technology, atmosphere, or caring relationship."
+      ],
+      [
+        "How would your energy receipt change if the place were designed differently?",
+        "What would you like to reduce, increase, or arrange differently?"
+      ],
+      [
+        "Is there anything else you would like to add?",
+        "You can make space here for your own experience and way of telling it."
+      ]
+    ],
+    "effects": [
+      "Used my energy",
+      "Helped me conserve energy",
+      "Helped me regain energy",
+      "Had a mixed or changing effect",
+      "I'm not sure"
+    ]
+  },
+  "03": {
+    "title": "A Different Kind of Map",
+    "q": "What if a map showed how a route feels to you rather than how long it is?",
+    "about": "Conventional maps show distance and direction, but do not always convey how a route feels to you. In this game, map a familiar place or route according to your own experience.",
+    "more": "A corridor that seems to go on forever, a winding route that feels safe, or an important pause... Sounds, smells, people, and memories can also appear on your map.",
+    "note": "Your map does not have to follow physical reality, a fixed scale, or conventional mapping rules.",
+    "steps": [
+      "Choose a place or route you know or remember. Even a short route through your home will do.",
+      "Think about how you experience this route.",
+      "Reshape distances, places, and boundaries according to your experience.",
+      "Add meaningful encounters, sensations, pauses, and changing rhythms to your map.",
+      "Look at your map. What does it reveal that a conventional map does not show?"
+    ],
+    "pace": "You can begin with your memories. Your map does not have to be finished.",
+    "firstQuestions": [
+      [
+        "Which place or route did you want to map?",
+        "It could be a room, home, street, building, everyday route, or a journey you remember."
+      ],
+      [
+        "When and under what conditions did you experience this place?",
+        "You could describe a time of day, your energy, feelings, needs, or environmental conditions."
+      ],
+      [
+        "Which distances felt longer or shorter than they are?",
+        "How did physical distances differ from the distances you experienced?"
+      ],
+      [
+        "Where did you stop, slow down, or change direction?",
+        "Think of moments when you stopped to rest, wait, find your bearings, avoid something, or enjoy yourself."
+      ],
+      [
+        "Which places would grow, shrink, or disappear on your map?",
+        "Think of places that gained or lost meaning for you."
+      ],
+      [
+        "Which encounters and relationships would you put on your map?",
+        "They could involve people, animals, objects, technologies, sounds, smells, or caring relationships."
+      ]
+    ],
+    "closingQuestions": [
+      [
+        "What does your map show that a conventional map does not?",
+        "Think about spatial knowledge that comes from your experience."
+      ],
+      [
+        "Is there anything else you would like to add?",
+        "You can make space here for your thoughts about your map or experience."
+      ]
+    ],
+    "examples": [
+      [
+        "◉",
+        "A place where I can rest"
+      ],
+      [
+        "≈",
+        "Sensory intensity"
+      ],
+      [
+        "···",
+        "Interrupted movement"
+      ],
+      [
+        "✳",
+        "Unexpected support"
+      ],
+      [
+        "↱",
+        "Where I changed direction"
+      ],
+      [
+        "○",
+        "A moment when time stretched"
+      ]
+    ]
+  },
+  "04": {
+    "title": "Archaeology of Waiting",
+    "q": "What remains after a moment spent waiting?",
+    "about": "We may wait for a bus, news, or our energy to return. Waiting is not empty time; it leaves traces in our bodies, thoughts, and surroundings. In this game, explore the traces of a moment of waiting.",
+    "more": "A chair, a repeated announcement, a shift in your posture, or an unfinished thought... Waiting may be tiring, comforting, or uncertain.",
+    "note": "You do not have to turn your wait into a positive or negative experience.",
+    "steps": [
+      "Choose a moment of waiting you have experienced or remember.",
+      "Think about the place you were in, your body, and what was happening around you.",
+      "Notice the traces of this wait as if you were making an archaeological discovery.",
+      "Record the traces in words, drawings, photographs, objects, or sounds.",
+      "Look at what the traces you gathered tell you about waiting."
+    ],
+    "pace": "You do not need to wait deliberately or keep time. A past wait or a short pause is enough.",
+    "firstQuestions": [
+      [
+        "Which wait did you choose?",
+        "It could be a moment of waiting for transport, an appointment, news, a person, recovery, or something else."
+      ],
+      [
+        "Where and when were you waiting?",
+        "You could describe the place, a time of day, or an experience from the past."
+      ],
+      [
+        "What changed in your body or mind while you waited?",
+        "Your posture, energy, thoughts, feelings, or needs may have changed."
+      ],
+      [
+        "How did time feel to you?",
+        "Time may have stretched, shortened, stopped, become uncertain, or moved in different rhythms."
+      ],
+      [
+        "How did the place shape your wait?",
+        "Could you sit, lie down, move, be alone, meet your needs, or connect with your surroundings?"
+      ],
+      [
+        "Who or what seemed to set the pace of your wait?",
+        "Could you move at your own pace? Did a schedule, institution, another person, or technology shape your wait?"
+      ]
+    ],
+    "closingQuestions": [
+      [
+        "What remained when this wait ended?",
+        "It could be a feeling, tiredness, relief, memory, relationship, or an experience that is not yet complete."
+      ],
+      [
+        "How might your wait have changed if the place had been different?",
+        "Instead of removing the wait entirely, what could you imagine that would let you experience it differently?"
+      ],
+      [
+        "Is there anything else you would like to add?",
+        "You can make space here for your own account."
+      ]
+    ],
+    "categories": [
+      [
+        "Spatial traces",
+        "Objects, surfaces, places to sit",
+        "▱"
+      ],
+      [
+        "Bodily traces",
+        "Postures, movements, needs",
+        "◴"
+      ],
+      [
+        "Sensory traces",
+        "Sounds, lights, smells",
+        "✣"
+      ],
+      [
+        "Traces of time",
+        "Moments that stretch or are interrupted",
+        "◷"
+      ],
+      [
+        "Relational traces",
+        "Encounters, support, solitude",
+        "♧"
+      ],
+      [
+        "Emotional traces",
+        "Calm, anxiety, boredom, hope",
+        "◌"
+      ]
+    ]
+  },
+  "05": {
+    "title": "Ways of Companionship",
+    "q": "How do your relationships with companions change across different places?",
+    "about": "Our relationships with people, animals, objects, and technologies affect how we experience places. In this game, explore how your relationship with a companion who matters to you changes across places.",
+    "more": "A friend, animal, cane, phone, or cherished object can be a companion. They may accompany you as you move, rest, or feel safe.",
+    "note": "Your companion does not need to have a medical purpose or be with you all the time. The meaning of the relationship to you is enough.",
+    "steps": [
+      "Choose a companion who matters to you in everyday life.",
+      "Remember or observe two or three different places where you have been together.",
+      "Notice how your relationship takes shape in each place.",
+      "Record these moments in words, drawings, photographs, or sounds.",
+      "Place your experiences side by side and consider what changed and what stayed the same."
+    ],
+    "pace": "You can start with memories. One observation in one place is also enough.",
+    "firstQuestions": [
+      [
+        "Who or what is your companion?",
+        "You could choose a person, animal, object, technology, or another presence that matters to you."
+      ],
+      [
+        "What is your relationship with this companion like?",
+        "You could describe how they accompany you in everyday life and what they mean to you."
+      ]
+    ],
+    "momentQuestions": [
+      [
+        "Where and when were you together?",
+        "You could describe a place, journey, or everyday moment."
+      ],
+      [
+        "How did the place affect this relationship?",
+        "Physical conditions, the layout, rules, or other people's behaviour may have shaped your relationship."
+      ],
+      [
+        "What could you do together, and what was difficult?",
+        "This might involve moving, resting, communicating, feeling safe, or something else."
+      ],
+      [
+        "How did this relationship feel to you at that moment?",
+        "You might have felt comfort, safety, closeness, joy, tension, dependence, or something else."
+      ]
+    ],
+    "closingQuestions": [
+      [
+        "What changed across places, and what stayed the same?",
+        "Even with the same companion, your needs, movements, or relationship may have changed."
+      ],
+      [
+        "What else, or who else, do you need to sustain this relationship?",
+        "It could involve other people, care routines, electricity, internet access, maintenance and repair, or spatial arrangements."
+      ],
+      [
+        "What if places made more room for this companionship?",
+        "Imagine places that support you in being together, moving, or resting."
+      ],
+      [
+        "Is there anything else you would like to add?",
+        "You can make space here for your own account."
+      ]
+    ]
+  },
+  "06": {
+    "title": "The Impossible Directive",
+    "q": "What if places had to follow your rules?",
+    "about": "Places contain written and unwritten rules about where we stop and how we move. In this game, imagine your own rule for a place. It can be possible or impossible.",
+    "more": "Think of a corridor where you are expected to hurry, or a place where you cannot lie down. Places you love can inspire you too.",
+    "note": "You do not need to devise a practical design solution to an existing problem. You are free to imagine the impossible.",
+    "steps": [
+      "Think of a place you know, have experienced, or remember.",
+      "Notice what this place expects of you or allows you to do.",
+      "Imagine a new rule that would change how the place behaves.",
+      "Write, draw, speak, or express your directive in your own way.",
+      "Consider what might change in the place under this new rule."
+    ],
+    "pace": "One sentence is enough. You do not need design expertise.",
+    "examples": [
+      "“A bench must find me whenever I get tired.”",
+      "“No building may ask the people inside it to move faster than their bodies can.”",
+      "“A square should be able to change shape for anyone who wants to rest.”",
+      "“Every waiting room should let those who wait decide how time passes.”"
+    ],
+    "starters": [
+      "All places should be able to ...",
+      "No place should expect ...",
+      "Whenever ..., the place should ...",
+      "I wish this place could ..."
+    ],
+    "firstQuestions": [
+      [
+        "Which place did you choose?",
+        "It could be a room, street, building, park, vehicle, or another place you remember."
+      ],
+      [
+        "How does this place expect you to behave?",
+        "Think about expectations concerning your pace, movement, posture, voice, appearance, or time spent there."
+      ],
+      [
+        "Which feature or rule of this place would you change?",
+        "It could be a physical feature, a rule of use, a schedule, or an unwritten social expectation."
+      ]
+    ],
+    "directiveQuestions": [
+      [
+        "What is your new rule for the place?",
+        "Imagine what the place should do, how it should behave, or what it should allow."
+      ],
+      [
+        "Which experience, need, or desire led you to this directive?",
+        "You could begin with a memory, feeling, encounter, or everyday experience."
+      ],
+      [
+        "How would the place change if your directive came true?",
+        "Consider its shape, rhythm, atmosphere, behaviour, or the relationships within it."
+      ]
+    ],
+    "closingQuestions": [
+      [
+        "Which assumptions about bodies or behaviour does your directive question?",
+        "Think of expectations that everyone moves at the same pace, always has energy, or can move independently."
+      ],
+      [
+        "Could your directive change when your needs change?",
+        "How might this rule shift on another day, in a different bodily state, or in a different place?"
+      ],
+      [
+        "How might this directive affect other people's experiences?",
+        "Consider how different needs and rhythms could coexist in one place."
+      ],
+      [
+        "Is there anything else you would like to add?",
+        "You can make space here for your imaginings, contradictions, or unfinished thoughts."
+      ]
+    ]
+  },
+  "07": {
+    "title": "A Piece of a Place",
+    "q": "If you could carry something from a place you love into another place, what would it be?",
+    "about": "A small detail may be what makes a place feel good to us. In this game, imagine bringing a quality of a place you love into another place. What you carry might be an object, feeling, relationship, or freedom.",
+    "more": "The comfort of a corner, sunlight, quiet, the chance to lie down, or a sense of welcome... You can imagine these qualities in another place.",
+    "note": "What you wish to carry does not need to be physical, measurable, or portable. This is a game of imagination.",
+    "steps": [
+      "Think of a place that matters to you and where you feel good.",
+      "Choose a quality you would like to bring from this place into another.",
+      "Decide where you would like to bring it.",
+      "Imagine how this quality could exist in the new place and what it might change.",
+      "Write, draw, speak, or express your idea in your own way."
+    ],
+    "pace": "You do not need to visit either place. One idea is enough.",
+    "example": [
+      "Imagine a corner of your home where you can lie down when you are tired without having to explain yourself to anyone.",
+      "Imagine bringing the freedom that corner gives you, rather than its physical shape, into a train station.",
+      "A station where people can sit, lie down, rest according to their needs, and do so without giving a reason...",
+      "What moves here is not a piece of furniture, but the freedom to rest without having to explain yourself."
+    ],
+    "firstQuestions": [
+      [
+        "Why does this place matter to you?",
+        "You could describe how you feel there, what you can do, or the relationships you have there."
+      ],
+      [
+        "What does this quality make possible for you?",
+        "You could think about resting, moving, being alone or together, feeling safe, or enjoying yourself."
+      ]
+    ],
+    "transferQuestions": [
+      [
+        "Source place",
+        "From which place?"
+      ],
+      [
+        "A piece of a place",
+        "The quality, feeling, or relationship you would like to bring..."
+      ],
+      [
+        "New place",
+        "Where would you like to bring it?"
+      ],
+      [
+        "Why did you choose this particular place?",
+        "Perhaps something is missing there, or you wish there were more of it."
+      ],
+      [
+        "How would the quality you bring exist in the new place?",
+        "Imagine how it might change the place's shape, atmosphere, use, or relationships."
+      ]
+    ],
+    "closingQuestions": [
+      [
+        "What would change for you if this transfer happened?",
+        "Consider your relationship with your body, time, and space."
+      ],
+      [
+        "What else might become possible in this new place?",
+        "Imagine other ways of moving, resting, being close, caring, or meeting."
+      ],
+      [
+        "Is there anything else you would like to add?",
+        "You can make space here for your imaginings and unfinished thoughts."
+      ]
+    ]
+  },
+  "08": {
+    "title": "The Same Place, a Changing Body",
+    "q": "Can the same place become entirely different without changing physically?",
+    "about": "As our needs and energy change, the same place may feel different. In this game, compare two moments you experienced there and notice what changed.",
+    "more": "A staircase, sound, or place to rest can be experienced differently on different days. Your feelings and the conditions around you can affect this too.",
+    "note": "You do not have to explain why your body or mind changed, share a diagnosis, or justify your experience.",
+    "steps": [
+      "Choose a place you know or use often.",
+      "Remember a moment you experienced in this place.",
+      "Think of another moment you experienced there at a different time.",
+      "Notice your relationship with your body, mind, and the place in each moment.",
+      "Put the two experiences side by side in words, drawings, photographs, or sounds.",
+      "Consider what changed, what stayed the same, and how the place responded to your different needs."
+    ],
+    "pace": "You do not need to revisit the place. You can start with memories. Small changes matter too.",
+    "example": [
+      [
+        "",
+        "Think of a library you visit every day."
+      ],
+      [
+        "First moment",
+        "You sit at a table by the window, enjoy the daylight, and can work for a long time. Small movements and sounds around you do not bother you."
+      ],
+      [
+        "Second moment",
+        "On another day, you sit at the same table. This time the light is too strong, sitting in the chair for long is difficult, and nearby sounds distract you. You look for somewhere to lie down or be alone."
+      ],
+      [
+        "",
+        "The library's physical layout has not changed. Your needs and your relationship with the place have changed."
+      ]
+    ],
+    "firstQuestions": [
+      [
+        "Which place did you choose?",
+        "It could be a room, home, street, building, library, vehicle, or another place you remember."
+      ],
+      [
+        "Which two moments in this place would you like to compare?",
+        "They could be moments on different days or at different times, moods, or bodily states."
+      ]
+    ],
+    "momentQuestions": [
+      [
+        "When did this moment happen, and under what conditions?",
+        "You could describe the time of day, environmental conditions, or what you were doing."
+      ],
+      [
+        "How did your body and mind feel at that moment?",
+        "Describe as much as you wish about your energy, feelings, sensory experience, or needs."
+      ],
+      [
+        "How did you experience the place at that moment?",
+        "You may have noticed light, sound, distance, surfaces, crowds, pace, or atmosphere."
+      ],
+      [
+        "What could you do, and what was difficult?",
+        "You could consider moving, resting, concentrating, communicating, or enjoying yourself."
+      ]
+    ],
+    "closingQuestions": [
+      [
+        "What changed between the two moments, and what stayed the same?",
+        "Your body, mind, needs, or surroundings may have changed."
+      ],
+      [
+        "How did the place respond to your needs in each moment?",
+        "Consider details that supported you or made things difficult."
+      ],
+      [
+        "How might this place accommodate different needs?",
+        "Imagine other possibilities for rest, movement, care, light, or sound."
+      ],
+      [
+        "Is there anything else you would like to add?",
+        "You can make space here for your own account and unfinished thoughts."
+      ]
+    ]
+  }
+}

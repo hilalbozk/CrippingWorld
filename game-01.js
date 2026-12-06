@@ -1,6 +1,6 @@
 /* Turkish Game 01. Other games keep their existing detail view until revised. */
 (() => {
-  const c = COLLECTION_CONTENT;
+  const c = GameI18n.content(COLLECTION_CONTENT);
   const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const paths = {
     pen: '<path d="m4 16 12-12 4 4L8 20l-5 1Z M14 6l4 4 M3 23h18"/>',
@@ -116,6 +116,7 @@
       <div class="collection-end"><strong>Kendi ritminizde, kendi yöntemlerinizle.</strong><nav aria-label="Oyunlar arasında gezinme"><a class="collection-back" href="#explore">← Tüm oyunlar</a><button type="button" id="collectionNext">Sonraki oyun →</button></nav></div>
     </div>`;
   document.querySelector('#explore > .container').append(article);
+  GameI18n.register(c.id, article);
   const $ = id => document.getElementById(id);
   const form = $('collectionForm');
   let files = [], pieceId = 0, recorder = null, stream = null, recordingTimer = null, recordingPending = false, interacted = false;
@@ -293,7 +294,7 @@
     }
   });
   function sync(game) {
-    const visible = game?.id === '01' && document.documentElement.lang === 'tr' && detail.classList.contains('show');
+    const visible = game?.id === '01' && detail.classList.contains('show');
     article.hidden = !visible;
     if (!visible) stopRecording();
   }

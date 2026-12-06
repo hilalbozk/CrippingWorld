@@ -69,7 +69,7 @@ const siteLanguage = (() => {
 
   return {
     text: translate,
-    game(game) { return { ...game, ...SITE_TRANSLATIONS[language]?.games[game.id] }; },
+    game(game) { return { ...game, ...SITE_TRANSLATIONS[language]?.games?.[game.id] }; },
     get themes() { return SITE_TRANSLATIONS[language]?.themes ?? defaultThemes; }
   };
 })();

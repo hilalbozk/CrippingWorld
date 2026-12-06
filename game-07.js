@@ -1,6 +1,6 @@
 /* Turkish Game 07. Shares the existing upload endpoint and file rules. */
 (() => {
-  const c = TRANSFER_CONTENT;
+  const c = GameI18n.content(TRANSFER_CONTENT);
   const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const icon = key => {
     const paths = {
@@ -118,6 +118,7 @@
       <div class="collection-end"><strong>Kendi ritminizde, kendi yöntemlerinizle.</strong><nav aria-label="Oyunlar arasında gezinme"><button type="button" id="transferPrevious">← Önceki oyun</button><button type="button" id="transferNext">Sonraki oyun →</button></nav></div>
     </div>`;
   document.querySelector('#explore > .container').append(article);
+  GameI18n.register(c.id, article);
   const $ = id => document.getElementById(id);
   const form = $('transferForm');
   let files = [], cardId = 0, recorder = null, stream = null, timer = null, recordingPending = false, interacted = false, submissionBusy = false, savePending = false;
@@ -235,7 +236,7 @@
     if(success){files=[];renderFiles();$('transferCards').replaceChildren();addCard();updateCount();$('transferFileStatus').textContent='';
       try{await draftStore('readwrite',store=>store.delete('game-07-tr'));}catch{status('Katkınız alındı. Bu tarayıcıdaki eski taslak silinemedi; tekrar açarsanız aynı katkıyı yeniden göndermeniz gerekmez.');}}
   });
-  function sync(game){const visible=game?.id==='07'&&document.documentElement.lang==='tr'&&detail.classList.contains('show');article.hidden=!visible;if(!visible)stopRecording();}
+  function sync(game){const visible=game?.id==='07'&&detail.classList.contains('show');article.hidden=!visible;if(!visible)stopRecording();}
   window.transferGame={sync,element:article};
   $('transferPrevious').addEventListener('click',()=>openGame(GAMES[5]));
   $('transferNext').addEventListener('click',()=>openGame(GAMES[7]));
