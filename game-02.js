@@ -158,10 +158,10 @@
   function renderFiles(){previewUrls.splice(0).forEach(url=>URL.revokeObjectURL(url));$('spoonFiles').replaceChildren();files.forEach((file,index)=>{
     const li=document.createElement('li'),label=document.createElement('span'),remove=document.createElement('button');
     label.className='collection-file-name';label.textContent=`${file.name} · ${(file.size/1024/1024).toLocaleString('tr-TR',{maximumFractionDigits:2})} MB`;
-    remove.type='button';remove.className='collection-button';remove.textContent='Kaldır';remove.setAttribute('aria-label',`${file.name} dosyasını kaldır`);
+    remove.type='button';remove.className='collection-button';remove.textContent='Kaldır';remove.setAttribute('aria-label',GameI18n.translate(`${file.name} dosyasını kaldır`));
     remove.addEventListener('click',()=>{interacted=true;files.splice(index,1);renderFiles();status('Dosya kaldırıldı.',false,'spoonFileStatus');$('spoonBrowse').focus();});
     li.append(label,remove);
-    if(file.type.startsWith('audio/')){const audio=document.createElement('audio');audio.controls=true;audio.preload='metadata';audio.setAttribute('aria-label',`${file.name} ses kaydını dinle`);audio.src=URL.createObjectURL(file);previewUrls.push(audio.src);li.append(audio);}
+    if(file.type.startsWith('audio/')){const audio=document.createElement('audio');audio.controls=true;audio.preload='metadata';audio.setAttribute('aria-label',GameI18n.translate(`${file.name} ses kaydını dinle`));audio.src=URL.createObjectURL(file);previewUrls.push(audio.src);li.append(audio);}
     $('spoonFiles').append(li);
   });}
   function addFiles(incoming){if(submissionBusy)return;const additions=Array.from(incoming).filter(file=>!files.some(old=>old.name===file.name&&old.size===file.size&&old.lastModified===file.lastModified));
@@ -227,7 +227,7 @@
     if(savePending||recordingPending||recorder?.state==='recording'){status('Göndermeden önce devam eden kaydı bitirin.',true);return;}
     const data=snapshot(),reflection=response();
     if(!SpoonCore.hasContribution(data)){status('Göndermeden önce bir yanıt, kaşık fişi veya dosya ekleyin.',true);return;}
-    if([...reflection].length>10000){status('Yazılı yanıtların toplamı 10.000 karakteri aşıyor. Bir bölümünü dosya olarak ekleyebilir veya ayrı bir katkı gönderebilirsiniz.',true);return;}
+    if([...reflection].length>10000){status('Yazılı yanıtlarınızın toplamı 10.000 karakteri aşıyor. Bir bölümünü dosya olarak ekleyebilir veya ayrı bir katkı gönderebilirsiniz.',true);return;}
     const error=CollectionCore.validateFiles(files);if(error){status(error,true);return;}
     if(!submissionEndpoint){status('Şu anda çevrimiçi gönderim yapılamıyor. Taslağınızı kaydedebilirsiniz.',true);return;}
     if(!$('spoonConsent').checked){$('spoonConsent').reportValidity();return;}

@@ -167,12 +167,12 @@
       const label = document.createElement('span'); label.className = 'collection-file-name';
       label.textContent = `${file.name} · ${(file.size / 1024 / 1024).toLocaleString('tr-TR', { maximumFractionDigits: 2 })} MB`;
       const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'collection-button';
-      remove.textContent = 'Kaldır'; remove.setAttribute('aria-label', `${file.name} dosyasını kaldır`);
+      remove.textContent = 'Kaldır'; remove.setAttribute('aria-label', GameI18n.translate(`${file.name} dosyasını kaldır`));
       remove.addEventListener('click', () => { interacted = true; files.splice(index, 1); renderFiles(); status('Dosya kaldırıldı.', false, 'collectionFileStatus'); $('collectionBrowse').focus(); });
       item.append(label, remove);
       if (file.type.startsWith('audio/')) {
         const audio = document.createElement('audio'); audio.controls = true; audio.preload = 'metadata';
-        audio.setAttribute('aria-label', `${file.name} ses kaydını dinle`);
+        audio.setAttribute('aria-label', GameI18n.translate(`${file.name} ses kaydını dinle`));
         audio.src = URL.createObjectURL(file); previewUrls.push(audio.src); item.append(audio);
       }
       $('collectionFiles').append(item);
@@ -276,7 +276,7 @@
     if (savePending || recordingPending || recorder?.state === 'recording') { status('Göndermeden önce devam eden kaydı bitirin.', true); return; }
     const data = snapshot(), reflection = textResponse();
     if (!CollectionCore.hasContribution(data)) { status('Göndermeden önce bir yanıt yazın veya bir dosya ekleyin.', true); return; }
-    if ([...reflection].length > 10000) { status('Yazılı yanıtların toplamı 10.000 karakteri aşıyor. Metnin bir bölümünü dosya olarak ekleyebilir veya ayrı bir katkı gönderebilirsiniz.', true); return; }
+    if ([...reflection].length > 10000) { status('Yazılı yanıtlarınızın toplamı 10.000 karakteri aşıyor. Metnin bir bölümünü dosya olarak ekleyebilir veya ayrı bir katkı gönderebilirsiniz.', true); return; }
     const error = CollectionCore.validateFiles(files);
     if (error) { status(error, true); return; }
     if (!submissionEndpoint) { status('Şu anda çevrimiçi gönderim yapılamıyor. Taslağınızı kaydedebilirsiniz.', true); return; }

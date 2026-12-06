@@ -1,6 +1,6 @@
 {
   "01": {
-    "title": "Sammlung unsichtbarer Räume",
+    "title": "Sammlung übersehener Raumdetails",
     "q": "Was prägt Ihre alltäglichen Raumerfahrungen, ohne dass es gleich auffällt?",
     "about": "Kleine räumliche Details können beeinflussen, wie wir uns an einem Ort fühlen und bewegen. Entdecken Sie in diesem Spiel Details, die Ihnen etwas bedeuten, und stellen Sie daraus eine Sammlung zusammen.",
     "more": "Eine ruhige Ecke, Licht, ein Geräusch, Geruch, Gegenstand oder ein unerwarteter Moment der Unterstützung ... Auch Gefühle und Beziehungen können Teil Ihrer Sammlung sein.",
@@ -40,12 +40,12 @@
     ]
   },
   "02": {
-    "title": "Die Löffelrechnung der Stadt",
+    "title": "Der Löffelbon für Orte und Wege",
     "q": "Wie viele Löffel kostet Sie ein Ort?",
     "about": "Manche Orte verbrauchen unsere Energie, andere helfen uns, sie zu bewahren oder zurückzugewinnen. Beschreiben Sie in diesem Spiel mit einem erfundenen Löffelbon, wie ein Ort oder Weg Ihre Energie beeinflusst.",
     "theory": "Die Löffeltheorie (Spoon Theory) ist eine Metapher für die begrenzte und schwankende Energie, die für Alltagsaktivitäten zur Verfügung steht, besonders im Zusammenhang mit chronischer Krankheit und Behinderung.\n\nIn diesem Spiel steht jeder Löffel für eine Energieeinheit, deren Bedeutung Sie selbst bestimmen können.",
     "note": "Löffel sind keine wissenschaftliche Maßeinheit. Sie müssen Ihre Energie nicht in Zahlen ausdrücken.",
-    "more": "Treppen, Menschenmengen oder Eile können Energie kosten. Eine Bank, Ruhe oder eine unerwartete Pause kann helfen, Energie zu bewahren.",
+    "more": "Treppen, Menschenmengen oder Eile können Energie kosten. Eine Bank, Ruhe oder eine unerwartete Pause können helfen, Energie zu bewahren.",
     "steps": [
       "Wählen Sie einen Ort oder Weg, den Sie erlebt haben oder an den Sie sich erinnern.",
       "Überlegen Sie, wie Sie sich am Anfang gefühlt haben und wie viel Energie Sie hatten.",
@@ -74,7 +74,7 @@
         "Das kann ein Gegenstand, Ruheort, Mensch, eine Technologie, Atmosphäre oder fürsorgliche Beziehung sein."
       ],
       [
-        "Wie würde Ihr Energiebon aussehen, wenn der Ort anders gestaltet wäre?",
+        "Wie würde Ihr Löffelbon aussehen, wenn der Ort anders gestaltet wäre?",
         "Was würden Sie verringern, vermehren oder anders anordnen wollen?"
       ],
       [
@@ -107,7 +107,7 @@
     "firstQuestions": [
       [
         "Welchen Ort oder Weg wollten Sie kartieren?",
-        "Das kann ein Zimmer, eine Wohnung, Straße, ein Gebäude, Alltagsweg oder eine erinnerte Reise sein."
+        "Das kann ein Zimmer, eine Wohnung, eine Straße, ein Gebäude, ein Alltagsweg oder eine erinnerte Reise sein."
       ],
       [
         "Wann und unter welchen Bedingungen haben Sie diesen Ort erlebt?",
@@ -233,7 +233,7 @@
         "◴"
       ],
       [
-        "Sinnliche Spuren",
+        "Spuren der Sinne",
         "Geräusche, Licht, Gerüche",
         "✣"
       ],
@@ -255,8 +255,8 @@
     ]
   },
   "05": {
-    "title": "Formen der Begleitung",
-    "q": "Wie verändern sich Ihre Beziehungen zu Begleiterinnen und Begleitern an verschiedenen Orten?",
+    "title": "Begleitung an verschiedenen Orten",
+    "q": "Wie verändert sich Ihre Beziehung zu einem Menschen, Tier oder Gegenstand an verschiedenen Orten?",
     "about": "Unsere Beziehungen zu Menschen, Tieren, Gegenständen und Technologien beeinflussen, wie wir Orte erleben. Erkunden Sie in diesem Spiel, wie sich die Beziehung zu einer für Sie bedeutsamen Begleitung an verschiedenen Orten verändert.",
     "more": "Ein Freund, ein Tier, ein Stock, ein Telefon oder ein geliebter Gegenstand kann Sie begleiten. Diese Begleitung kann beim Bewegen, Ausruhen oder Sich-sicher-Fühlen wichtig sein.",
     "note": "Ihre Begleitung muss keine medizinische Funktion haben oder ständig bei Ihnen sein. Entscheidend ist, was die Beziehung für Sie bedeutet.",
@@ -303,7 +303,7 @@
       ],
       [
         "Was oder wen brauchen Sie außerdem, um diese Beziehung zu erhalten?",
-        "Vielleicht andere Menschen, Pflegeroutinen, Strom, Internet, Wartung und Reparatur oder räumliche Anpassungen."
+        "Vielleicht andere Menschen, Fürsorge, Strom, Internet, Wartung oder räumliche Anpassungen."
       ],
       [
         "Was wäre, wenn Orte mehr Raum für diese Begleitung böten?",
@@ -344,7 +344,7 @@
     "firstQuestions": [
       [
         "Welchen Ort haben Sie gewählt?",
-        "Das kann ein Zimmer, eine Straße, ein Gebäude, Park, Verkehrsmittel oder ein anderer erinnerter Ort sein."
+        "Das kann ein Zimmer, eine Straße, ein Gebäude, ein Park, ein Verkehrsmittel oder ein anderer erinnerter Ort sein."
       ],
       [
         "Welches Verhalten erwartet dieser Ort von Ihnen?",
@@ -361,7 +361,7 @@
         "Stellen Sie sich vor, was der Ort tun, wie er sich verhalten oder was er ermöglichen sollte."
       ],
       [
-        "Welche Erfahrung, welches Bedürfnis oder welchen Wunsch steckt hinter Ihrer Anweisung?",
+        "Welche Erfahrung, welches Bedürfnis oder welcher Wunsch steckt hinter Ihrer Anweisung?",
         "Sie können bei einer Erinnerung, einem Gefühl, einer Begegnung oder Alltagserfahrung beginnen."
       ],
       [
@@ -491,7 +491,7 @@
     "firstQuestions": [
       [
         "Welchen Ort haben Sie gewählt?",
-        "Das kann ein Zimmer, eine Wohnung, Straße, ein Gebäude, eine Bibliothek, ein Verkehrsmittel oder ein anderer erinnerter Ort sein."
+        "Das kann ein Zimmer, eine Wohnung, eine Straße, ein Gebäude, eine Bibliothek, ein Verkehrsmittel oder ein anderer erinnerter Ort sein."
       ],
       [
         "Welche zwei Momente an diesem Ort möchten Sie vergleichen?",

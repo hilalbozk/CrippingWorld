@@ -40,6 +40,13 @@ const GameI18n = (() => {
     if (count) return code === 'de' ? `Geschriebene Antworten: ${count[1]} / 10.000 Zeichen` : `Written answers: ${count[1]} / 10,000 characters`;
     const files = source.match(/^(\d+) dosya eklendi\.$/);
     if (files) return code === 'de' ? `${files[1]} Datei(en) hinzugefügt.` : `${files[1]} file(s) added.`;
+    const fileAction = source.match(/^(.+) (dosyasını kaldır|ses kaydını dinle)$/);
+    if (fileAction) {
+      const action = fileAction[2] === 'dosyasını kaldır'
+        ? (code === 'de' ? 'entfernen' : 'Remove')
+        : (code === 'de' ? 'Audioaufnahme abspielen' : 'Play audio recording');
+      return code === 'de' ? `${fileAction[1]} ${action}` : `${action} ${fileAction[1]}`;
+    }
     const recording = source.match(/^Ses kaydı sürüyor · (\d+:\d{2})$/);
     if (recording) return code === 'de' ? `Aufnahme läuft · ${recording[1]}` : `Recording · ${recording[1]}`;
     const numbered = source.match(/^(Koleksiyon parçası|Keşfedilen iz|Mekânsal aktarım|Mekânsal an|Mekân kesiti|Yönerge|Kaşık fişi anı|Harita sembolü) (\d+)( kaldır)?$/);
