@@ -48,13 +48,13 @@
           <button type="button" class="collection-method" data-open="collectionCreative">${icon('shapes')}<span>03</span><strong>Kendi ifade biçiminiz</strong><span>Görsel, işitsel veya yaratıcı katkılar paylaşın.</span></button>
         </div>
       </section>
-      <form class="collection-form" id="collectionForm">
+      <form class="collection-form" id="collectionForm" hidden>
         <div class="collection-box">
           <div class="collection-pad"><label for="collectionName">Adınız veya seçtiğiniz rumuz</label><small>İsteğe bağlı</small>
             <input id="collectionName" maxlength="200" autocomplete="off" placeholder="Adınız veya rumuzunuz..." aria-describedby="collectionNameHint">
             <small id="collectionNameHint">Gerçek adınızı paylaşmanız gerekmez; bir rumuz kullanabilirsiniz.</small>
           </div>
-          <details id="collectionWrite" open><summary>${icon('pen')}<span><small>01 / Katılım yöntemi</small>Burada yanıtlayın</span></summary>
+          <details id="collectionWrite"><summary>${icon('pen')}<span><small>01 / Katılım yöntemi</small>Burada yanıtlayın</span></summary>
             <div class="collection-pad"><p class="collection-hint">Aşağıdaki sorular deneyiminizi keşfetmenize yardımcı olabilir. Sorular isteğe bağlıdır.</p>
               <div id="collectionPieces"></div>
               <button type="button" id="collectionAdd" class="collection-button collection-wide">+ Koleksiyonunuza başka bir ayrıntı ekleyin</button>
@@ -154,7 +154,7 @@
   form.addEventListener('change', () => { interacted = true; });
   $('collectionAdd').addEventListener('click', () => { interacted = true; addPiece([], true); updateCount(); });
   function openMethod(id) {
-    const section = $(id); section.open = true;
+    const section = $(id); form.hidden = false; form.querySelectorAll('details').forEach(item => { if (item !== section) item.open = false; }); section.open = true;
     section.querySelector('summary').focus(); section.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
   article.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => openMethod(button.dataset.open)));

@@ -45,13 +45,13 @@
           <button type="button" class="collection-method" data-open="spoonCreative">${icon('shapes')}<span>03</span><strong>Kendi ifade biçiminiz</strong><span>Görsel, işitsel veya yaratıcı katkılar paylaşın.</span></button>
         </div>
       </section>
-      <form class="collection-form" id="spoonForm">
+      <form class="collection-form" id="spoonForm" hidden>
         <div class="collection-box">
           <div class="collection-pad"><label for="spoonName">Adınız veya seçtiğiniz rumuz</label><small>İsteğe bağlı</small>
             <input id="spoonName" maxlength="200" autocomplete="off" placeholder="Adınız veya rumuzunuz..." aria-describedby="spoonNameHint">
             <small id="spoonNameHint">Gerçek adınızı paylaşmanız gerekmez; bir rumuz kullanabilirsiniz.</small>
           </div>
-          <details id="spoonWrite" open><summary>${icon('pen')}<span><small>01 / Katılım yöntemi</small>Burada yanıtlayın</span></summary>
+          <details id="spoonWrite"><summary>${icon('pen')}<span><small>01 / Katılım yöntemi</small>Burada yanıtlayın</span></summary>
             <div class="collection-pad"><p class="collection-hint">Aşağıdaki sorular kendi enerji deneyiminizi keşfetmenize yardımcı olabilir. Sorular isteğe bağlıdır.</p>
               ${questionMarkup(c.introQuestions,0)}
               <div class="spoon-receipt" aria-labelledby="spoonReceiptTitle">
@@ -153,7 +153,7 @@
   form.addEventListener('input',()=>{interacted=true;updateCount();});
   form.addEventListener('change',()=>{interacted=true;updateCount();});
   $('spoonAdd').addEventListener('click',()=>{interacted=true;addMoment({},true);updateCount();});
-  article.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{const section=$(button.dataset.open);section.open=true;section.querySelector('summary').focus();section.scrollIntoView({block:'start',behavior:'smooth'});}));
+  article.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{const section=$(button.dataset.open);form.hidden=false;form.querySelectorAll('details').forEach(item=>{if(item!==section)item.open=false;});section.open=true;section.querySelector('summary').focus();section.scrollIntoView({block:'start',behavior:'smooth'});}));
   $('spoonJumpFiles').addEventListener('click',()=>{$('spoonFilesTitle').focus();$('spoonAttachments').scrollIntoView({block:'start'});});
   function renderFiles(){previewUrls.splice(0).forEach(url=>URL.revokeObjectURL(url));$('spoonFiles').replaceChildren();files.forEach((file,index)=>{
     const li=document.createElement('li'),label=document.createElement('span'),remove=document.createElement('button');

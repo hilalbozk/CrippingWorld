@@ -44,13 +44,13 @@
           <button type="button" class="collection-method" data-open="mapCreative">${icon('shapes')}<span>03</span><strong>Kendi ifade biçiminiz</strong><span>Çizim, kolaj, fotoğraf veya sesle haritalandırın.</span></button>
         </div>
       </section>
-      <form class="collection-form" id="mapForm">
+      <form class="collection-form" id="mapForm" hidden>
         <div class="collection-box">
           <div class="collection-pad"><label for="mapName">Adınız veya seçtiğiniz rumuz</label><small>İsteğe bağlı</small>
             <input id="mapName" maxlength="200" autocomplete="off" placeholder="Adınız veya rumuzunuz..." aria-describedby="mapNameHint">
             <small id="mapNameHint">Gerçek adınızı paylaşmanız gerekmez; bir rumuz kullanabilirsiniz.</small>
           </div>
-          <details id="mapWrite" open><summary>${icon('pen')}<span><small>01 / Katılım yöntemi</small>Burada yanıtlayın</span></summary>
+          <details id="mapWrite"><summary>${icon('pen')}<span><small>01 / Katılım yöntemi</small>Burada yanıtlayın</span></summary>
             <div class="collection-pad"><p class="collection-hint">Aşağıdaki sorular kendi deneyim haritanızı oluşturmanıza yardımcı olabilir. Sorular isteğe bağlıdır. Harita çizmeden yalnızca yazarak da katılabilirsiniz.</p>
               ${questionMarkup(c.firstQuestions,0)}
               <div class="map-symbols" aria-labelledby="mapSymbolsTitle">
@@ -144,7 +144,7 @@
   form.addEventListener('input',()=>{interacted=true;updateCount();});
   form.addEventListener('change',()=>{interacted=true;updateCount();});
   $('mapAdd').addEventListener('click',()=>{interacted=true;addSymbol({},true);updateCount();});
-  article.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{const section=$(button.dataset.open);section.open=true;section.querySelector('summary').focus();section.scrollIntoView({block:'start',behavior:'smooth'});}));
+  article.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{const section=$(button.dataset.open);form.hidden=false;form.querySelectorAll('details').forEach(item=>{if(item!==section)item.open=false;});section.open=true;section.querySelector('summary').focus();section.scrollIntoView({block:'start',behavior:'smooth'});}));
   $('mapJumpFiles').addEventListener('click',()=>{$('mapFilesTitle').focus();$('mapAttachments').scrollIntoView({block:'start'});});
   function renderFiles(){previewUrls.splice(0).forEach(url=>URL.revokeObjectURL(url));$('mapFiles').replaceChildren();files.forEach((file,index)=>{
     const li=document.createElement('li'),label=document.createElement('span'),remove=document.createElement('button');

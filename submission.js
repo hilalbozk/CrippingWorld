@@ -2,6 +2,30 @@ const submissionEndpoint = document.querySelector('meta[name="submission-endpoin
 const megabyte = 1024 ** 2;
 const supportedFile = /\.(pdf|jpg|jpeg|png|gif|webp|heic|heif|mp3|m4a|aac|wav|ogg|opus|webm|flac|mp4|mov|m4v|txt|doc|docx)$/i;
 const statusMessages = new Map();
+let receiptToastTimer;
+
+function showReceiptToast(message) {
+  let toast = document.getElementById('submission-receipt-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'submission-receipt-toast';
+    toast.className = 'submission-receipt-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    const text = document.createElement('span');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '×';
+    close.addEventListener('click', () => { toast.hidden = true; clearTimeout(receiptToastTimer); });
+    toast.append(text, close);
+    document.body.append(toast);
+  }
+  toast.firstElementChild.textContent = message;
+  toast.lastElementChild.setAttribute('aria-label', siteLanguage.text('closeNotice', 'Close notification'));
+  toast.hidden = false;
+  clearTimeout(receiptToastTimer);
+  receiptToastTimer = setTimeout(() => { toast.hidden = true; }, 10000);
+}
 
 function setStatus(status, key, english, ...args) {
   const render = () => {
@@ -55,6 +79,7 @@ async function sendSubmission({ form, status, endpoint, submission, files, maxFi
     }
     form.reset();
     setStatus(status, 'received', 'Contribution received. Your receipt ID is {0}.', result.id);
+    showReceiptToast(status.textContent);
     return true;
   } catch {
     setStatus(status, 'unconfirmed',

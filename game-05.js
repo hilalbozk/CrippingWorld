@@ -44,13 +44,13 @@
           <button type="button" class="collection-method" data-open="companionCreative">${icon('shapes')}<span>03</span><strong>Kendi ifade biçiminiz</strong><span>Görsel, işitsel veya yaratıcı katkılar paylaşın.</span></button>
         </div>
       </section>
-      <form class="collection-form" id="companionForm">
+      <form class="collection-form" id="companionForm" hidden>
         <div class="collection-box">
           <div class="collection-pad"><label for="companionName">Adınız veya seçtiğiniz rumuz</label><small>İsteğe bağlı</small>
             <input id="companionName" maxlength="200" autocomplete="off" placeholder="Adınız veya rumuzunuz..." aria-describedby="companionNameHint">
             <small id="companionNameHint">Gerçek adınızı paylaşmanız gerekmez; bir rumuz kullanabilirsiniz.</small>
           </div>
-          <details id="companionWrite" open><summary>${icon('pen')}<span><small>01 / Katılım yöntemi</small>Burada yanıtlayın</span></summary>
+          <details id="companionWrite"><summary>${icon('pen')}<span><small>01 / Katılım yöntemi</small>Burada yanıtlayın</span></summary>
             <div class="collection-pad"><p class="collection-hint">Aşağıdaki sorular yoldaşınızla kurduğunuz ilişkiyi keşfetmenize yardımcı olabilir. Sorular isteğe bağlıdır.</p>
               <h4>Yoldaşınızı tanıyalım.</h4>${questionMarkup(c.firstQuestions,0)}
               <div class="companion-moments" aria-labelledby="companionMomentsTitle">
@@ -146,7 +146,7 @@
   form.addEventListener('input',()=>{interacted=true;updateCount();});
   form.addEventListener('change',()=>{interacted=true;updateCount();});
   $('companionAdd').addEventListener('click',()=>{interacted=true;addMoment([],true);updateCount();});
-  article.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{const section=$(button.dataset.open);section.open=true;section.querySelector('summary').focus();section.scrollIntoView({block:'start',behavior:'smooth'});}));
+  article.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{const section=$(button.dataset.open);form.hidden=false;form.querySelectorAll('details').forEach(item=>{if(item!==section)item.open=false;});section.open=true;section.querySelector('summary').focus();section.scrollIntoView({block:'start',behavior:'smooth'});}));
   $('companionJumpFiles').addEventListener('click',()=>{$('companionFilesTitle').focus();$('companionAttachments').scrollIntoView({block:'start'});});
   function renderFiles(){previewUrls.splice(0).forEach(url=>URL.revokeObjectURL(url));$('companionFiles').replaceChildren();files.forEach((file,index)=>{
     const li=document.createElement('li'),label=document.createElement('span'),remove=document.createElement('button');

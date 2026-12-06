@@ -133,6 +133,7 @@ const SITE_TRANSLATIONS = {
       fileUnsupported: 'Wählen Sie ein unterstütztes Bild, eine Audiodatei, ein PDF, eine Textdatei oder ein Word-Dokument.',
       sending: 'Ihr Beitrag wird gesendet…',
       received: 'Ihr Beitrag ist eingegangen. Ihre Empfangs-ID lautet {0}.',
+      closeNotice: 'Benachrichtigung schließen',
       unconfirmed: 'Wir konnten Ihre Einreichung nicht bestätigen. Ihre Eingaben sind noch da. Wenn das Problem weiterhin besteht, wenden Sie sich an die forschende Person.',
       selectGame: 'Wählen Sie ein oder mehrere Spiele oder markieren Sie, dass Ihr Beitrag keinem bestimmten Spiel zugeordnet ist.',
       addContribution: 'Fügen Sie einen Text oder eine Datei hinzu, bevor Sie Ihren Beitrag einreichen.'
@@ -353,6 +354,7 @@ const SITE_TRANSLATIONS = {
       fileUnsupported: 'Desteklenen türde bir görsel, ses dosyası, PDF, metin dosyası ya da Word belgesi seçin.',
       sending: 'Katkınız gönderiliyor…',
       received: 'Katkınız alındı. Alındı kodunuz: {0}.',
+      closeNotice: 'Bildirimi kapat',
       unconfirmed: 'Gönderiminizi doğrulayamadık. Girdiğiniz bilgiler hâlâ burada. Sorun devam ederse araştırmacıyla iletişime geçin.',
       selectGame: 'Bir veya birkaç oyun seçin ya da katkınızın belirli bir oyunla ilişkili olmadığını işaretleyin.',
       addContribution: 'Göndermeden önce bir yanıt yazın, not ekleyin veya dosya yükleyin.',

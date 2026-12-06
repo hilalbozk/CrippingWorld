@@ -44,13 +44,13 @@
           <button type="button" class="collection-method" data-open="changingCreative">${icon('shapes')}<span>03</span><strong>Kendi ifade biçiminiz</strong><span>Görsel, işitsel veya yaratıcı katkılar paylaşın.</span></button>
         </div>
       </section>
-      <form class="collection-form" id="changingForm">
+      <form class="collection-form" id="changingForm" hidden>
         <div class="collection-box">
           <div class="collection-pad"><label for="changingName">Adınız veya seçtiğiniz rumuz</label><small>İsteğe bağlı</small>
             <input id="changingName" maxlength="200" autocomplete="off" placeholder="Adınız veya rumuzunuz..." aria-describedby="changingNameHint">
             <small id="changingNameHint">Gerçek adınızı paylaşmanız gerekmez; bir rumuz kullanabilirsiniz.</small>
           </div>
-          <details id="changingWrite" open><summary>${icon('pen')}<span><small>01 / Katılım yöntemi</small>Burada yanıtlayın</span></summary>
+          <details id="changingWrite"><summary>${icon('pen')}<span><small>01 / Katılım yöntemi</small>Burada yanıtlayın</span></summary>
             <div class="collection-pad"><p class="collection-hint">Aşağıdaki sorular aynı mekândaki farklı anları düşünmenize yardımcı olabilir. Sorular isteğe bağlıdır.</p>
               <h4>Mekânı tanıyalım.</h4>${questionMarkup(c.firstQuestions,0)}
               <div class="changing-moments" aria-labelledby="changingMomentsTitle">
@@ -146,7 +146,7 @@
   form.addEventListener('input',()=>{interacted=true;updateCount();});
   form.addEventListener('change',()=>{interacted=true;updateCount();});
   $('changingAdd').addEventListener('click',()=>{interacted=true;addMoment([],true);updateCount();});
-  article.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{const section=$(button.dataset.open);section.open=true;section.querySelector('summary').focus();section.scrollIntoView({block:'start',behavior:'smooth'});}));
+  article.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{const section=$(button.dataset.open);form.hidden=false;form.querySelectorAll('details').forEach(item=>{if(item!==section)item.open=false;});section.open=true;section.querySelector('summary').focus();section.scrollIntoView({block:'start',behavior:'smooth'});}));
   $('changingJumpFiles').addEventListener('click',()=>{$('changingFilesTitle').focus();$('changingAttachments').scrollIntoView({block:'start'});});
   function renderFiles(){previewUrls.splice(0).forEach(url=>URL.revokeObjectURL(url));$('changingFiles').replaceChildren();files.forEach((file,index)=>{
     const li=document.createElement('li'),label=document.createElement('span'),remove=document.createElement('button');

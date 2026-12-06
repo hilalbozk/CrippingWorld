@@ -44,13 +44,13 @@
           <button type="button" class="collection-method" data-open="transferCreative">${icon('shapes')}<span>03</span><strong>Kendi ifade biçiminiz</strong><span>Görsel, işitsel veya yaratıcı katkılar paylaşın.</span></button>
         </div>
       </section>
-      <form class="collection-form" id="transferForm">
+      <form class="collection-form" id="transferForm" hidden>
         <div class="collection-box">
           <div class="collection-pad"><label for="transferName">Adınız veya seçtiğiniz rumuz</label><small>İsteğe bağlı</small>
             <input id="transferName" maxlength="200" autocomplete="off" placeholder="Adınız veya rumuzunuz..." aria-describedby="transferNameHint">
             <small id="transferNameHint">Gerçek adınızı paylaşmanız gerekmez; bir rumuz kullanabilirsiniz.</small>
           </div>
-          <details id="transferWrite" open><summary>${icon('pen')}<span><small>01 / Katılım yöntemi</small>Burada yanıtlayın</span></summary>
+          <details id="transferWrite"><summary>${icon('pen')}<span><small>01 / Katılım yöntemi</small>Burada yanıtlayın</span></summary>
             <div class="collection-pad"><p class="collection-hint">Aşağıdaki sorular bir mekândan başka bir mekâna taşımak istediğiniz özellikleri keşfetmenize yardımcı olabilir. Sorular isteğe bağlıdır.</p>
               <h4>Sevdiğiniz bir mekânı düşünün.</h4>${questionMarkup(c.firstQuestions,0)}
               <div class="transfer-cards" aria-labelledby="transferCardsTitle">
@@ -148,7 +148,7 @@
   form.addEventListener('input',()=>{interacted=true;updateCount();});
   form.addEventListener('change',()=>{interacted=true;updateCount();});
   $('transferAdd').addEventListener('click',()=>{interacted=true;addCard([],true);updateCount();});
-  article.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{const section=$(button.dataset.open);section.open=true;section.querySelector('summary').focus();section.scrollIntoView({block:'start',behavior:'smooth'});}));
+  article.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>{const section=$(button.dataset.open);form.hidden=false;form.querySelectorAll('details').forEach(item=>{if(item!==section)item.open=false;});section.open=true;section.querySelector('summary').focus();section.scrollIntoView({block:'start',behavior:'smooth'});}));
   $('transferJumpFiles').addEventListener('click',()=>{$('transferFilesTitle').focus();$('transferAttachments').scrollIntoView({block:'start'});});
   function renderFiles(){previewUrls.splice(0).forEach(url=>URL.revokeObjectURL(url));$('transferFiles').replaceChildren();files.forEach((file,index)=>{
     const li=document.createElement('li'),label=document.createElement('span'),remove=document.createElement('button');
